@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Avantus · Instagram grid preview · Studio GCT</title>
+<style>
+  :root { --bg: #000; --fg: #f5f5f5; --muted: #a8a8a8; --line: #262626; --btn: #262626; --blue: #0095f6; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #0b0b0b; color: var(--fg); font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  svg { display: block; }
+  .app { max-width: 470px; min-height: 100vh; margin: 0 auto; background: var(--bg); position: relative; }
+  .note { position: sticky; top: 0; z-index: 30; background: #CA2058; color: #fff; font-size: 11px; letter-spacing: .04em; text-align: center; padding: 6px 12px; }
+  .top { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; }
+  .top b { font-size: 18px; font-weight: 700; }
+  .prof { display: flex; align-items: center; gap: 22px; padding: 6px 16px 10px; }
+  .avatar { width: 86px; height: 86px; border-radius: 50%; background: #fff; display: grid; place-items: center; flex: none; }
+  .avatar img { width: 64px; filter: invert(1); }
+  .name { font-weight: 600; font-size: 15px; margin-bottom: 6px; }
+  .stats { display: flex; gap: 22px; }
+  .stats b { display: block; font-size: 16px; font-weight: 600; }
+  .stats span { font-size: 13px; }
+  .bio { padding: 0 16px 12px; font-size: 14px; line-height: 1.38; }
+  .bio a { color: #e0f1ff; text-decoration: none; font-weight: 600; }
+  .btns { display: flex; gap: 6px; padding: 0 16px 14px; }
+  .btns span { flex: 1; text-align: center; background: var(--btn); border-radius: 8px; padding: 7px 0; font-weight: 600; font-size: 14px; }
+  .btns .f { background: var(--blue); }
+  .tabs { display: flex; border-bottom: 1px solid var(--line); }
+  .tabs div { flex: 1; display: flex; justify-content: center; padding: 10px 0; opacity: .5; }
+  .tabs .on { opacity: 1; border-bottom: 1px solid #fff; margin-bottom: -1px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+  .tile { position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: #111; }
+  .tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .tile svg { position: absolute; top: 7px; right: 7px; filter: drop-shadow(0 0 2px rgba(0,0,0,.6)); }
+  .foot { color: var(--muted); font-size: 12px; text-align: center; padding: 22px 16px 40px; line-height: 1.6; }
+  /* feed */
+  .feed { position: fixed; inset: 0; z-index: 40; background: rgba(0,0,0,.6); display: none; }
+  .feed.open { display: block; }
+  .feed .col { max-width: 470px; height: 100%; margin: 0 auto; background: var(--bg); overflow-y: auto; }
+  .fhead { position: sticky; top: 0; z-index: 5; background: var(--bg); display: flex; align-items: center; gap: 14px; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  .fhead div { line-height: 1.15; }
+  .fhead small { color: var(--muted); font-size: 12px; }
+  .post { border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+  .ph { display: flex; align-items: center; gap: 10px; padding: 10px 12px; }
+  .mini { width: 32px; height: 32px; border-radius: 50%; background: #fff; display: grid; place-items: center; }
+  .mini img { width: 24px; filter: invert(1); }
+  .ph b { font-size: 14px; font-weight: 600; }
+  .car { position: relative; }
+  .track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .track::-webkit-scrollbar { display: none; }
+  .track img { flex: none; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; scroll-snap-align: start; display: block; background: #111; }
+  .count { position: absolute; top: 12px; right: 12px; background: rgba(0,0,0,.65); border-radius: 12px; font-size: 12px; padding: 3px 9px; }
+  .arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 30px; height: 30px; border-radius: 50%; background: rgba(255,255,255,.85); display: grid; place-items: center; }
+  .arrow.l { left: 10px; } .arrow.r { right: 10px; }
+  .arrow[hidden] { display: none; }
+  @media (hover: none) { .arrow { display: none; } }
+  .acts { display: flex; align-items: center; gap: 16px; padding: 10px 12px 6px; }
+  .acts .sp { flex: 1; }
+  .dots { position: absolute; left: 50%; transform: translateX(-50%); display: flex; gap: 4px; }
+  .dots i { width: 6px; height: 6px; border-radius: 50%; background: #555; }
+  .dots i.on { background: var(--blue); }
+  .cap { padding: 2px 12px; font-size: 14px; line-height: 1.4; }
+  .cap b { font-weight: 600; margin-right: 5px; }
+  .when { padding: 6px 12px 0; color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .03em; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="note">DESIGN PREVIEW BY STUDIO GCT · NOT A LIVE PAGE</div>
+  <div class="top">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="m15 5-7 7 7 7"/></svg>
+    <b>avantus.global</b>
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </div>
+  <div class="prof">
+    <div class="avatar"><img src="img/wordmark.svg" alt="Avantus"></div>
+    <div>
+      <div class="name">AVANTUS</div>
+      <div class="stats"><div><b>9</b><span>posts</span></div><div><b>–</b><span>followers</span></div><div><b>–</b><span>following</span></div></div>
+    </div>
+  </div>
+  <div class="bio">Brand to Revenue, Engineered.<br>Full-funnel growth stack · AI-powered<br>The Art of Engineered Growth<br>India | UAE<br><a href="https://www.weareavantus.com" target="_blank" rel="noopener">weareavantus.com</a></div>
+  <div class="btns"><span class="f">Follow</span><span>Message</span><span>Contact</span></div>
+  <div class="tabs">
+    <div class="on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg></div>
+    <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 8h18M8 3l3 5M14 3l3 5"/><path d="m10 12 5 3-5 3z"/></svg></div>
+    <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M4 4h16v13H14l-2 3-2-3H4z"/><circle cx="12" cy="9" r="2.4"/><path d="M8 15c1-2 7-2 8 0"/></svg></div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="foot">Tap any post to swipe through the carousel.<br>Photography is placeholder stock for layout review. Figures are taken from Avantus case studies.</p>
+</div>
+
+<div class="feed" id="feed"><div class="col" id="col">
+  <div class="fhead">
+    <button id="close" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="m15 5-7 7 7 7"/></svg></button>
+    <div><small>AVANTUS.GLOBAL</small><br><b>Posts</b></div>
+  </div>
+  <div id="posts"></div>
+</div></div>
+
+<script>
+// Newest first, as the profile shows them. n = posting order.
+const POSTS = [
+  { n: '09', cap: 'The Tamarind Tree, Bangalore. Over 2.5× revenue growth in one year, from more qualified wedding enquiries and higher conversion. Swipe for the full story.' },
+  { n: '08', cap: 'A $10M sales pipeline in six months for Mind IT Systems, built on AI-powered ABM and AI calling.' },
+  { n: '07', cap: 'eBullion went from $1M to $10M in annual revenue in a single year. Here is the funnel behind it.' },
+  { n: '06', cap: 'Search now has two front doors. How we use AI across search, outreach and sales.' },
+  { n: '05', cap: 'Twice the leads at the same spend for Quintype.' },
+  { n: '04', cap: 'Qualified leads in a regulated, niche market, for Kemwell Biopharma.' },
+  { n: '03', cap: 'About 48 qualified enterprise leads a month for Flipspaces.' },
+  { n: '02', cap: 'The full-funnel stack. Seven layers, one system, built around revenue.' },
+  { n: '01', cap: 'Brand to revenue. Engineered. A full-funnel growth agency, since 2019.' }
+];
+const src = (n, s) => `img/p${n}-${s}.webp`;
+const multi = '<svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M8 2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm-4 4v14a2 2 0 0 0 2 2h14v-2H6V6Z"/></svg>';
+const ic = d => `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const heart = ic('<path d="M12 20s-7-4.4-9-8.6C1.6 8.2 3.6 5 6.8 5c2 0 3.3 1.1 5.2 3 1.9-1.9 3.2-3 5.2-3 3.2 0 5.2 3.2 3.8 6.4C19 15.6 12 20 12 20Z"/>');
+const chat = ic('<path d="M20 12a8 8 0 1 1-3.2-6.4A8 8 0 0 1 20 12Zm0 0v8l-3.5-2.2"/>');
+const send = ic('<path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/>');
+const save = ic('<path d="M6 3h12v18l-6-5-6 5z"/>');
+const chevron = d => `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.6" stroke-linecap="round"><path d="${d}"/></svg>`;
+
+const grid = document.getElementById('grid');
+grid.innerHTML = POSTS.map((p, i) => `<button class="tile" data-i="${i}" aria-label="Open post ${p.n}"><img src="${src(p.n, 1)}" alt="" loading="${i < 6 ? 'eager' : 'lazy'}">${multi}</button>`).join('');
+
+const postsEl = document.getElementById('posts');
+postsEl.innerHTML = POSTS.map((p, i) => `
+  <article class="post" id="post-${i}">
+    <div class="ph"><span class="mini"><img src="img/wordmark.svg" alt=""></span><b>avantus.global</b></div>
+    <div class="car">
+      <div class="track">${[1,2,3,4,5,6,7].map(s => `<img src="${src(p.n, s)}" alt="Slide ${s} of 7" loading="lazy">`).join('')}</div>
+      <span class="count">1/7</span>
+      <button class="arrow l" hidden aria-label="Previous">${chevron('m15 5-7 7 7 7')}</button>
+      <button class="arrow r" aria-label="Next">${chevron('m9 5 7 7-7 7')}</button>
+    </div>
+    <div class="acts" style="position:relative">${heart}${chat}${send}<span class="sp"></span><div class="dots">${'<i></i>'.repeat(7)}</div>${save}</div>
+    <p class="cap"><b>avantus.global</b>${p.cap}</p>
+    <p class="when">Post ${p.n} of 09</p>
+  </article>`).join('');
+
+const updaters = [];
+postsEl.querySelectorAll('.post').forEach(post => {
+  const track = post.querySelector('.track'), count = post.querySelector('.count');
+  const dots = post.querySelectorAll('.dots i'), l = post.querySelector('.arrow.l'), r = post.querySelector('.arrow.r');
+  const update = () => {
+    const w = track.clientWidth; const i = w ? Math.round(track.scrollLeft / w) : 0;
+    count.textContent = `${i + 1}/7`;
+    dots.forEach((d, k) => d.classList.toggle('on', k === i));
+    l.hidden = i === 0; r.hidden = i === 6;
+  };
+  track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+  l.onclick = () => track.scrollBy({ left: -track.clientWidth, behavior: 'smooth' });
+  r.onclick = () => track.scrollBy({ left: track.clientWidth, behavior: 'smooth' });
+  update(); updaters.push(update);
+});
+
+const feed = document.getElementById('feed'), col = document.getElementById('col');
+grid.addEventListener('click', e => {
+  const t = e.target.closest('.tile'); if (!t) return;
+  feed.classList.add('open'); document.body.style.overflow = 'hidden'; updaters.forEach(u => u());
+  const target = document.getElementById('post-' + t.dataset.i);
+  col.scrollTop = target.offsetTop - document.querySelector('.fhead').offsetHeight;
+});
+const close = () => { feed.classList.remove('open'); document.body.style.overflow = ''; };
+document.getElementById('close').onclick = close;
+document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+</script>
+</body>
+</html>
