@@ -1,6 +1,6 @@
 # GAPS.md
 
-Missing facts, conflicts and things only Jasraaj can supply or run. Nothing listed here goes on the site until it is closed. Last updated 10 Dec 2026, after Jasraaj's answers to the Phase 1 decisions.
+Missing facts, conflicts and things only Jasraaj can supply or run. Nothing listed here goes on the site until it is closed. Last updated 10 Dec 2026, during Phase 2A, after the first test sheet.
 
 This repo is public. Items that involve personal details are described without names here. The named version is in the Phase 1 report to Jasraaj.
 
@@ -23,7 +23,7 @@ Still open:
 
 | # | Gap | Input needed |
 | --- | --- | --- |
-| A9 | Launch stickers: coffee and F1 are in. Three more are not chosen | Three of football, cricket, music, road trips, archery, art |
+| A9 | Launch stickers: coffee and F1 are in. Jasraaj said the stickers should cover all three founders. Proposed set: coffee, F1, football, archery, music. Stickers are icon stickers, not word pills | A yes to the proposed set, or a different three |
 | A12 | Real brand marks on props (clubs, car makers, bands, software). This now includes the maker logos on the three computers in the hero: a MacBook, a Windows PC and a black Windows laptop | Written confirmation per mark. Until then the computers are drawn without logos |
 | A13 | Manan's "Windows PC": a desktop with a monitor, or a laptop | One word. Working assumption: a desktop, since the other two were named as laptops |
 | A14 | The site that moves to /legacy writes the full name out in its title, metadata and copy (`sources/index.html`, `package.json`). `static/avantus/index.html` does not contain it | Whether the "never written out" rule covers /legacy too. Nothing was changed |
@@ -40,7 +40,7 @@ Followed from the brief without a separate answer: the shades glyph is not place
 | B3 | `lib/brand.js` holds placeholder hex values that differ from the brand book | Replace with the brand book values in Phase 3. Not changed in Phase 1 |
 | B4 | The repo is public. Founder photos, reference screenshots, pricing and unconfirmed client figures were kept out of it | Say if the repo should become private, or confirm this split |
 | B5 | Skills named in the brief: `ui-ux-pro-max` is available. `greensock/gsap-skills`, `CloudAI-X/threejs-skills` and `frontend-design` could not be installed from this environment, and `wass08/r3f-ultimate-character-configurator` could not be opened, because GitHub access here is limited to this repo | Install the skills in the project, or allow those repos, before Phase 3 |
-| B6 | The cloud environment's network allowlist was widened in Phase 1, with approval, so the two reference sites and their asset hosts could load | Nothing needed. Listed for the record |
+| B6 | The cloud environment's network allowlist was widened in Phase 1, with approval, so the two reference sites and their asset hosts could load. In Phase 2A `cdn.openart.ai` was added, with approval, so generated images can be downloaded | Nothing needed. Listed for the record |
 
 ## C. Brand assets missing or unusable
 
@@ -72,14 +72,25 @@ Followed from the brief without a separate answer: the shades glyph is not place
 | D12 | "50+ projects" on the deck is labelled as the combined experience of the team | Whether to show it, with that label, or leave it out |
 | D13 | Brand guideline PDFs for the three hotel brands and a showreel are named as not available | Upload if they exist |
 
-## E. Founder photos (names in the phase report)
+## E. Founder photos and avatar sheets (names in the phase report)
+
+Closed on 10 Dec 2026 by Jasraaj:
+
+| # | Was | Decided |
+| --- | --- | --- |
+| E1 | No founder has a side or back view | Design those views from the front photos |
+| E2 | One founder has no photo with sunglasses | Design that pair from the photos available |
+| E3 | One founder's default eyewear | Answered. Applied on that founder's sheet |
+
+Still open:
 
 | # | Gap | Input needed |
 | --- | --- | --- |
-| E1 | No founder has a side or back view | One side and one back photo each, or a yes to design those views from the front |
-| E2 | One founder has no photo with sunglasses | A photo or a description of the pair |
-| E3 | One founder's default eyewear is an open question from the brief | Yes or no |
 | E4 | Two photos are very small | Larger versions if they exist |
+| E5 | No photo shows any founder's shoes, and only one shows trousers below the knee. Shoes on the sheets are designed, not copied | Say what each founder usually wears on their feet, or accept the designed pair |
+| E6 | Each founder's default outfit is picked from the photos by the thread. The first test sheet uses the casual outfit that appears in two of that founder's three solo photos | Confirm on each sheet, or name another outfit |
+| E7 | On test sheet v1 the side view shows the right side. The left was asked for. It does not change the design | Nothing needed unless a specific side matters for the 3D build |
+| E8 | Reference photos for the sheets are uploaded to the studio's own OpenArt account, because the image model works from them. Finished images land in that account's default project | Say if they should be filed elsewhere or removed after Phase 2A |
 
 ## F. Reference study: parts not seen, and checks only Jasraaj can run
 
@@ -102,4 +113,4 @@ Checks for Jasraaj, on his own laptop and phone. The full steps are the seven it
 
 ## Recommended next step
 
-Jasraaj picks the last three stickers (A9), uploads D1, says yes or no on B1 and answers the photo gaps in section E. Then Phase 1 can be approved and Phase 2A can start with one test concept sheet for one founder.
+Jasraaj looks at the first test sheet and says yes or lists changes. Nothing else in Phase 2A is generated before that. D1 (the media upload) and B1 (the `CLAUDE.md` conflict) are still needed before Phases 3 and 4.

@@ -6,8 +6,8 @@ Studio GCT portfolio website. Read this, `CREDITS.md` and `GAPS.md` at the start
 
 | Phase | State |
 | --- | --- |
-| 1. Study and direction | Done on 10 Dec 2026. Decisions answered the same day. Waiting for Jasraaj's approval of the phase |
-| 2A. Avatar sheets | Not started. Must not start before Phase 1 is approved |
+| 1. Study and direction | Done and approved by Jasraaj on 10 Dec 2026 |
+| 2A. Avatar sheets | In progress. Test sheet v1 for one founder made on 10 Dec 2026. Waiting for Jasraaj's approval before any other sheet is generated |
 | 2B. 3D characters | Not started |
 | 3. Hero | Not started |
 | 4. Portfolio | Not started |
@@ -46,6 +46,18 @@ Nothing. Phase 1 added markdown files only. The live site, /avantus and /pdf are
 - Hero computers: Jasraaj a MacBook, Manan a Windows PC, Shantanu a black Windows laptop. No maker logos without written confirmation.
 - Still open: three of the five launch stickers (coffee and F1 are in), the media upload, the `CLAUDE.md` conflict and the photo gaps. See `GAPS.md`.
 
+## Phase 2A so far
+
+Branch `claude/project-thread-10clci`, based on the Phase 1 branch. Notes are in `docs/phase-2a/AVATAR_SHEETS.md`.
+
+- One test concept sheet exists: founder 1 of 3 (Jasraaj), front, side and back, eyes visible, no sunglasses. It is in the private project files at `phase-2a/sheets/jasraaj-test-sheet-v1.png` (2304 x 1296 PNG). It is not in this repo.
+- Spend: 13 credits. Running total 13 of 300. See `CREDITS.md`.
+- Not made yet, by rule: the other two founders, the rooster, and the three sunglasses-on checks. They wait for approval of the test sheet.
+- Checked by eye on the test sheet: three views of one character, same clothes and colours in each, eyes modelled and visible, no text, no logos, flat cream backdrop. Whether it looks like the person is for Jasraaj to judge.
+- Not tested: whether a 3D tool can build a model from this sheet. That is the first step of Phase 2B.
+
+Decisions added after Phase 1 was approved are in `docs/phase-1/DIRECTION.md`, section 6: icon stickers in place of word pills, stickers that cover all three founders, and freedom to pick the typeface that fits.
+
 ## Next step
 
-Wait for Jasraaj's approval of Phase 1. Then Phase 2A: one test concept sheet for one founder, with the OpenArt price checked first, and stop for approval.
+Jasraaj approves the test sheet or asks for changes. After a yes: sheets for the other two founders and the rooster, then one sunglasses-on check per founder, each priced first and logged. Then stop for approval. Phase 2B does not start before that.

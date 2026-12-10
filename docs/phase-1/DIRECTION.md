@@ -367,6 +367,11 @@ Nine places where the supplied material pulled in two directions. Jasraaj answer
 
 Also decided on 10 Dec 2026: in the hero Jasraaj has a MacBook, Manan a Windows PC and Shantanu a black Windows laptop.
 
+Added on 10 Dec 2026, after Phase 1 was approved:
+- Hero stickers are icon stickers: each one is a small picture of the interest (a football, a coffee cup), not a pill with the word written on it. This replaces the word pills described for the hero in sections 2 and 5. The outline, hard shadow and tilt stay.
+- The launch stickers should cover all three founders' interests. Proposed set, waiting for a yes: coffee, F1, football, archery, music.
+- Type: Jasraaj said it is not necessary to stick to the brand book typefaces and asked for the font to fit the design. Phase 3 picks the best fit and shows it. The bans on Inter, mono and slab faces and on small labels above headlines still stand.
+
 How decision 2 is applied, as a working reading to confirm: the rule covers visible copy, labels, alt text, page titles and metadata on the new site. The existing site that moves to /legacy spells the name out in its title, metadata and copy. Whether the rule also covers /legacy is logged in `GAPS.md`.
 
 ## 7. Library versions checked
