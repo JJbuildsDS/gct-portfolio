@@ -23,11 +23,13 @@ Still open:
 
 | # | Gap | Input needed |
 | --- | --- | --- |
-| A9 | Launch stickers: coffee and F1 are in. Jasraaj said the stickers should cover all three founders. Proposed set: coffee, F1, football, archery, music. Stickers are icon stickers, not word pills | A yes to the proposed set, or a different three |
+| A9 | Launch stickers. Jasraaj: coffee and F1 are in, and the stickers should be for all founders. Proposed set: coffee, F1, football, archery, music. They are icon stickers, not word pills | A yes, or the names to swap |
 | A12 | Real brand marks on props (clubs, car makers, bands, software). This now includes the maker logos on the three computers in the hero: a MacBook, a Windows PC and a black Windows laptop | Written confirmation per mark. Until then the computers are drawn without logos |
 | A13 | Manan's "Windows PC": a desktop with a monitor, or a laptop | One word. Working assumption: a desktop, since the other two were named as laptops |
 | A14 | The site that moves to /legacy writes the full name out in its title, metadata and copy (`sources/index.html`, `package.json`). `static/avantus/index.html` does not contain it | Whether the "never written out" rule covers /legacy too. Nothing was changed |
 | A15 | Decision A2 is read as covering visible copy, labels, alt text, page titles and metadata on the new site | Say if that reading is too strict |
+
+Typefaces: Jasraaj said on 10 Dec 2026 that the site need not stick to the current fonts. All three brand book faces are kept, with the reasons in docs/phase-1/DIRECTION.md section 6.
 
 Followed from the brief without a separate answer: the shades glyph is not placed on founders' faces (they wear their own modelled pairs), and no small label sits above any headline.
 
@@ -74,21 +76,14 @@ Followed from the brief without a separate answer: the shades glyph is not place
 
 ## E. Founder photos and avatar sheets (names in the phase report)
 
-Closed on 10 Dec 2026 by Jasraaj:
-
-| # | Was | Decided |
-| --- | --- | --- |
-| E1 | No founder has a side or back view | Design those views from the front photos |
-| E2 | One founder has no photo with sunglasses | Design that pair from the photos available |
-| E3 | One founder's default eyewear | Answered. Applied on that founder's sheet |
-
-Still open:
-
 | # | Gap | Input needed |
 | --- | --- | --- |
+| E1 | No founder has a side or back view | Closed 10 Dec 2026: design those views from the existing photos |
+| E2 | One founder has no photo with sunglasses | Closed 10 Dec 2026: design the pair from the existing photos. It will be shown in the Phase 2A sunglasses check for approval |
+| E3 | One founder's default eyewear was an open question from the brief | Closed 10 Dec 2026. The answer is in the private project notes |
 | E4 | Two photos are very small | Larger versions if they exist |
 | E5 | No photo shows any founder's shoes, and only one shows trousers below the knee. Shoes on the sheets are designed, not copied | Say what each founder usually wears on their feet, or accept the designed pair |
-| E6 | Each founder's default outfit is picked from the photos by the thread. The first test sheet uses the casual outfit that appears in two of that founder's three solo photos | Confirm on each sheet, or name another outfit |
+| E6 | Each founder's default outfit is picked from the photos by the Phase 2A thread. The first test sheet uses the casual outfit that appears in two of that founder's three solo photos | Confirm on each sheet, or name another outfit |
 | E7 | On test sheet v1 the side view shows the right side. The left was asked for. It does not change the design | Nothing needed unless a specific side matters for the 3D build |
 | E8 | Reference photos for the sheets are uploaded to the studio's own OpenArt account, because the image model works from them. Finished images land in that account's default project | Say if they should be filed elsewhere or removed after Phase 2A |
 
@@ -113,4 +108,4 @@ Checks for Jasraaj, on his own laptop and phone. The full steps are the seven it
 
 ## Recommended next step
 
-Jasraaj looks at the first test sheet and says yes or lists changes. Nothing else in Phase 2A is generated before that. D1 (the media upload) and B1 (the `CLAUDE.md` conflict) are still needed before Phases 3 and 4.
+Jasraaj looks at the first test sheet and says yes or lists changes. Nothing else in Phase 2A is generated before that. A9 (the sticker set), D1 (the media upload) and B1 (the `CLAUDE.md` conflict) are still needed before Phases 3 and 4.

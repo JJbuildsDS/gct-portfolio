@@ -44,7 +44,10 @@ Nothing. Phase 1 added markdown files only. The live site, /avantus and /pdf are
 - This repo's own `CLAUDE.md` and `PRD.md` describe the older Vite build and conflict with the new brief. See `GAPS.md` B1 before writing any code.
 - Decided by Jasraaj on 10 Dec 2026 (full table in `docs/phase-1/DIRECTION.md` section 6): hero line "The masala your brand needs."; the full name behind GCT is never written out anywhere on the site, including for the dish; the rooster always wears its sunglasses; Space Grotesk for tags, dates and units only; cream pages with a black Film section; the hero may carry five stickers; domain studiogct.com and email hello@studiogct.com; the load target (LCP under 2.5 s on 4G) applies to the mobile site, with everything kept reasonably light.
 - Hero computers: Jasraaj a MacBook, Manan a Windows PC, Shantanu a black Windows laptop. No maker logos without written confirmation.
-- Still open: three of the five launch stickers (coffee and F1 are in), the media upload, the `CLAUDE.md` conflict and the photo gaps. See `GAPS.md`.
+- Stickers: Jasraaj wants them to cover all founders. Proposed launch set, not yet confirmed: coffee, F1, football, archery, music.
+- Avatars: side and back views, and sunglasses with no photo to copy, are designed from the existing photos. The eyewear answer is in the private project notes.
+- Typefaces: Jasraaj asked that the font fit the site and allows a change. All three brand book faces are kept. Unbounded's wide, rounded, heavy letters suit the chunky rounded avatars and the wordmark. No other typeface was tested.
+- Still open: confirmation of the sticker set, the media upload and the `CLAUDE.md` conflict. See `GAPS.md`.
 
 ## Phase 2A so far
 
@@ -55,8 +58,7 @@ Branch `claude/project-thread-10clci`, based on the Phase 1 branch. Notes are in
 - Not made yet, by rule: the other two founders, the rooster, and the three sunglasses-on checks. They wait for approval of the test sheet.
 - Checked by eye on the test sheet: three views of one character, same clothes and colours in each, eyes modelled and visible, no text, no logos, flat cream backdrop. Whether it looks like the person is for Jasraaj to judge.
 - Not tested: whether a 3D tool can build a model from this sheet. That is the first step of Phase 2B.
-
-Decisions added after Phase 1 was approved are in `docs/phase-1/DIRECTION.md`, section 6: icon stickers in place of word pills, stickers that cover all three founders, and freedom to pick the typeface that fits.
+- Decided by Jasraaj after Phase 1 was approved: hero stickers are icon stickers (a picture of the interest), not pills with the word on them. Recorded in `docs/phase-1/DIRECTION.md`, section 6, for Phase 3.
 
 ## Next step
 

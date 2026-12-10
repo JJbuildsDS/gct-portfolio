@@ -2,7 +2,7 @@
 
 Phase 1 direction for the Studio GCT portfolio website. Written 10 Dec 2026.
 
-This is the text version of the direction board. The board itself (with brand imagery, reference screenshots and a scene diagram) is a private page shared with Jasraaj and its source is in the private project files at `phase-1/board/index.html`. Nothing here is built yet. This is the direction to approve before avatar work starts.
+This is the text version of the direction board. The board itself (with brand imagery, reference screenshots and a scene diagram) is a private page shared with Jasraaj and its source is in the private project files at `phase-1/board/index.html`. Nothing here is built yet. Jasraaj approved this direction on 10 Dec 2026.
 
 Sources: `Studio-GCT-Brand-Book.pdf` (91 slides), `Studio-GCT-Portfolio-Deck.pdf` (30 slides), the supplied logo files, and the reference study in `REFERENCES.md`. Slide numbers are given so every value can be checked.
 
@@ -246,7 +246,7 @@ Positions are indicative and will be set in Phase 3. No avatar is designed here.
 - A steel plate of the dish at dead centre. It is shown and never named in words on the site.
 - A zone of personal objects in front of each seat.
 - The rooster laps the table on an oval path.
-- Five stickers float around the top right and far left.
+- Five stickers float around the top right and far left. Proposed set: coffee, F1, football, archery, music.
 - The sunglasses control sits bottom left and uses the supplied shades mark.
 - The pill nav sits bottom centre.
 - Exits: Jasraaj runs off the left edge, Shantanu off the right edge, Manan toward the viewer and out of the bottom, and the rooster follows.
@@ -333,7 +333,7 @@ Avantus and AHS inside the portfolio: waiting, need a yes before they appear as 
 | Performance | Media per project | Count and quality of real photos and clips in each strip | 4 |
 | Performance | Strip feel | Drag and swipe follow the finger with no jumps | 4 |
 | Performance | Number of verified results | Projects with at least one dated figure | 4 |
-| Delighter | Sticker outfit swaps | Five stickers at launch, more through data | 3 |
+| Delighter | Sticker outfit swaps | Five stickers at launch (proposed: coffee, F1, football, archery, music), more through data | 3 |
 | Delighter | Sunglasses control | One control, the shades mark, works with any outfit | 3 |
 | Delighter | Run-off exit | Three founders and the rooster leave on the first scroll | 3 |
 | Delighter | Pop-ins between projects | Peek, push, hold and chase, each under 1.5 s | 4 |
@@ -351,26 +351,30 @@ The four rows marked "new idea" come from this study, not from the brief. They a
 
 ## 6. Decisions
 
-Nine places where the supplied material pulled in two directions. Jasraaj answered all nine on 10 Dec 2026. One part of number 7 is still open.
+Nine places where the supplied material pulled in two directions. Jasraaj answered all nine on 10 Dec 2026. Number 7 carries a proposed set for Jasraaj to correct.
 
 | # | Question | What the files say | Decided, 10 Dec 2026 |
 | --- | --- | --- | --- |
 | 1 | Which tagline leads the hero? | Brief: "The masala your brand needs." Deck cover: "Masala your brand needs." Brand book and deck last slide: "Your CMO, on hand." | The hero uses "The masala your brand needs." The line "Your CMO, on hand." goes in About and the footer |
 | 2 | May the site spell out the full name behind GCT? | Brand book slides 5, 16 and 57 say never expand GCT outside legal documents | Never. The words are not written out anywhere on the site, including as a label for the dish. The plate stays in the scene, shown and not named |
 | 3 | Does the 3D rooster ever lose its shades? | Brand book slide 16: do not remove the shades | No. The rooster always has its sunglasses on. The control changes the founders only |
-| 4 | Is Space Grotesk allowed for tags? | Brand book makes it the label face. The brief bans mono and code faces. It is not mono, but it is drawn from one | Yes, for tags, dates and units only |
+| 4 | Is Space Grotesk allowed for tags? | Brand book makes it the label face. The brief bans mono and code faces. It is not mono, but it is drawn from one | Yes, for tags, dates and units only. Jasraaj later said the typefaces may change if another fits better. No change is proposed, see below |
 | 5 | Cream page or black page for the work? | Reference A is all black. Brand book default is cream, with black for night and film | Cream throughout. Black for the Film section only |
 | 6 | Five floating stickers against "one sticker per tile"? | Brand book slides 38 and 41 limit stickers to one per tile | The hero is a stated exception. One sticker per block everywhere else |
-| 7 | Which five stickers launch? | The brief says Jasraaj chooses | Coffee and F1 are in. Still open: which three of football, cricket, music, road trips, archery and art |
+| 7 | Which five stickers launch? | The brief says Jasraaj chooses | Coffee and F1 are in, and the five must cover all three founders. Proposed set, to correct if wrong: coffee, F1, football, archery, music. Each founder is in at least two |
 | 8 | Which domain and email? | Brief: studiogct.com. Brand book: studiogct.in. Deck: a .com address | studiogct.com and hello@studiogct.com |
 | 9 | Load speed target? | Brief: under 2.5 s on 4G. Brand book slide 68: under 1 s, images under 200 KB | The load target matters for the mobile site only: under 2.5 s on 4G there. Everything is kept reasonably light so no page is heavy to load. The 1 s figure is not used |
 
-Also decided on 10 Dec 2026: in the hero Jasraaj has a MacBook, Manan a Windows PC and Shantanu a black Windows laptop.
+Also decided on 10 Dec 2026:
+- In the hero Jasraaj has a MacBook, Manan a Windows PC and Shantanu a black Windows laptop.
+- Side and back views of each avatar, and any sunglasses with no photo to copy, are designed from the existing photos.
+- The open eyewear question from the brief is answered. The answer is kept in the private project notes because this repo is public.
 
-Added on 10 Dec 2026, after Phase 1 was approved:
-- Hero stickers are icon stickers: each one is a small picture of the interest (a football, a coffee cup), not a pill with the word written on it. This replaces the word pills described for the hero in sections 2 and 5. The outline, hard shadow and tilt stay.
-- The launch stickers should cover all three founders' interests. Proposed set, waiting for a yes: coffee, F1, football, archery, music.
-- Type: Jasraaj said it is not necessary to stick to the brand book typefaces and asked for the font to fit the design. Phase 3 picks the best fit and shows it. The bans on Inter, mono and slab faces and on small labels above headlines still stand.
+Sticker set, why these five: coffee and F1 each appear in two founders' lists in the brief. Football is the brief's own example of an outfit swap. Archery and music add interests from the remaining lists, and music also covers the indie band posters. Every one of the five can dress all three avatars: aprons, race suits, football kit, archery gear, band tees and headphones. This is a proposal. Jasraaj's words were "use stickers for all founders", which is read here as "the five should cover all three founders".
+
+Typefaces: Jasraaj said the site need not stick to the current fonts and the best fit may be used. The choice is to keep all three brand book faces. Unbounded is wide, rounded and heavy, which suits the chunky rounded avatars and the wordmark. Instrument Sans reads cleanly at 16 px, and Space Grotesk stays limited to tags, dates and units. All three rendered correctly on the direction board at 1440 px and 390 px wide. No other typeface was tested, so this is a judgement and not a comparison. The bans on Inter, mono, slab and small labels above headlines still stand.
+
+Added on 10 Dec 2026, after Phase 1 was approved: hero stickers are icon stickers. Each one is a small picture of the interest (a football, a coffee cup), not a pill with the word written on it. This replaces the word pills described for the hero in sections 2 and 5. The outline, hard shadow and tilt stay.
 
 How decision 2 is applied, as a working reading to confirm: the rule covers visible copy, labels, alt text, page titles and metadata on the new site. The existing site that moves to /legacy spells the name out in its title, metadata and copy. Whether the rule also covers /legacy is logged in `GAPS.md`.
 
