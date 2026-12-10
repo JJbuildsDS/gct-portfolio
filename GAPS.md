@@ -1,0 +1,95 @@
+# GAPS.md
+
+Missing facts, conflicts and things only Jasraaj can supply or run. Nothing listed here goes on the site until it is closed. Last updated 10 Dec 2026, end of Phase 1.
+
+This repo is public. Items that involve personal details are described without names here. The named version is in the Phase 1 report to Jasraaj.
+
+## A. Decisions (each has a recommendation in docs/phase-1/DIRECTION.md, section 6)
+
+| # | Gap | Input needed |
+| --- | --- | --- |
+| A1 | Three versions of the tagline: the brief's "The masala your brand needs.", the deck cover's "Masala your brand needs.", and "Your CMO, on hand." in the brand book and deck | Which one leads the hero |
+| A2 | Brand book slides 5, 16 and 57 say never expand GCT. The brief calls the studio Garlic Chicken Tikka and puts the dish on the table | Whether the words "garlic chicken tikka" may appear, and where |
+| A3 | Brand book: never remove the Rooster's shades. Brief: a sunglasses control in the hero | Confirm the control changes the founders only |
+| A4 | Brand book: the shades glyph never sits on a face. Brief: founders get sunglasses | Confirm founders wear their own modelled pairs, not the glyph |
+| A5 | Space Grotesk is the brand book's label face. The brief bans mono and code faces | Keep it for tags and figures, or drop it |
+| A6 | Brand book puts a small label above every headline. The brief bans that | Confirm the site drops the labels |
+| A7 | Reference A is a black page. Brand book default is cream | Cream throughout with a black Film section, or another split |
+| A8 | Brand book: one sticker per tile. Brief: five stickers float on the hero | Confirm the hero is an exception |
+| A9 | The five launch stickers are not chosen | Five interests from the brief's list |
+| A10 | Domain and contact address differ: the brief says studiogct.com, the brand book says studiogct.in, the deck uses a .com address | The one domain and one email for the site |
+| A11 | Load target: brief says LCP under 2.5 s on 4G, brand book slide 68 says under 1 s | Which is the pass mark |
+| A12 | Real brand marks on props (clubs, car makers, bands, software) | Written confirmation per mark, or unbranded versions are used |
+
+## B. Repo and build conflicts (must be settled before Phase 3)
+
+| # | Gap | Input needed |
+| --- | --- | --- |
+| B1 | This repo is a Vite and Three.js fork of brunosimon/folio-2025. Its `CLAUDE.md` and `PRD.md` forbid React and Next.js, set Amatic SC and Nunito as fonts and a red, white and beige palette. The new brief asks for Next.js App Router, React Three Fiber and the brand book fonts | A yes to update `CLAUDE.md` and `PRD.md` to the new brief, or a different plan |
+| B2 | The current site must move to /legacy and /avantus and /pdf must keep working. `vercel.json` is set to the Vite framework | Approval of a migration plan at the start of Phase 3. Nothing was moved in Phase 1 |
+| B3 | `lib/brand.js` holds placeholder hex values that differ from the brand book | Replace with the brand book values in Phase 3. Not changed in Phase 1 |
+| B4 | The repo is public. Founder photos, reference screenshots, pricing and unconfirmed client figures were kept out of it | Say if the repo should become private, or confirm this split |
+| B5 | Skills named in the brief: `ui-ux-pro-max` is available. `greensock/gsap-skills`, `CloudAI-X/threejs-skills` and `frontend-design` could not be installed from this environment, and `wass08/r3f-ultimate-character-configurator` could not be opened, because GitHub access here is limited to this repo | Install the skills in the project, or allow those repos, before Phase 3 |
+| B6 | The cloud environment's network allowlist was widened in Phase 1, with approval, so the two reference sites and their asset hosts could load | Nothing needed. Listed for the record |
+
+## C. Brand assets missing or unusable
+
+| # | Gap | Input needed |
+| --- | --- | --- |
+| C1 | The brand book Figma file is a Slides file. The Figma tools available could not list its layers or variables, so all values were read from the PDF export | Either an export of the colour and type variables, or a check of the six uncertain values below |
+| C2 | Six scale colours could be one step off in the last digit: Red 100 #F9D1DD, Red 200 #F3A8BC, Grey 50 #F4F1EB, Grey 100 #E8E2D6, Grey 400 #8E8A83, Cream 400 #D9C7A6 | Confirm or correct from Figma |
+| C3 | `gct-logo-vector-8.svg` and `-9.svg` use live text in Monument Extended, which is not embedded, so they render in a fallback font | SVG exports with text outlined |
+| C4 | No vector files for the rooster illustration, the shades mark, the Curtain, the two shades patterns or the 26 icons. The logo PNGs are small (the main mark is 562 px) | SVG exports from Figma |
+| C5 | The 1.8 second logo animation exists only as six frames on slide 52 | The animation file, if one exists |
+| C6 | Client logos are low resolution (about 230 to 330 px wide) | Vector or larger versions |
+| C7 | The portfolio deck is set in a face that looks like Inter | Nothing needed. The site will not copy the deck's type |
+
+## D. Project content missing
+
+| # | Gap | Input needed |
+| --- | --- | --- |
+| D1 | The `6-project-media` folder and the videos zip described in `7-CONTENT-NOTES.txt` were not uploaded. This is the largest content gap. Without them every project block would be built from small crops of deck slides | Upload both |
+| D2 | German Embassy Christmas Carnival: no photos, video, dates or text supplied | Media and a short description |
+| D3 | OMNIYAT: figures are in the deck, but no post images | Post images from April 2025 to April 2026 only |
+| D4 | Gully Labs x Royal Enfield: no film file or link. The brief calls it "Keep Hunting", the deck calls it a Hunter 350 collaboration | The film or a link, and the correct title |
+| D5 | Music video credits: the six view counts on the deck add up to 30.3M, the headline says 30.6M. Counts were "checked 21 Sep 2026" and could not be re-checked because YouTube is not reachable from this environment | The correct total, the links, and the banner each was produced under |
+| D6 | One track is written two ways in the supplied files (with and without a featured artist) | The correct credit line |
+| D7 | Pepper Pods client quote has no name, role or permission | Name, role and a yes from the client, or the quote stays off |
+| D8 | The deck says "Four brands. One address." for the hotel group in one place and three brands elsewhere | The correct count and names |
+| D9 | Pepper Mint: illustrated walls and neon sign are not GCT work. The deck's Pepper Mint cover and one "logo in the world" tile show them | Confirm which Pepper Mint images are safe to show |
+| D10 | Quratr and the live events work are in the deck but not in the brief | In or out |
+| D11 | Ekaya, Avantus and AHS need a yes before they are shown. AHS has no files at all | Yes or no for each, plus files |
+| D12 | "50+ projects" on the deck is labelled as the combined experience of the team | Whether to show it, with that label, or leave it out |
+| D13 | Brand guideline PDFs for the three hotel brands and a showreel are named as not available | Upload if they exist |
+
+## E. Founder photos (names in the phase report)
+
+| # | Gap | Input needed |
+| --- | --- | --- |
+| E1 | No founder has a side or back view | One side and one back photo each, or a yes to design those views from the front |
+| E2 | One founder has no photo with sunglasses | A photo or a description of the pair |
+| E3 | One founder's default eyewear is an open question from the brief | Yes or no |
+| E4 | Two photos are very small | Larger versions if they exist |
+
+## F. Reference study: parts not seen, and checks only Jasraaj can run
+
+Both sites were viewed in a headless browser at 1440 x 900 and in phone emulation, with software graphics. Details are in `REFERENCES.md`.
+
+Not seen:
+- poch.studio: the Vimeo hero video and the Vimeo tiles in the project strips never loaded. One hover state did not trigger.
+- digitalpanda.com: case study hover videos did not load. Two hover panels, the team arrows and the open phone menu did not respond in the capture.
+- No frame rate was measured and no sound was heard on either site. Software graphics cannot give a real number.
+- Touch gestures were not tested on a real phone.
+
+Checks for Jasraaj, on his own laptop and phone. The full steps are the seven items at the end of `REFERENCES.md`:
+1. Poch hero video: what it shows and whether it loops.
+2. Poch video tiles: whether they play on their own or on hover.
+3. Digital Panda at full quality: the idle walk-in and any reaction to the mouse.
+4. Digital Panda exit feel: how smooth the stand-up and walk-off look.
+5. Digital Panda sound.
+6. Digital Panda case study hover videos.
+7. Both sites on a real phone.
+
+## Recommended next step
+
+Jasraaj answers section A, uploads D1, and says yes or no on B1. Then Phase 1 can be approved and Phase 2A can start with one test concept sheet for one founder.
