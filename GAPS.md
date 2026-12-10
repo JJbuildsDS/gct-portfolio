@@ -1,6 +1,6 @@
 # GAPS.md
 
-Missing facts, conflicts and things only Jasraaj can supply or run. Nothing listed here goes on the site until it is closed. Last updated 10 Dec 2026, during Phase 2A, after the first test sheet.
+Missing facts, conflicts and things only Jasraaj can supply or run. Nothing listed here goes on the site until it is closed. Last updated 10 Dec 2026, at the end of Phase 2A.
 
 This repo is public. Items that involve personal details are described without names here. The named version is in the Phase 1 report to Jasraaj.
 
@@ -82,10 +82,13 @@ Followed from the brief without a separate answer: the shades glyph is not place
 | E2 | One founder has no photo with sunglasses | Closed 10 Dec 2026: design the pair from the existing photos. It will be shown in the Phase 2A sunglasses check for approval |
 | E3 | One founder's default eyewear was an open question from the brief | Closed 10 Dec 2026. The answer is in the private project notes |
 | E4 | Two photos are very small | Larger versions if they exist |
-| E5 | No photo shows any founder's shoes, and only one shows trousers below the knee. Shoes on the sheets are designed, not copied | Say what each founder usually wears on their feet, or accept the designed pair |
-| E6 | Each founder's default outfit is picked from the photos by the Phase 2A thread. The first test sheet uses the casual outfit that appears in two of that founder's three solo photos | Confirm on each sheet, or name another outfit |
-| E7 | On test sheet v1 the side view shows the right side. The left was asked for. It does not change the design | Nothing needed unless a specific side matters for the 3D build |
-| E8 | Reference photos for the sheets are uploaded to the studio's own OpenArt account, because the image model works from them. Finished images land in that account's default project | Say if they should be filed elsewhere or removed after Phase 2A |
+| E5 | No photo shows any founder's shoes clearly, except one founder's trainers. Shoes on the other two sheets are designed | Say what each founder usually wears on their feet, or accept the designed pairs |
+| E6 | Default outfits were picked from the photos: founder 1 a black hoodie and khaki trousers, founder 2 an olive hoodie and black cargos (Jasraaj's instruction, colours picked by the thread), founder 3 a black jacket over an off-white hoodie with jeans | Confirm, or name other outfits or colours |
+| E7 | Founder 2's photos show straight hair swept up. The sheet renders it with more wave and texture than the photos | A yes, or one redo of that sheet (about 16 credits) |
+| E8 | Reference photos for the sheets were uploaded to the studio's own OpenArt account, because the image model works from them. Results sit in that account's default project, uncategorised | Say if they should be filed elsewhere or removed |
+| E9 | Founder 1 has no photo in sunglasses. The pair on that check (brown tortoiseshell, dark green lenses) is designed | A yes, or a description of the pair |
+| E10 | The sunglasses checks are close-ups, so faces there read a little more detailed than on the full-body sheets. The 3D models will follow the sheets | Nothing needed unless the close-ups look off |
+| E11 | The rooster sheet uses a Tikka Red backdrop instead of cream so the cream body shows. Measured on the image: backdrop #B8023C, body #F2E2C8, wattle #D01145. The 3D build will use the exact brand values | Nothing needed |
 
 ## F. Reference study: parts not seen, and checks only Jasraaj can run
 
@@ -108,4 +111,4 @@ Checks for Jasraaj, on his own laptop and phone. The full steps are the seven it
 
 ## Recommended next step
 
-Jasraaj looks at the first test sheet and says yes or lists changes. Nothing else in Phase 2A is generated before that. A9 (the sticker set), D1 (the media upload) and B1 (the `CLAUDE.md` conflict) are still needed before Phases 3 and 4.
+Jasraaj approves the Phase 2A images or lists changes, and answers E5 to E9. Then Phase 2B can start. A9 (sticker set), D1 (media upload) and B1 (the `CLAUDE.md` conflict) are still needed before Phases 3 and 4.

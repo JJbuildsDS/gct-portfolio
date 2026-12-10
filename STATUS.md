@@ -7,7 +7,7 @@ Studio GCT portfolio website. Read this, `CREDITS.md` and `GAPS.md` at the start
 | Phase | State |
 | --- | --- |
 | 1. Study and direction | Done and approved by Jasraaj on 10 Dec 2026 |
-| 2A. Avatar sheets | In progress. Test sheet v1 for one founder made on 10 Dec 2026. Waiting for Jasraaj's approval before any other sheet is generated |
+| 2A. Avatar sheets | Done on 10 Dec 2026. Waiting for Jasraaj's approval. Phase 2B must not start before it |
 | 2B. 3D characters | Not started |
 | 3. Hero | Not started |
 | 4. Portfolio | Not started |
@@ -49,17 +49,23 @@ Nothing. Phase 1 added markdown files only. The live site, /avantus and /pdf are
 - Typefaces: Jasraaj asked that the font fit the site and allows a change. All three brand book faces are kept. Unbounded's wide, rounded, heavy letters suit the chunky rounded avatars and the wordmark. No other typeface was tested.
 - Still open: confirmation of the sticker set, the media upload and the `CLAUDE.md` conflict. See `GAPS.md`.
 
-## Phase 2A so far
+## Phase 2A outputs
 
-Branch `claude/project-thread-10clci`, based on the Phase 1 branch. Notes are in `docs/phase-2a/AVATAR_SHEETS.md`.
+Branch `claude/project-thread-10clci`, based on the final Phase 1 commit. Method, settings and checks are in `docs/phase-2a/AVATAR_SHEETS.md`.
 
-- One test concept sheet exists: founder 1 of 3 (Jasraaj), front, side and back, eyes visible, no sunglasses. It is in the private project files at `phase-2a/sheets/jasraaj-test-sheet-v1.png` (2304 x 1296 PNG). It is not in this repo.
-- Spend: 13 credits. Running total 13 of 300. See `CREDITS.md`.
-- Not made yet, by rule: the other two founders, the rooster, and the three sunglasses-on checks. They wait for approval of the test sheet.
-- Checked by eye on the test sheet: three views of one character, same clothes and colours in each, eyes modelled and visible, no text, no logos, flat cream backdrop. Whether it looks like the person is for Jasraaj to judge.
-- Not tested: whether a 3D tool can build a model from this sheet. That is the first step of Phase 2B.
-- Decided by Jasraaj after Phase 1 was approved: hero stickers are icon stickers (a picture of the interest), not pills with the word on them. Recorded in `docs/phase-1/DIRECTION.md`, section 6, for Phase 3.
+In the private project files, folder `phase-2a/` (not in this repo, which is public):
+- `phase-2a-overview.jpg`: all seven current images on one page.
+- `sheets/`: three founder sheets (front, side, back, eyes visible), one rooster sheet (sunglasses on), three sunglasses-on checks, plus two superseded versions kept for the record.
+- `PROMPTS.md`: every prompt, reference and history id. `refs/`: the photo crops used as references.
+
+Spend: 136 of 300 credits, ten generations. See `CREDITS.md`.
+
+Decided by Jasraaj during the phase: the test sheet direction was accepted with about 10% less face detail, and founder 2 wears a hoodie and cargos, not a kurta. Hero stickers are icon stickers (a picture of the interest), not word pills; recorded in `docs/phase-1/DIRECTION.md`, section 6, for Phase 3.
+
+## What was tested
+
+Every image was downloaded and looked at in full and in close crops. Checked: three matching views per sheet, same clothes and colours in each view, eyes modelled and visible on the default sheets, sunglasses as one separate pair on the checks, no text, no logos, no voxel or farm styling, flat backdrop. Backdrop and rooster colours were measured by pixel. Not tested: whether a 3D tool can build models from these sheets. That is Phase 2B's first question.
 
 ## Next step
 
-Jasraaj approves the test sheet or asks for changes. After a yes: sheets for the other two founders and the rooster, then one sunglasses-on check per founder, each priced first and logged. Then stop for approval. Phase 2B does not start before that.
+Jasraaj approves the Phase 2A images or asks for changes, and answers the open points in `GAPS.md` section E. Then Phase 2B: check which approved tool can turn the sheets into rigged 3D models, state its cost and ask before using it.

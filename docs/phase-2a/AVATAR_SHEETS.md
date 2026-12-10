@@ -4,8 +4,8 @@ Working notes for the avatar concept sheets. This repo is public, so the sheets 
 
 ## Order of work
 
-1. One test sheet for one founder. Stop for approval. Done on 10 Dec 2026, waiting for the answer.
-2. After a yes: sheets for the other two founders and the rooster, plus one sunglasses-on check per founder. Stop for approval.
+1. One test sheet for one founder. Stop for approval. Done. Jasraaj accepted the direction and asked for about 10% less face detail.
+2. Sheets for the other two founders and the rooster, plus one sunglasses-on check per founder. Done on 10 Dec 2026. Waiting for approval.
 
 ## Tool and settings
 
@@ -15,10 +15,10 @@ Working notes for the avatar concept sheets. This repo is public, so the sheets 
 | Model | GPT Image 2.5 Sunburst, image to image |
 | Size | 2K, 16:9. Delivered as 2304 x 1296 PNG |
 | Quality | Medium |
-| References | Two photos of the founder: one for the face, one for build and clothes. Captions burnt into the photos were cropped or patched out first |
-| Price | 14 at list for these settings, 13 charged after the plan discount |
+| References | For founder sheets: the approved founder 1 sheet v2 as a style and layout reference, plus up to three photo crops of the founder. Captions burnt into the photos were cropped or patched out first. For the rooster: the style sheet plus the supplied rooster logo PNG |
+| Price | 12 to 20 at list depending on the number of references, 13 to 18 charged after the plan discount |
 
-Why this model: it was the lowest priced model on the list described as quality and editing focused that also accepts reference photos. At 13 credits a sheet, the six images still to make come to about 78 credits, which leaves room for redos inside the 300 cap.
+Why this model: it was the lowest priced model on the list described as quality and editing focused that also accepts reference photos.
 
 No reference site image was uploaded or used as a style reference. The style is described in words only.
 
@@ -50,7 +50,7 @@ Looked at the full image and at close crops of the heads, hands and feet.
 | Backdrop | Flat cream, measured #F9EEDE to #FAEFDE at six points. The target is #FAF1E0. Close, and it will be replaced by the real backdrop in the scene |
 | Proportions | Head is about 29% of total height, measured on the front view. The brief's reference sits near one third |
 | Pose | A-pose in all three views |
-| Side asked for | Left was asked for. The sheet shows the right side |
+| Side asked for | Left. The figure faces right, which shows the left side, as asked |
 | Voxel, pixel or farm styling | None |
 
 Open points on v1, for Jasraaj to judge:
@@ -60,12 +60,19 @@ Open points on v1, for Jasraaj to judge:
 
 Not tested: turning the sheet into a 3D model. That is the first question of Phase 2B and needs its own cost check.
 
-## Plan for the rest of the phase, after approval
+## The full set, 10 Dec 2026
 
-| Image | Count | Estimated credits |
+| Image | Credits | What was checked |
 | --- | --- | --- |
-| Founder sheets for the other two | 2 | about 26 |
-| Rooster sheet, sunglasses always on | 1 | about 13 |
-| Sunglasses-on check, one per founder | 3 | about 39 |
+| Founder 1 sheet v2 | 14 | Same design as v1, smoother skin, stubble as one soft shape, fewer creases. The change is modest, as asked |
+| Founder 2 sheet v1 | 18 | Hoodie and cargos as asked. Beard, ear studs and build from the photos. Hair reads wavier than the photos, logged in `GAPS.md` E7 |
+| Founder 3 sheet v1 | 17 | Superseded. A letter on the shoes read as a real brand mark |
+| Founder 3 sheet v2 | 14 | Same sheet with plain unbranded trainers. Clear glasses by default, eyes visible through them |
+| Rooster sheet v1 | 15 | Follows the logo: bell body, three-bump comb, diamond beak, teardrop wattle, flat-top black sunglasses in all three views. Cream, red and black only |
+| Founder 1 sunglasses check | 14 | One designed pair, the same in front, three-quarter and side |
+| Founder 2 sunglasses check | 16 | Pair based on the one in his photos: square black frames, amber-to-brown lenses |
+| Founder 3 sunglasses check | 15 | Pair based on the one in his photos: small round wire frames, dark lenses. Clear glasses removed, one pair only |
 
-Estimates assume the same model and settings. Every price is checked with the cost tool before each generation and logged in `CREDITS.md`.
+Side views: each figure faces right, which shows the character's left side.
+
+Not tested: building a 3D model from any of these. That is Phase 2B.
