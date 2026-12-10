@@ -139,7 +139,7 @@ Rules:
 - Headlines in sentence case. At most 8 words and 3 lines (slide 33).
 - Unbounded never below 18 px and never for paragraphs (slide 28).
 - No small label sits above any headline. The brand book does this on every slide, but the website brief bans it, so the site drops it.
-- Space Grotesk appears only in tags, dates and units. If Jasraaj reads it as a code face, tags move to Instrument Sans SemiBold caps and Space Grotesk leaves the site.
+- Space Grotesk appears only in tags, dates and units. Confirmed by Jasraaj on 10 Dec 2026.
 - No Inter, no mono, no slab, no pixel faces in GCT's own interface.
 
 ### 2.3 Layout
@@ -182,6 +182,7 @@ Do not:
 - Gradients of red, glass, glow or drop shadows on the logo.
 - The shades glyph on a human face. Founders wear their own modelled sunglasses.
 - The Rooster without its shades.
+- The dish written out in words anywhere on the site. The plate is shown, not named (decided 10 Dec 2026).
 - Two accent colours in one section.
 - Stock photography or filters. Client photos are shown as shot.
 
@@ -242,7 +243,7 @@ Positions are indicative and will be set in Phase 3. No avatar is designed here.
 
 - Headline top left in Tikka Red, clear of the faces.
 - One long table across the middle. Jasraaj on the left, Manan in the middle, Shantanu on the right.
-- A steel plate of garlic chicken tikka at dead centre.
+- A steel plate of the dish at dead centre. It is shown and never named in words on the site.
 - A zone of personal objects in front of each seat.
 - The rooster laps the table on an oval path.
 - Five stickers float around the top right and far left.
@@ -258,7 +259,7 @@ Positions are indicative and will be set in Phase 3. No avatar is designed here.
 | Light | Soft, from above and in front, gentle contact shadows | Warm and friendly, never dramatic |
 | Table | One long slab, rounded edges | Shared ground. Three people, one studio |
 | Founders | Chunky, rounded, big heads, short limbs, matte, real clothes, modelled eyes | Likeable at a glance, recognisable to people who know them |
-| Plate of garlic chicken tikka | Steel plate, dead centre | The one shared interest. The only place the full dish appears |
+| The plate | Steel plate, dead centre | The one shared interest. Shown on the table and never named in words anywhere on the site |
 | Props | Each founder's interests from the brief, readable at thumbnail size | Personality without a word of copy |
 | Rooster | The mascot in 3D, shades always on, three brand colours only | Mischief. The thing that will not sit still |
 | Stickers | Five, floating, tilted, hard shadow | An invitation to play |
@@ -266,14 +267,14 @@ Positions are indicative and will be set in Phase 3. No avatar is designed here.
 
 ### 3.4 Props at each seat
 
-Copied from the interests list in the brief. Nothing added. Which few items make the launch scene is a Phase 3 choice within the 5 MB limit.
+Copied from the interests list in the brief, plus the three computers Jasraaj named on 10 Dec 2026. Nothing else added. Which few items make the launch scene is a Phase 3 choice within the 5 MB limit.
 
-- Jasraaj, left: two beagle brothers, politics, indie band posters, F1 in red, an AI assistant on his laptop, books.
-- Manan, middle: coffee, a white football kit and football, F1, cricket in a blue jersey, golden retriever, paintbrushes and art, camera, a cute monkey.
-- Shantanu, right: archery, coffee, headphones and music, highland cow and sheep, duck, cars, road trips.
-- All: garlic chicken tikka.
+- Jasraaj, left: two beagle brothers, politics, indie band posters, F1 in red, an AI assistant on his MacBook, books.
+- Manan, middle: a Windows PC, coffee, a white football kit and football, F1, cricket in a blue jersey, golden retriever, paintbrushes and art, camera, a cute monkey.
+- Shantanu, right: a black Windows laptop, archery, coffee, headphones and music, highland cow and sheep, duck, cars, road trips.
+- All: the plate in the middle of the table.
 
-Real brand marks (clubs, car makers, bands, software) appear only with Jasraaj's written confirmation. Otherwise the props are unbranded.
+Real brand marks (clubs, car makers, bands, software, computer makers) appear only with Jasraaj's written confirmation. Otherwise the props are unbranded. The three computers are recognisable by shape and colour and carry no maker logo until that confirmation arrives.
 
 ### 3.5 States, in order
 
@@ -299,7 +300,7 @@ One long home page for version 1, plus the routes that already exist and must ke
    #events         German Embassy Christmas Carnival. No files yet
                    Live events           waiting: in the deck, not in the brief
    #about          The three founders. Roles from brand book slide 88
-   #contact        One email, one button. Footer with credits
+   #contact        hello@studiogct.com, one button. Footer with credits
 
 /legacy            The current 3D chicken site, moved here
 /avantus           Instagram grid preview. Stays live at its address
@@ -317,7 +318,7 @@ Avantus and AHS inside the portfolio: waiting, need a yes before they appear as 
 
 | Group | Feature | How we will know it is done | Phase |
 | --- | --- | --- | --- |
-| Must-have | Fast first paint | Largest Contentful Paint under 2.5 s on 4G, measured | 5 |
+| Must-have | Fast first paint on phones | Largest Contentful Paint under 2.5 s on 4G on the mobile page, measured. Desktop is kept reasonably light | 5 |
 | Must-have | A phone page that feels normal | No live 3D, pixel ratio capped at 1.5, no dropped scrolls on a real phone | 5 |
 | Must-have | Readable project blocks | Tags, name, context, approach and media for every approved project | 4 |
 | Must-have | Only verified results | Every figure matches a row in CONTENT_AUDIT.md and shows its dates | 4 |
@@ -348,19 +349,25 @@ Avantus and AHS inside the portfolio: waiting, need a yes before they appear as 
 
 The four rows marked "new idea" come from this study, not from the brief. They are cheap to drop.
 
-## 6. Decisions needed from Jasraaj
+## 6. Decisions
 
-| # | Question | What the files say | Recommendation |
+Nine places where the supplied material pulled in two directions. Jasraaj answered all nine on 10 Dec 2026. One part of number 7 is still open.
+
+| # | Question | What the files say | Decided, 10 Dec 2026 |
 | --- | --- | --- | --- |
-| 1 | Which tagline leads the hero? | Brief: "The masala your brand needs." Deck cover: "Masala your brand needs." Brand book and deck last slide: "Your CMO, on hand." | Hero uses the brief's line. "Your CMO, on hand." goes in About and the footer |
-| 2 | May the site spell out Garlic Chicken Tikka? | Brand book slides 5, 16 and 57 say never expand GCT outside legal documents | Never as the company name. The dish on the table is allowed, as a dish |
-| 3 | Does the 3D rooster ever lose its shades? | Brand book slide 16: do not remove the shades | No. The sunglasses control changes the founders only |
-| 4 | Is Space Grotesk allowed for tags? | Brand book makes it the label face. The brief bans mono and code faces. It is not mono, but it is drawn from one | Keep it for tags, dates and units only |
-| 5 | Cream page or black page for the work? | Reference A is all black. Brand book default is cream, with black for night and film | Cream throughout, black for the Film section only |
-| 6 | Five floating stickers against "one sticker per tile"? | Brand book slides 38 and 41 limit stickers to one per tile | Treat the hero as a stated exception. Keep one per block everywhere else |
-| 7 | Which five stickers launch? | The brief says Jasraaj chooses. Not chosen yet | Start with interests listed for two founders in the brief: coffee and F1. Then three of football, cricket, music, road trips, archery, art |
-| 8 | Which domain and email? | Brief: studiogct.com. Brand book: studiogct.in and a .in address. Deck: a .com address | Needs an answer. Nothing is assumed |
-| 9 | Load speed target? | Brief: under 2.5 s on 4G. Brand book slide 68: under 1 s, images under 200 KB | Hold the brief's 2.5 s as the pass mark. A 3D hero cannot honestly promise 1 s |
+| 1 | Which tagline leads the hero? | Brief: "The masala your brand needs." Deck cover: "Masala your brand needs." Brand book and deck last slide: "Your CMO, on hand." | The hero uses "The masala your brand needs." The line "Your CMO, on hand." goes in About and the footer |
+| 2 | May the site spell out the full name behind GCT? | Brand book slides 5, 16 and 57 say never expand GCT outside legal documents | Never. The words are not written out anywhere on the site, including as a label for the dish. The plate stays in the scene, shown and not named |
+| 3 | Does the 3D rooster ever lose its shades? | Brand book slide 16: do not remove the shades | No. The rooster always has its sunglasses on. The control changes the founders only |
+| 4 | Is Space Grotesk allowed for tags? | Brand book makes it the label face. The brief bans mono and code faces. It is not mono, but it is drawn from one | Yes, for tags, dates and units only |
+| 5 | Cream page or black page for the work? | Reference A is all black. Brand book default is cream, with black for night and film | Cream throughout. Black for the Film section only |
+| 6 | Five floating stickers against "one sticker per tile"? | Brand book slides 38 and 41 limit stickers to one per tile | The hero is a stated exception. One sticker per block everywhere else |
+| 7 | Which five stickers launch? | The brief says Jasraaj chooses | Coffee and F1 are in. Still open: which three of football, cricket, music, road trips, archery and art |
+| 8 | Which domain and email? | Brief: studiogct.com. Brand book: studiogct.in. Deck: a .com address | studiogct.com and hello@studiogct.com |
+| 9 | Load speed target? | Brief: under 2.5 s on 4G. Brand book slide 68: under 1 s, images under 200 KB | The load target matters for the mobile site only: under 2.5 s on 4G there. Everything is kept reasonably light so no page is heavy to load. The 1 s figure is not used |
+
+Also decided on 10 Dec 2026: in the hero Jasraaj has a MacBook, Manan a Windows PC and Shantanu a black Windows laptop.
+
+How decision 2 is applied, as a working reading to confirm: the rule covers visible copy, labels, alt text, page titles and metadata on the new site. The existing site that moves to /legacy spells the name out in its title, metadata and copy. Whether the rule also covers /legacy is logged in `GAPS.md`.
 
 ## 7. Library versions checked
 

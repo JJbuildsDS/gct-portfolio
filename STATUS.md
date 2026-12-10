@@ -6,7 +6,7 @@ Studio GCT portfolio website. Read this, `CREDITS.md` and `GAPS.md` at the start
 
 | Phase | State |
 | --- | --- |
-| 1. Study and direction | Done on 10 Dec 2026. Waiting for Jasraaj's approval |
+| 1. Study and direction | Done on 10 Dec 2026. Decisions answered the same day. Waiting for Jasraaj's approval of the phase |
 | 2A. Avatar sheets | Not started. Must not start before Phase 1 is approved |
 | 2B. 3D characters | Not started |
 | 3. Hero | Not started |
@@ -42,7 +42,9 @@ Nothing. Phase 1 added markdown files only. The live site, /avantus and /pdf are
 - The brand book Figma file is a Slides file. Work from the PDF export unless Jasraaj supplies variable exports.
 - This repo is public. Keep founder photos, personal descriptions, pricing and unconfirmed client material out of it.
 - This repo's own `CLAUDE.md` and `PRD.md` describe the older Vite build and conflict with the new brief. See `GAPS.md` B1 before writing any code.
-- Open decisions are in `GAPS.md` section A. Phase 2A needs at least the photo gaps in section E answered.
+- Decided by Jasraaj on 10 Dec 2026 (full table in `docs/phase-1/DIRECTION.md` section 6): hero line "The masala your brand needs."; the full name behind GCT is never written out anywhere on the site, including for the dish; the rooster always wears its sunglasses; Space Grotesk for tags, dates and units only; cream pages with a black Film section; the hero may carry five stickers; domain studiogct.com and email hello@studiogct.com; the load target (LCP under 2.5 s on 4G) applies to the mobile site, with everything kept reasonably light.
+- Hero computers: Jasraaj a MacBook, Manan a Windows PC, Shantanu a black Windows laptop. No maker logos without written confirmation.
+- Still open: three of the five launch stickers (coffee and F1 are in), the media upload, the `CLAUDE.md` conflict and the photo gaps. See `GAPS.md`.
 
 ## Next step
 

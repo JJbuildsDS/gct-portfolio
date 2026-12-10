@@ -1,25 +1,35 @@
 # GAPS.md
 
-Missing facts, conflicts and things only Jasraaj can supply or run. Nothing listed here goes on the site until it is closed. Last updated 10 Dec 2026, end of Phase 1.
+Missing facts, conflicts and things only Jasraaj can supply or run. Nothing listed here goes on the site until it is closed. Last updated 10 Dec 2026, after Jasraaj's answers to the Phase 1 decisions.
 
 This repo is public. Items that involve personal details are described without names here. The named version is in the Phase 1 report to Jasraaj.
 
-## A. Decisions (each has a recommendation in docs/phase-1/DIRECTION.md, section 6)
+## A. Decisions
+
+Closed on 10 Dec 2026 by Jasraaj. Full wording is in docs/phase-1/DIRECTION.md, section 6.
+
+| # | Was | Decided |
+| --- | --- | --- |
+| A1 | Three versions of the tagline | Hero uses "The masala your brand needs." The line "Your CMO, on hand." goes in About and the footer |
+| A2 | Whether the full name behind GCT may be written out | Never, anywhere on the site, including as a label for the dish. The plate stays in the scene |
+| A3 | Rooster's shades against a sunglasses control | The rooster always has its sunglasses on. The control changes the founders only |
+| A5 | Space Grotesk | Kept for tags, dates and units only |
+| A7 | Cream or black page | Cream throughout. Black for the Film section only |
+| A8 | One sticker per tile against five in the hero | The hero is a stated exception |
+| A10 | Domain and email | studiogct.com and hello@studiogct.com |
+| A11 | Load target | Matters for the mobile site only: LCP under 2.5 s on 4G there. Everything kept reasonably light. The brand book's 1 s figure is not used |
+
+Still open:
 
 | # | Gap | Input needed |
 | --- | --- | --- |
-| A1 | Three versions of the tagline: the brief's "The masala your brand needs.", the deck cover's "Masala your brand needs.", and "Your CMO, on hand." in the brand book and deck | Which one leads the hero |
-| A2 | Brand book slides 5, 16 and 57 say never expand GCT. The brief calls the studio Garlic Chicken Tikka and puts the dish on the table | Whether the words "garlic chicken tikka" may appear, and where |
-| A3 | Brand book: never remove the Rooster's shades. Brief: a sunglasses control in the hero | Confirm the control changes the founders only |
-| A4 | Brand book: the shades glyph never sits on a face. Brief: founders get sunglasses | Confirm founders wear their own modelled pairs, not the glyph |
-| A5 | Space Grotesk is the brand book's label face. The brief bans mono and code faces | Keep it for tags and figures, or drop it |
-| A6 | Brand book puts a small label above every headline. The brief bans that | Confirm the site drops the labels |
-| A7 | Reference A is a black page. Brand book default is cream | Cream throughout with a black Film section, or another split |
-| A8 | Brand book: one sticker per tile. Brief: five stickers float on the hero | Confirm the hero is an exception |
-| A9 | The five launch stickers are not chosen | Five interests from the brief's list |
-| A10 | Domain and contact address differ: the brief says studiogct.com, the brand book says studiogct.in, the deck uses a .com address | The one domain and one email for the site |
-| A11 | Load target: brief says LCP under 2.5 s on 4G, brand book slide 68 says under 1 s | Which is the pass mark |
-| A12 | Real brand marks on props (clubs, car makers, bands, software) | Written confirmation per mark, or unbranded versions are used |
+| A9 | Launch stickers: coffee and F1 are in. Three more are not chosen | Three of football, cricket, music, road trips, archery, art |
+| A12 | Real brand marks on props (clubs, car makers, bands, software). This now includes the maker logos on the three computers in the hero: a MacBook, a Windows PC and a black Windows laptop | Written confirmation per mark. Until then the computers are drawn without logos |
+| A13 | Manan's "Windows PC": a desktop with a monitor, or a laptop | One word. Working assumption: a desktop, since the other two were named as laptops |
+| A14 | The site that moves to /legacy writes the full name out in its title, metadata and copy (`sources/index.html`, `package.json`). `static/avantus/index.html` does not contain it | Whether the "never written out" rule covers /legacy too. Nothing was changed |
+| A15 | Decision A2 is read as covering visible copy, labels, alt text, page titles and metadata on the new site | Say if that reading is too strict |
+
+Followed from the brief without a separate answer: the shades glyph is not placed on founders' faces (they wear their own modelled pairs), and no small label sits above any headline.
 
 ## B. Repo and build conflicts (must be settled before Phase 3)
 
@@ -92,4 +102,4 @@ Checks for Jasraaj, on his own laptop and phone. The full steps are the seven it
 
 ## Recommended next step
 
-Jasraaj answers section A, uploads D1, and says yes or no on B1. Then Phase 1 can be approved and Phase 2A can start with one test concept sheet for one founder.
+Jasraaj picks the last three stickers (A9), uploads D1, says yes or no on B1 and answers the photo gaps in section E. Then Phase 1 can be approved and Phase 2A can start with one test concept sheet for one founder.
