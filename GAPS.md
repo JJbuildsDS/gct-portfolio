@@ -23,11 +23,13 @@ Still open:
 
 | # | Gap | Input needed |
 | --- | --- | --- |
-| A9 | Launch stickers: coffee and F1 are in. Three more are not chosen | Three of football, cricket, music, road trips, archery, art |
+| A9 | Launch stickers. Jasraaj: coffee and F1 are in, and the stickers should be for all founders. Proposed set: coffee, F1, football, archery, music | A yes, or the names to swap |
 | A12 | Real brand marks on props (clubs, car makers, bands, software). This now includes the maker logos on the three computers in the hero: a MacBook, a Windows PC and a black Windows laptop | Written confirmation per mark. Until then the computers are drawn without logos |
 | A13 | Manan's "Windows PC": a desktop with a monitor, or a laptop | One word. Working assumption: a desktop, since the other two were named as laptops |
 | A14 | The site that moves to /legacy writes the full name out in its title, metadata and copy (`sources/index.html`, `package.json`). `static/avantus/index.html` does not contain it | Whether the "never written out" rule covers /legacy too. Nothing was changed |
 | A15 | Decision A2 is read as covering visible copy, labels, alt text, page titles and metadata on the new site | Say if that reading is too strict |
+
+Typefaces: Jasraaj said on 10 Dec 2026 that the site need not stick to the current fonts. All three brand book faces are kept, with the reasons in docs/phase-1/DIRECTION.md section 6.
 
 Followed from the brief without a separate answer: the shades glyph is not placed on founders' faces (they wear their own modelled pairs), and no small label sits above any headline.
 
@@ -76,9 +78,9 @@ Followed from the brief without a separate answer: the shades glyph is not place
 
 | # | Gap | Input needed |
 | --- | --- | --- |
-| E1 | No founder has a side or back view | One side and one back photo each, or a yes to design those views from the front |
-| E2 | One founder has no photo with sunglasses | A photo or a description of the pair |
-| E3 | One founder's default eyewear is an open question from the brief | Yes or no |
+| E1 | No founder has a side or back view | Closed 10 Dec 2026: design those views from the existing photos |
+| E2 | One founder has no photo with sunglasses | Closed 10 Dec 2026: design the pair from the existing photos. It will be shown in the Phase 2A sunglasses check for approval |
+| E3 | One founder's default eyewear was an open question from the brief | Closed 10 Dec 2026. The answer is in the private project notes |
 | E4 | Two photos are very small | Larger versions if they exist |
 
 ## F. Reference study: parts not seen, and checks only Jasraaj can run
@@ -102,4 +104,4 @@ Checks for Jasraaj, on his own laptop and phone. The full steps are the seven it
 
 ## Recommended next step
 
-Jasraaj picks the last three stickers (A9), uploads D1, says yes or no on B1 and answers the photo gaps in section E. Then Phase 1 can be approved and Phase 2A can start with one test concept sheet for one founder.
+Jasraaj confirms or corrects the sticker set (A9), uploads D1 and says yes or no on B1. Then Phase 1 can be approved and Phase 2A can start with one test concept sheet for one founder.

@@ -6,8 +6,8 @@ Studio GCT portfolio website. Read this, `CREDITS.md` and `GAPS.md` at the start
 
 | Phase | State |
 | --- | --- |
-| 1. Study and direction | Done on 10 Dec 2026. Decisions answered the same day. Waiting for Jasraaj's approval of the phase |
-| 2A. Avatar sheets | Not started. Must not start before Phase 1 is approved |
+| 1. Study and direction | Done and approved by Jasraaj on 10 Dec 2026 |
+| 2A. Avatar sheets | Next. Runs in its own thread, branching from `claude/project-thread-qxazqk` |
 | 2B. 3D characters | Not started |
 | 3. Hero | Not started |
 | 4. Portfolio | Not started |
@@ -44,8 +44,11 @@ Nothing. Phase 1 added markdown files only. The live site, /avantus and /pdf are
 - This repo's own `CLAUDE.md` and `PRD.md` describe the older Vite build and conflict with the new brief. See `GAPS.md` B1 before writing any code.
 - Decided by Jasraaj on 10 Dec 2026 (full table in `docs/phase-1/DIRECTION.md` section 6): hero line "The masala your brand needs."; the full name behind GCT is never written out anywhere on the site, including for the dish; the rooster always wears its sunglasses; Space Grotesk for tags, dates and units only; cream pages with a black Film section; the hero may carry five stickers; domain studiogct.com and email hello@studiogct.com; the load target (LCP under 2.5 s on 4G) applies to the mobile site, with everything kept reasonably light.
 - Hero computers: Jasraaj a MacBook, Manan a Windows PC, Shantanu a black Windows laptop. No maker logos without written confirmation.
-- Still open: three of the five launch stickers (coffee and F1 are in), the media upload, the `CLAUDE.md` conflict and the photo gaps. See `GAPS.md`.
+- Stickers: Jasraaj wants them to cover all founders. Proposed launch set, not yet confirmed: coffee, F1, football, archery, music.
+- Avatars: side and back views, and sunglasses with no photo to copy, are designed from the existing photos. The eyewear answer is in the private project notes.
+- Typefaces: Jasraaj asked that the font fit the site and allows a change. All three brand book faces are kept. Unbounded's wide, rounded, heavy letters suit the chunky rounded avatars and the wordmark. No other typeface was tested.
+- Still open: confirmation of the sticker set, the media upload and the `CLAUDE.md` conflict. See `GAPS.md`.
 
 ## Next step
 
-Wait for Jasraaj's approval of Phase 1. Then Phase 2A: one test concept sheet for one founder, with the OpenArt price checked first, and stop for approval.
+Phase 2A: one test concept sheet for one founder, with the OpenArt price checked first, and stop for approval.
