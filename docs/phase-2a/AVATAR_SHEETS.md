@@ -66,6 +66,7 @@ Not tested: turning the sheet into a 3D model. That is the first question of Pha
 | --- | --- | --- |
 | Founder 1 sheet v2 | 14 | Same design as v1, smoother skin, stubble as one soft shape, fewer creases. The change is modest, as asked |
 | Founder 2 sheet v1 | 18 | Hoodie and cargos as asked. Beard, ear studs and build from the photos. Hair reads wavier than the photos, logged in `GAPS.md` E7 |
+| Founder 2 sheet v2, 14 Dec | 16 | Hair redone as straight and swept up, after Jasraaj chose a redo. Front view now reads straight and sleek. Side and back still show some clumped texture on top |
 | Founder 3 sheet v1 | 17 | Superseded. A letter on the shoes read as a real brand mark |
 | Founder 3 sheet v2 | 14 | Same sheet with plain unbranded trainers. Clear glasses by default, eyes visible through them |
 | Rooster sheet v1 | 15 | Follows the logo: bell body, three-bump comb, diamond beak, teardrop wattle, flat-top black sunglasses in all three views. Cream, red and black only |

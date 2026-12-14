@@ -4,7 +4,7 @@ OpenArt spend log for the Studio GCT website. Budget: 300 credits for the whole 
 
 ## Running total
 
-**136 of 300 credits spent.** 164 left. The stop-and-ask line is 250.
+**152 of 300 credits spent.** 148 left. The stop-and-ask line is 250.
 
 ## Log
 
@@ -20,12 +20,13 @@ OpenArt spend log for the Studio GCT website. Budget: 300 credits for the whole 
 | 10 Dec 2026 | 2A | OpenArt, GPT Image 2.5 Sunburst, image to image, 2K, 16:9, medium, 1 reference (founder 1 sheet v2) | Founder 1 sunglasses-on check | 14 | 105 |
 | 10 Dec 2026 | 2A | OpenArt, GPT Image 2.5 Sunburst, image to image, 2K, 16:9, medium, 2 references (founder 2 sheet, 1 photo) | Founder 2 sunglasses-on check | 16 | 121 |
 | 10 Dec 2026 | 2A | OpenArt, GPT Image 2.5 Sunburst, image to image, 2K, 16:9, medium, 2 references (founder 3 sheet v2, 1 photo) | Founder 3 sunglasses-on check | 15 | 136 |
+| 14 Dec 2026 | 2A | OpenArt, GPT Image 2.5 Sunburst, image to image, 2K, 16:9, medium, 2 references (founder 2 sheet v1, 1 photo) | Founder 2 sheet v2: straighter hair, as Jasraaj chose | 16 | 152 |
 
 ## How the price was checked
 
 Before every generation the OpenArt cost tool was run with the exact settings and references. It gives a list price that rises with the number of references (12 with none, up to 20 with four). The account's plan takes 10% off generations made through this connection, rounded to a whole credit, and every charge above is that discounted figure.
 
-The account balance was read before and after: 11,578 at the start of Phase 2A and 11,442 after the last image. The difference is 136, which matches the log.
+The account balance was read before and after: 11,578 at the start of Phase 2A and 11,442 after the last image. The difference is 136, which matches the log. The balance then fell to 10,385 between 10 and 14 Dec through use outside this project, which is not counted here. The 14 Dec image took it from 10,385 to 10,369, a charge of 16.
 
 High quality at the same size was quoted at 37 at list price and was not used.
 

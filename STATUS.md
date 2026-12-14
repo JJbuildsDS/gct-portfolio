@@ -58,7 +58,7 @@ In the private project files, folder `phase-2a/` (not in this repo, which is pub
 - `sheets/`: three founder sheets (front, side, back, eyes visible), one rooster sheet (sunglasses on), three sunglasses-on checks, plus two superseded versions kept for the record.
 - `PROMPTS.md`: every prompt, reference and history id. `refs/`: the photo crops used as references.
 
-Spend: 136 of 300 credits, ten generations. See `CREDITS.md`.
+Spend: 152 of 300 credits, eleven generations. On 14 Dec founder 2's sheet was redone with straighter hair, as Jasraaj chose. See `CREDITS.md`.
 
 Decided by Jasraaj during the phase: the test sheet direction was accepted with about 10% less face detail, and founder 2 wears a hoodie and cargos, not a kurta. Hero stickers are icon stickers (a picture of the interest), not word pills; recorded in `docs/phase-1/DIRECTION.md`, section 6, for Phase 3.
 
