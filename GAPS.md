@@ -1,6 +1,6 @@
 # GAPS.md
 
-Missing facts, conflicts and things only Jasraaj can supply or run. Nothing listed here goes on the site until it is closed. Last updated 14 Dec 2026, during Phase 2B.
+Missing facts, conflicts and things only Jasraaj can supply or run. Nothing listed here goes on the site until it is closed. Last updated 14 Dec 2026, at the end of Phase 2B.
 
 This repo is public. Items that involve personal details are described without names here. The named version is in the Phase 1 report to Jasraaj.
 
@@ -113,14 +113,16 @@ Checks for Jasraaj, on his own laptop and phone. The full steps are the seven it
 
 | # | Gap | Input needed |
 | --- | --- | --- |
-| G1 | The tool for the three founder models is not chosen. OpenArt has no 3D model. Options and prices are in `CREDITS.md`. Jasraaj ruled out hand-built founders on 14 Dec 2026 | Jasraaj's pick between Meshy and Figma Weave, or another route he names. Meshy also needs a Pro subscription, an API key stored as an environment secret, and its hosts allowed in the cloud environment |
-| G2 | An AI tool builds one fused mesh. One founder's sheet shows everyday eyewear on the face, so the tool would fuse it to the head, and it could not come off when the sunglasses go on | Either one image edit to make an eyewear-free sheet for that founder (about 14 to 16 OpenArt credits, and OpenArt is limited to the Phase 2A thread), or accept fused frames. To be asked once the tool is chosen |
+| G1 | The route for the three founder models | Closed 14 Dec 2026. Jasraaj asked for the founders to be made the way the rooster was made: by hand, at no cost. No paid tool was used |
+| G2 | The hand-built founders are simpler than the painted sheets. Build, clothes, colours, hair shape, beard and eyewear follow each sheet. Faces are plain, hair is rounded lobes or strands, and there is no fabric texture. The faces have no bones, so eyes and mouths do not move | Jasraaj's approval of the look, or a list of changes. A closer match to the sheets would need a paid 3D tool (prices in `CREDITS.md`) |
 | G3 | The rooster sheet fans the comb left to right in both the front and the side view. The model follows the front view and the logo, so from the side the comb reads as one lobe | Say if the comb should run front to back instead |
 | G4 | `Peek` leans one way only, to the character's own left | Nothing needed. The scene can turn the character |
-| G5 | The founder clips are hand-keyed poses, not captured motion. They read clearly but are stiffer than a motion library | Nothing needed now. Meshy's library would replace Run and Wave if that route is chosen |
-| G6 | The scale is a working value: founders 1.25 m, rooster 0.5 m | Check in the hero scene in Phase 3 |
-| G7 | No frame rate exists for any model. The check page runs on software graphics | A check on Jasraaj's laptop and phone once the hero is built |
+| G5 | The founder clips are hand-keyed poses, not captured motion. They read clearly but are stiffer than a motion library. A small crease can show on the front of a thigh in the seated clips | Say if any clip should be redone |
+| G6 | The scale is a working value: founders 1.30 m to the top of the hair, rooster 0.5 m | Check in the hero scene in Phase 3 |
+| G7 | No frame rate exists for any model. The check page was run on software graphics only and was not opened inside claude.ai | Jasraaj opens the check page on his laptop and phone and reads the frame rate shown there. A full check follows once the hero is built |
+| G8 | The sticker outfits (coffee, F1, football, archery, music) are not built. Each founder has only the everyday outfit. Top, bottom and shoes are separate nodes on the rig so outfits can swap | Built in Phase 3 with the sticker system, once the sticker set (A9) is confirmed |
+| G9 | In each founder file the sunglasses node is visible, and founder 3's everyday pair is too | Nothing needed. The site hides the sunglasses on load and swaps the two pairs |
 
 ## Recommended next step
 
-G1 first: the choice of tool for the founder models. E5, E6, E8 and E9 can be answered during Phase 2B. A9 (sticker set), D1 (media upload) and B1 (the `CLAUDE.md` conflict) are still needed before Phases 3 and 4.
+Jasraaj's approval of the three founders and the rooster (G2). E5, E6, E8 and E9 can be answered at the same time. A9 (sticker set), D1 (media upload) and B1 (the `CLAUDE.md` conflict) are still needed before Phases 3 and 4.

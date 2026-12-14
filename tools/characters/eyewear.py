@@ -30,16 +30,16 @@ def tortoise_pixels(size=64, seed=3):
 
 STYLES = {
     # thick tortoiseshell frame, dark green lenses
-    "tortoise_square": dict(shape="soft_rect", lens_width=0.064, lens_height=0.052, gap=0.017, rim=0.0085,
+    "tortoise_square": dict(shape="soft_rect", lens_width=0.064, lens_height=0.052, gap=0.021, rim=0.0085,
                             lens_thickness=0.009, arm_radius=0.005, frame="tortoise", lens=("#1C2A20", 0.12)),
     # matte black frame, warm brown lenses
-    "black_rect": dict(shape="soft_rect", lens_width=0.068, lens_height=0.047, gap=0.016, rim=0.0075,
+    "black_rect": dict(shape="soft_rect", lens_width=0.068, lens_height=0.047, gap=0.020, rim=0.0075,
                        lens_thickness=0.009, arm_radius=0.005, frame=("#151515", 0.7), lens=("#5E3319", 0.14)),
     # thin round wire frame, black lenses
-    "wire_round": dict(shape="round", lens_width=0.058, lens_height=0.058, gap=0.02, rim=0.0026,
+    "wire_round": dict(shape="round", lens_width=0.054, lens_height=0.054, gap=0.024, rim=0.0026,
                        lens_thickness=0.005, arm_radius=0.0022, frame=("#1B1B1B", 0.35), lens=("#0A0A0A", 0.1)),
     # everyday clear glasses: black frame, no lens mesh at all
-    "clear_square": dict(shape="soft_rect", lens_width=0.062, lens_height=0.05, gap=0.017, rim=0.007,
+    "clear_square": dict(shape="soft_rect", lens_width=0.062, lens_height=0.05, gap=0.021, rim=0.007,
                          lens_thickness=0.008, arm_radius=0.0045, frame=("#121212", 0.55), lens=None),
 }
 

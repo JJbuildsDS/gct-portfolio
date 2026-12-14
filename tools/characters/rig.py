@@ -29,12 +29,20 @@ def srgb_hex_to_linear(hex_colour):
     return (*out, 1.0)
 
 
-def make_material(name, hex_colour, roughness=0.85, metallic=0.0, alpha=1.0):
+COLOUR_LAYER = "Col"
+
+
+def make_material(name, hex_colour="#FFFFFF", roughness=0.85, metallic=0.0, alpha=1.0, vertex_colours=False):
+    """Flat material. With vertex_colours the mesh's own colours carry the look."""
     mat = bpy.data.materials.new(name)
     mat.use_nodes = True
     bsdf = next(n for n in mat.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
     rgba = srgb_hex_to_linear(hex_colour)
     bsdf.inputs["Base Color"].default_value = rgba
+    if vertex_colours:
+        node = mat.node_tree.nodes.new("ShaderNodeVertexColor")
+        node.layer_name = COLOUR_LAYER
+        mat.node_tree.links.new(node.outputs["Color"], bsdf.inputs["Base Color"])
     bsdf.inputs["Roughness"].default_value = roughness
     bsdf.inputs["Metallic"].default_value = metallic
     bsdf.inputs["Alpha"].default_value = alpha
@@ -102,6 +110,56 @@ def make_mesh_object(name, verts, faces, material=None, target_tris=None, smooth
         poly.use_smooth = True
     if material is not None:
         obj.data.materials.append(material)
+    return obj
+
+
+def sdf_gradient(fn, points, eps):
+    grad = np.empty_like(points)
+    for axis in range(3):
+        step = np.zeros(3)
+        step[axis] = eps
+        grad[:, axis] = fn(points + step) - fn(points - step)
+    length = np.linalg.norm(grad, axis=1, keepdims=True)
+    return grad / np.maximum(length, 1e-12)
+
+
+def set_normals(obj, normals):
+    obj.data.normals_split_custom_set_from_vertices([tuple(n) for n in normals])
+
+
+def set_colours(obj, rgb):
+    """Per-vertex colour, linear RGB in 0..1. One colour or one row per vertex."""
+    mesh = obj.data
+    rgb = np.asarray(rgb, dtype=np.float32)
+    if rgb.ndim == 1:
+        rgb = np.tile(rgb, (len(mesh.vertices), 1))
+    attr = mesh.color_attributes.get(COLOUR_LAYER) or mesh.color_attributes.new(COLOUR_LAYER, "FLOAT_COLOR", "POINT")
+    rgba = np.ones((len(mesh.vertices), 4), dtype=np.float32)
+    rgba[:, :3] = rgb
+    attr.data.foreach_set("color", rgba.ravel())
+    mesh.color_attributes.active_color = attr
+    mesh.color_attributes.render_color_index = list(mesh.color_attributes).index(attr)
+
+
+def linear(hex_colour):
+    return np.array(srgb_hex_to_linear(hex_colour)[:3], dtype=np.float32)
+
+
+def mesh_from_arrays(name, verts, faces, material=None, normals=None, colours=None):
+    """A mesh from explicit arrays, for parts built ring by ring."""
+    mesh = bpy.data.meshes.new(name)
+    mesh.from_pydata([tuple(v) for v in verts], [], [tuple(int(i) for i in f) for f in faces])
+    mesh.update()
+    obj = bpy.data.objects.new(name, mesh)
+    bpy.context.scene.collection.objects.link(obj)
+    for poly in mesh.polygons:
+        poly.use_smooth = True
+    if material is not None:
+        mesh.materials.append(material)
+    if normals is not None:
+        set_normals(obj, normals)
+    if colours is not None:
+        set_colours(obj, colours)
     return obj
 
 
@@ -250,4 +308,5 @@ def export_glb(path):
         export_lights=False,
         export_tangents=False,
         export_materials="EXPORT",
+        export_vertex_color="MATERIAL",
     )

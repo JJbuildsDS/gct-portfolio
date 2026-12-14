@@ -101,7 +101,7 @@ async function show(def, chosenButton) {
 
   const h = def.height;
   controls.target.set(0, h * 0.5, 0);
-  camera.position.set(h * 1.1, h * 0.75, h * 3.6);
+  camera.position.set(h * 0.85, h * 0.7, h * 2.7);
   controls.minDistance = h * 1.2;
   controls.maxDistance = h * 7;
   controls.update();

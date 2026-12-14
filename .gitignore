@@ -15,3 +15,5 @@ dist
 resources/*.blend1
 resources/*.blend2
 resources/*.blend3
+# Python bytecode
+__pycache__/
