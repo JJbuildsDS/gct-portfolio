@@ -1,6 +1,6 @@
 # GAPS.md
 
-Missing facts, conflicts and things only Jasraaj can supply or run. Nothing listed here goes on the site until it is closed. Last updated 10 Dec 2026, at the end of Phase 2A.
+Missing facts, conflicts and things only Jasraaj can supply or run. Nothing listed here goes on the site until it is closed. Last updated 14 Dec 2026, during Phase 2B.
 
 This repo is public. Items that involve personal details are described without names here. The named version is in the Phase 1 report to Jasraaj.
 
@@ -109,6 +109,18 @@ Checks for Jasraaj, on his own laptop and phone. The full steps are the seven it
 6. Digital Panda case study hover videos.
 7. Both sites on a real phone.
 
+## G. 3D characters (Phase 2B)
+
+| # | Gap | Input needed |
+| --- | --- | --- |
+| G1 | The tool for the three founder models is not chosen. OpenArt has no 3D model. Options and prices are in `CREDITS.md` | Jasraaj's pick on the decision card of 14 Dec 2026. Meshy also needs a Pro subscription, an API key stored as an environment secret, and its hosts allowed in the cloud environment |
+| G2 | An AI tool builds one fused mesh. One founder's sheet shows everyday eyewear on the face, so the tool would fuse it to the head, and it could not come off when the sunglasses go on | Either one image edit to make an eyewear-free sheet for that founder (about 14 to 16 OpenArt credits, and OpenArt is limited to the Phase 2A thread), or accept fused frames. To be asked once the tool is chosen |
+| G3 | The rooster sheet fans the comb left to right in both the front and the side view. The model follows the front view and the logo, so from the side the comb reads as one lobe | Say if the comb should run front to back instead |
+| G4 | `Peek` leans one way only, to the character's own left | Nothing needed. The scene can turn the character |
+| G5 | The founder clips are hand-keyed poses, not captured motion. They read clearly but are stiffer than a motion library | Nothing needed now. Meshy's library would replace Run and Wave if that route is chosen |
+| G6 | The scale is a working value: founders 1.25 m, rooster 0.5 m | Check in the hero scene in Phase 3 |
+| G7 | No frame rate exists for any model. The check page runs on software graphics | A check on Jasraaj's laptop and phone once the hero is built |
+
 ## Recommended next step
 
-Phase 2A was approved on 14 Dec 2026. E5, E6, E8 and E9 can be answered during Phase 2B. A9 (sticker set), D1 (media upload) and B1 (the `CLAUDE.md` conflict) are still needed before Phases 3 and 4.
+G1 first: the choice of tool for the founder models. E5, E6, E8 and E9 can be answered during Phase 2B. A9 (sticker set), D1 (media upload) and B1 (the `CLAUDE.md` conflict) are still needed before Phases 3 and 4.

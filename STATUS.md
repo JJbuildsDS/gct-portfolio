@@ -8,7 +8,7 @@ Studio GCT portfolio website. Read this, `CREDITS.md` and `GAPS.md` at the start
 | --- | --- |
 | 1. Study and direction | Done and approved by Jasraaj on 10 Dec 2026 |
 | 2A. Avatar sheets | Done and approved by Jasraaj on 14 Dec 2026, at 152 of 300 credits |
-| 2B. 3D characters | Not started |
+| 2B. 3D characters | In progress since 14 Dec 2026. Rooster built. Founders wait on Jasraaj's choice of tool |
 | 3. Hero | Not started |
 | 4. Portfolio | Not started |
 | 5. Mobile and launch | Not started |
@@ -66,6 +66,28 @@ Decided by Jasraaj during the phase: the test sheet direction was accepted with 
 
 Every image was downloaded and looked at in full and in close crops. Checked: three matching views per sheet, same clothes and colours in each view, eyes modelled and visible on the default sheets, sunglasses as one separate pair on the checks, no text, no logos, no voxel or farm styling, flat backdrop. Backdrop and rooster colours were measured by pixel. Not tested: whether a 3D tool can build models from these sheets. That is Phase 2B's first question.
 
+## Phase 2B so far
+
+Branch `claude/project-thread-8nf37o`, based on the Phase 2A branch. Build scripts and notes are in `tools/characters/` (start with its `README.md`).
+
+First step, done on 14 Dec 2026 with nothing spent: which tool can turn the sheets into 3D.
+- OpenArt cannot. Its model list holds image and video models only.
+- Blender runs headless in the cloud container as the `bpy` Python module (5.3.1), so rigging, props and export need nothing on Jasraaj's Mac.
+- Three routes were put to Jasraaj on a decision card: Meshy Pro for one month at US$20 (recommended), Figma Weave credits, or a free hand-built route. The numbers are in `GAPS.md` section G. No answer yet.
+
+Built at no cost while that is open:
+- The rooster, modelled by hand from the approved sheet in brand colours, sunglasses always on. Twelve bones, four clips (Idle, Run, Peek, Wave), 15,124 triangles, 162 KB after compression.
+- A hand-built founder base with a Mixamo-named skeleton and seven clips: Sit_Idle, Sit_Work, Stand_Up, Run, Peek, Wave and a standing Idle. It is the free route and the stand-in for testing clips. One founder built this way is 401 KB after compression. It is clearly simpler than the sheets.
+- Four eyewear designs as separate meshes: three sunglasses, one per founder, and one everyday pair. The site shows or hides a node; nothing is baked into a face.
+- A check page and screenshot script, and a compression script.
+
+In the private project files, folder `phase-2b/`: `models/rooster.glb`, `inputs/` (front, side and back crops of each sheet, ready for a 3D tool) and `checks/` (screenshots).
+
+## What was tested in Phase 2B
+
+- Every GLB named above was loaded in headless Chromium (three.js, software graphics, 1600 px wide) through `tools/characters/viewer/shoot.mjs`. The rooster was looked at from four angles and at eight frames of each clip, before and after compression. The free founder was looked at the same way, with sunglasses on and off.
+- Not tested: frame rate (software graphics cannot give one), any real browser or phone, the models inside the hero scene, and any AI-made founder model, since none exists yet.
+
 ## Next step
 
-Phase 2B: check which approved tool can turn the approved sheets into rigged 3D models, state its cost and ask before using it. Jasraaj approved the set as is on 14 Dec 2026, so founder 2's sunglasses check keeps the earlier hair; the 3D model follows sheet v2. The open points in `GAPS.md` section E can be settled during 2B.
+Jasraaj picks a route for the three founder models (`GAPS.md` G1). Then: build the founders, fit the eyewear and clips to them, compress, check the total against the 5 MB hero budget and stop for approval.

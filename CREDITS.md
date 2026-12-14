@@ -21,6 +21,7 @@ OpenArt spend log for the Studio GCT website. Budget: 300 credits for the whole 
 | 10 Dec 2026 | 2A | OpenArt, GPT Image 2.5 Sunburst, image to image, 2K, 16:9, medium, 2 references (founder 2 sheet, 1 photo) | Founder 2 sunglasses-on check | 16 | 121 |
 | 10 Dec 2026 | 2A | OpenArt, GPT Image 2.5 Sunburst, image to image, 2K, 16:9, medium, 2 references (founder 3 sheet v2, 1 photo) | Founder 3 sunglasses-on check | 15 | 136 |
 | 14 Dec 2026 | 2A | OpenArt, GPT Image 2.5 Sunburst, image to image, 2K, 16:9, medium, 2 references (founder 2 sheet v1, 1 photo) | Founder 2 sheet v2: straighter hair, as Jasraaj chose | 16 | 152 |
+| 14 Dec 2026 | 2B | None. OpenArt's model list was read, which costs nothing. The rooster, the founder base, the eyewear and the clips were built in code | Tool check and hand-built models | 0 | 152 |
 
 ## How the price was checked
 
@@ -33,6 +34,14 @@ High quality at the same size was quoted at 37 at list price and was not used.
 ## Other paid tools
 
 None used. Any other paid tool needs its cost stated and a yes from Jasraaj first.
+
+Asked on 14 Dec 2026, not yet answered and nothing spent: a tool to turn the founder sheets into 3D models. Prices as read that day:
+
+| Tool | Price | What it would be used for |
+| --- | --- | --- |
+| Meshy Pro | US$20 for one month, 1,000 Meshy credits. Its API price list: 30 credits for a textured model from several views, 5 to rig it, 3 per library clip, 10 per clip made from a text prompt | Three founder models, their rigs and most clips. Estimate from that list: 60 to 100 credits per founder |
+| Figma Weave | Weave credits from the connected Figma account. Estimates shown per run: Meshy 7.1 Multi-Image 109, Hunyuan 3D V3 106, Tripo H3.1 53, Rodin V2 36. No rigging model | Founder meshes only. Estimate: 450 to 900 credits with one redo each. Jasraaj's Weave balance could not be read |
+| Hand-built in code | Nothing | A simpler founder, already working as a base |
 
 ## Attribution kept from the existing site
 
