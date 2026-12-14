@@ -113,7 +113,7 @@ Checks for Jasraaj, on his own laptop and phone. The full steps are the seven it
 
 | # | Gap | Input needed |
 | --- | --- | --- |
-| G1 | The tool for the three founder models is not chosen. OpenArt has no 3D model. Options and prices are in `CREDITS.md` | Jasraaj's pick on the decision card of 14 Dec 2026. Meshy also needs a Pro subscription, an API key stored as an environment secret, and its hosts allowed in the cloud environment |
+| G1 | The tool for the three founder models is not chosen. OpenArt has no 3D model. Options and prices are in `CREDITS.md`. Jasraaj ruled out hand-built founders on 14 Dec 2026 | Jasraaj's pick between Meshy and Figma Weave, or another route he names. Meshy also needs a Pro subscription, an API key stored as an environment secret, and its hosts allowed in the cloud environment |
 | G2 | An AI tool builds one fused mesh. One founder's sheet shows everyday eyewear on the face, so the tool would fuse it to the head, and it could not come off when the sunglasses go on | Either one image edit to make an eyewear-free sheet for that founder (about 14 to 16 OpenArt credits, and OpenArt is limited to the Phase 2A thread), or accept fused frames. To be asked once the tool is chosen |
 | G3 | The rooster sheet fans the comb left to right in both the front and the side view. The model follows the front view and the logo, so from the side the comb reads as one lobe | Say if the comb should run front to back instead |
 | G4 | `Peek` leans one way only, to the character's own left | Nothing needed. The scene can turn the character |

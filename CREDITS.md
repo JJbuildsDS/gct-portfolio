@@ -41,7 +41,7 @@ Asked on 14 Dec 2026, not yet answered and nothing spent: a tool to turn the fou
 | --- | --- | --- |
 | Meshy Pro | US$20 for one month, 1,000 Meshy credits. Its API price list: 30 credits for a textured model from several views, 5 to rig it, 3 per library clip, 10 per clip made from a text prompt | Three founder models, their rigs and most clips. Estimate from that list: 60 to 100 credits per founder |
 | Figma Weave | Weave credits from the connected Figma account. Estimates shown per run: Meshy 7.1 Multi-Image 109, Hunyuan 3D V3 106, Tripo H3.1 53, Rodin V2 36. No rigging model | Founder meshes only. Estimate: 450 to 900 credits with one redo each. Jasraaj's Weave balance could not be read |
-| Hand-built in code | Nothing | A simpler founder, already working as a base |
+| Hand-built in code | Nothing | Used for the rooster. Ruled out for the founders by Jasraaj on 14 Dec 2026 |
 
 ## Attribution kept from the existing site
 

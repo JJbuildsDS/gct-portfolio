@@ -14,7 +14,8 @@ Nothing here is used by the site at run time. The site only loads the finished `
 | `build_rooster.py` | The rooster, modelled by hand from the approved sheet. Clips: Idle, Run, Peek, Wave |
 | `founder_base.py` | A hand-built chunky human base with a Mixamo-named skeleton |
 | `founder_anims.py` | Founder clips as readable poses: Sit_Idle, Sit_Work, Stand_Up, Run, Peek, Wave, Idle |
-| `build_founder_free.py` | Builds a founder from the hand-built base (the no-cost route, also the stand-in for testing clips) |
+| `build_founder_free.py` | Builds a figure from the hand-built base. Not used for the real founders. Kept as a stand-in for writing and testing clips and eyewear |
+| `preview/` | The interactive check page: pick a character and a clip, turn it, read the frame rate. Bundle `main.js` with esbuild and pack each GLB with `pack_model.mjs` |
 | `compress.mjs` | glTF-Transform pass: prune, resample, quantise, meshopt, WebP textures |
 | `viewer/` | A plain three.js page and a Playwright script that screenshots a GLB from set angles and clip frames |
 
