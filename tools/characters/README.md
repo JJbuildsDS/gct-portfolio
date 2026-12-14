@@ -12,11 +12,13 @@ Nothing here is used by the site at run time. The site only loads the finished `
 | `sculpt.py` | Founder mesh pieces: solids from soft shapes with even triangles and exact normals, thin strands, flat discs laid on a surface, raised panels, and the step that joins pieces into one skinned object |
 | `rig.py` | Blender helpers: materials, mesh clean-up, armature, skin weights, keyframes, GLB export |
 | `props.py`, `eyewear.py` | Glasses and sunglasses as separate meshes that the site shows or hides |
-| `build_rooster.py` | The rooster, modelled by hand from the approved sheet. Clips: Idle, Run, Peek, Wave |
+| `build_rooster.py` | The rooster, modelled by hand from the approved sheet. Clips: Idle, Run, Peek, Wave, Karate_Chop, Karate_Kick, Karate_Punch, Karate_Bow |
 | `founder_base.py` | The shared founder body: head, face, hands, hoodie or jacket, trousers, shoes, skin weights and a Mixamo-named skeleton. Every size and colour comes from a settings table |
 | `founder_styles.py` | The three founders as settings: build, hair, beard, clothes, colours and eyewear |
 | `build_founder.py` | Builds one founder with its eyewear and seven clips and writes a GLB |
 | `founder_anims.py` | Founder clips as readable poses: Sit_Idle, Sit_Work, Stand_Up, Run, Peek, Wave, Idle |
+| `anim_tools.py` | Smooth clips: a monotone spline through key poses, keyed on every frame, with a per-bone lag so each bone trails its parent |
+| `sheet_paint.py` | Colours a founder from its concept sheet: projects the front, side and back views onto the mesh as vertex colours, paints out the sheet's own eyes and glasses first, and keeps each node to its own colours |
 | `build_founder_free.py` | The old entry point. It now calls `build_founder.py` |
 | `preview/` | The interactive check page: pick a character and a clip, turn it, read the frame rate. Bundle `main.js` with esbuild and pack each GLB with `pack_model.mjs` |
 | `compress.mjs` | glTF-Transform pass: prune, resample, quantise, meshopt, WebP textures |
@@ -37,7 +39,7 @@ node tools/characters/viewer/shoot.mjs out/rooster.glb out/rooster --bg "#C40042
 node tools/characters/compress.mjs out/founder1.raw.glb out/founder1.glb
 ```
 
-`build_founder.py` also takes `--only Skin,Face,Hair` to build some parts and `--no-clips` to skip the animation, which is quicker while shaping. `compress.mjs --no-meshopt` writes a file that loads without the meshopt decoder; the check page uses those.
+`build_founder.py` also takes `--sheets <folder>/<name>` to paint the founder from sheet crops named `<name>-front.png`, `<name>-side.png` and `<name>-back.png` (1296 px squares). The crops are private and are not in this repo. Without `--sheets` the founder is built in flat colours. It also takes `--only Skin,Face,Hair` to build some parts and `--no-clips` to skip the animation, which is quicker while shaping. `compress.mjs --no-meshopt` writes a file that loads without the meshopt decoder; the check page uses those.
 
 The Node scripts need `three`, `@gltf-transform/core`, `@gltf-transform/extensions`, `@gltf-transform/functions`, `meshoptimizer`, `sharp` and `playwright`. The first six are already in this repo's `package.json` or come with it.
 
@@ -50,7 +52,8 @@ The Node scripts need `three`, `@gltf-transform/core`, `@gltf-transform/extensio
 - `Peek` leans to the character's own left. Turn the character to peek from the other side.
 - Each founder is a set of skinned nodes on one skeleton: `<Character>_Skin`, `_Face`, `_Hair`, `_Top`, `_Bottom`, `_Shoes` and `_Sunglasses`. Founder 3 also has `_Inner` and `_Glasses`. An outfit swap hides or replaces `_Top`, `_Bottom` and `_Shoes` and leaves the rest.
 - Eyewear is a node named `<Character>_Sunglasses` or `<Character>_Glasses`. Both are visible in the file, so the site must hide the sunglasses node on load. With sunglasses on, hide `_Glasses`. The rooster's sunglasses stay on.
-- Clothes and hair are one flat material each. `_Skin`, `_Face` and `_Shoes` carry their colours per vertex (`COLOR_0`) under one material, so changing those colours means rebuilding, not swapping a material. Founder 1's sunglasses frame uses one small texture.
+- When built with `--sheets`, `_Skin`, `_Hair`, `_Top`, `_Bottom`, `_Inner` and `_Shoes` carry their colours per vertex (`COLOR_0`) under one material each, so changing those colours means rebuilding, not swapping a material. An outfit swap replaces the node. Compression may merge identical materials, so a node's material name can belong to another node. Read nodes by node name, not material name.
+- All sunglasses use the rooster's design: flat-top black shades.
 - All three founders share bone names and clip names, so one piece of site code drives them all.
 - Do not call `skeleton.pose()` on the compressed files. Compression folds a de-quantising matrix into the skin, so restore saved bone transforms instead.
 
@@ -59,7 +62,7 @@ The Node scripts need `three`, `@gltf-transform/core`, `@gltf-transform/extensio
 - The check page runs on software graphics. It proves that a file loads, skins and animates. It says nothing about frame rate.
 - The rooster sheet shows the three lobe comb fanned left to right in the front view and again in the side view. One solid shape cannot do both, so the model follows the front view and the logo.
 - `compress.mjs` writes WebP textures. KTX2 needs the `ktx` command line tool and should replace WebP once textures are final.
-- The founders are built by hand in code from the approved sheets, at Jasraaj's request. They are smooth and rounded like the rooster and simpler than the painted sheets: plain faces, hair as rounded lobes or strands, no fabric texture.
+- The founders are built by hand in code from the approved sheets, at Jasraaj's request, and coloured from the sheets. They are close in colour and detail but not an exact match: vertex colour softens faces, head shapes are rounder than the sheets, and hair is still built from rounded strands and lobes.
 - The face has no bones. Eyes, brows and mouth do not move, so there is no blinking or talking. Hands are mitten shaped with no finger bones.
 - A small crease can show on the front of a thigh in the seated clips.
 - The sticker outfits are not built. Only the everyday outfit exists for each founder.

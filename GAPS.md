@@ -113,16 +113,18 @@ Checks for Jasraaj, on his own laptop and phone. The full steps are the seven it
 
 | # | Gap | Input needed |
 | --- | --- | --- |
-| G1 | The route for the three founder models | Closed 14 Dec 2026. Jasraaj asked for the founders to be made the way the rooster was made: by hand, at no cost. No paid tool was used |
-| G2 | The hand-built founders are simpler than the painted sheets. Build, clothes, colours, hair shape, beard and eyewear follow each sheet. Faces are plain, hair is rounded lobes or strands, and there is no fabric texture. The faces have no bones, so eyes and mouths do not move | Jasraaj's approval of the look, or a list of changes. A closer match to the sheets would need a paid 3D tool (prices in `CREDITS.md`) |
+| G1 | The route for the three founder models | 14 Dec 2026: Jasraaj chose to stay free in Blender with the sheets painted on, and said Figma could be tried if it gives better results. A Figma Weave test of one founder is prepared but waits on Jasraaj accepting the model provider's terms in the Weave app; its credit cost will be shown for approval before it runs |
+| G2 | Round 1 founders were rejected ("look nothing like the approved sheets"). Round 2 paints each sheet onto its founder and reshapes faces and hair against the sheets. It is closer but not exact: faces are softer and a little smudged, heads rounder, founder 2's hair helmet-like, founder 3's curls lobed, some trouser smudges. The faces have no bones, so eyes and mouths do not move | Jasraaj's approval of round 2, or a list of changes, or a yes to the Figma Weave test (G1) |
 | G3 | The rooster sheet fans the comb left to right in both the front and the side view. The model follows the front view and the logo, so from the side the comb reads as one lobe | Say if the comb should run front to back instead |
 | G4 | `Peek` leans one way only, to the character's own left | Nothing needed. The scene can turn the character |
-| G5 | The founder clips are hand-keyed poses, not captured motion. They read clearly but are stiffer than a motion library. A small crease can show on the front of a thigh in the seated clips | Say if any clip should be redone |
+| G5 | The founder clips are hand-keyed poses, not captured motion. Round 2 made them smoother (splines, every frame keyed, bones trailing each other), judged from stills only. A small crease can show on the front of a thigh in the seated clips | Jasraaj watches the clips on the check page and says if any should be redone |
 | G6 | The scale is a working value: founders 1.30 m to the top of the hair, rooster 0.5 m | Check in the hero scene in Phase 3 |
 | G7 | No frame rate exists for any model. The check page was run on software graphics only and was not opened inside claude.ai | Jasraaj opens the check page on his laptop and phone and reads the frame rate shown there. A full check follows once the hero is built |
 | G8 | The sticker outfits (coffee, F1, football, archery, music) are not built. Each founder has only the everyday outfit. Top, bottom and shoes are separate nodes on the rig so outfits can swap | Built in Phase 3 with the sticker system, once the sticker set (A9) is confirmed |
 | G9 | In each founder file the sunglasses node is visible, and founder 3's everyday pair is too | Nothing needed. The site hides the sunglasses on load and swaps the two pairs |
+| G10 | The rooster's four karate clips (chop, kick, punch, bow) are new and not yet placed in any scene. Where they play (hero, pop-ins) is not decided | Decide in Phase 3 or 4 |
+| G11 | Round 2 raised the four models from 1,715 KB to 2,474 KB, still under the 5 MB hero budget before the table and props | Check the full hero payload in Phase 3 |
 
 ## Recommended next step
 
-Jasraaj's approval of the three founders and the rooster (G2). E5, E6, E8 and E9 can be answered at the same time. A9 (sticker set), D1 (media upload) and B1 (the `CLAUDE.md` conflict) are still needed before Phases 3 and 4.
+Jasraaj's approval of the round 2 founders and the rooster's karate clips (G2), or a yes to the Figma Weave test (G1). E5, E6, E8 and E9 can be answered at the same time. A9 (sticker set), D1 (media upload) and B1 (the `CLAUDE.md` conflict) are still needed before Phases 3 and 4.

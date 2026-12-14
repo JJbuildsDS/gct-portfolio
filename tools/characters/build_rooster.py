@@ -16,6 +16,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import sdf  # noqa: E402
 import rig  # noqa: E402
 import props  # noqa: E402
+from anim_tools import Spline, bake  # noqa: E402
 
 # Brand book values (docs/phase-1/DIRECTION.md)
 MALAI_CREAM = "#FAF1E0"
@@ -275,7 +276,87 @@ def animate(arm):
             "wing.L": {"rot": (0, -8 * up, 0)},
             "tail": {"rot": (6 * up, 0, 6 * flap * up)},
         })
+    karate(a, d)
     a.finish()
+
+
+# ---------------------------------------------------------------- karate
+
+# Bones further out trail the body by a few frames, so strikes whip through.
+KARATE_LAG = {"body": 0.0, "head": 1.2, "comb": 3.0, "wattle": 2.6, "tail": 2.6,
+              "wing.L": 0.8, "wing.R": 0.8, "leg.L": 0.0, "leg.R": 0.0, "foot.L": 0.6, "foot.R": 0.6}
+
+
+def karate(a, d):
+    """Four karate clips, all in place, all starting and ending in the rest pose.
+
+    Karate_Chop: guard, right wing high, a sharp chop down, hold, back.
+    Karate_Kick: guard, chamber the right leg, front kick, recoil, back.
+    Karate_Punch: guard, left jab, right jab, a bigger right punch, back.
+    Karate_Bow: feet together, wings at the sides, a slow bow and back up.
+    """
+    rest = {b: {"rot": (0, 0, 0), "loc": (0, 0, 0)} for b in ("body",)}
+    rest.update({b: {"rot": (0, 0, 0)} for b in KARATE_LAG if b != "body"})
+
+    def pose(**bones):
+        out = {k: dict(v) for k, v in rest.items()}
+        for name, value in bones.items():
+            out[name.replace("_L", ".L").replace("_R", ".R")] = value
+        return out
+
+    # Guard: crouched, feet apart, both wings raised in front, head down a touch.
+    guard_bones = dict(
+        body={"rot": (4, 0, 0), "loc": (0, 0, -0.022 * d)}, head={"rot": (6, 0, 0)},
+        comb={"rot": (-4, 0, 0)}, tail={"rot": (8, 0, 0)},
+        wing_L={"rot": (-38, -48, 0)}, wing_R={"rot": (-38, 48, 0)},
+        leg_L={"rot": (0, -12, 0)}, leg_R={"rot": (0, 12, 0)},
+        foot_L={"rot": (0, 12, 0)}, foot_R={"rot": (0, -12, 0)})
+    guard = pose(**guard_bones)
+
+    def g(**changes):
+        bones = dict(guard_bones)
+        bones.update(changes)
+        return pose(**bones)
+
+    # Karate_Chop, 1.6 s
+    wind = g(body={"rot": (-6, 0, -14), "loc": (0, 0, -0.012 * d)}, head={"rot": (-4, 0, 6)},
+             wing_R={"rot": (24, 135, 0)}, wing_L={"rot": (-52, -40, 0)}, comb={"rot": (6, 0, 4)})
+    chop = g(body={"rot": (14, 0, 16), "loc": (0, 0, -0.03 * d)}, head={"rot": (14, 0, -8)},
+             wing_R={"rot": (-64, 40, 0), "scale": (1.0, 1.25, 1.0)}, wing_L={"rot": (-10, -30, 0)}, comb={"rot": (-14, 0, -6)},
+             tail={"rot": (-6, 0, -8)}, wattle={"rot": (18, 0, 0)})
+    settle = g(body={"rot": (12, 0, 14), "loc": (0, 0, -0.028 * d)}, head={"rot": (12, 0, -6)},
+               wing_R={"rot": (-60, 42, 0), "scale": (1.0, 1.2, 1.0)}, wing_L={"rot": (-12, -32, 0)})
+    bake(a, "Karate_Chop", Spline([(0, pose()), (7, guard), (17, wind), (21, chop), (24, settle), (34, settle),
+                                   (42, guard), (49, pose())]), 52, KARATE_LAG)
+
+    # Karate_Kick, 1.7 s
+    chamber = g(body={"rot": (-8, 6, 0), "loc": (0.012 * d, 0, -0.004 * d)}, head={"rot": (4, 0, 0)},
+                leg_R={"rot": (-62, 0, 0), "scale": (1.0, 1.2, 1.0)}, foot_R={"rot": (38, 0, 0)}, leg_L={"rot": (0, -4, 0)}, foot_L={"rot": (0, 4, 0)},
+                wing_L={"rot": (-20, -70, 0)}, wing_R={"rot": (-20, 70, 0)})
+    kick = g(body={"rot": (-24, 8, 0), "loc": (0.016 * d, 0.02 * d, 0.006 * d)}, head={"rot": (16, 0, 0)},
+             leg_R={"rot": (-84, 0, 0), "scale": (1.0, 2.0, 1.0)}, foot_R={"rot": (-14, 0, 0), "scale": (1.0, 1.15, 1.0)}, leg_L={"rot": (0, -4, 0)}, foot_L={"rot": (0, 4, 0)},
+             wing_L={"rot": (-6, -84, 0)}, wing_R={"rot": (-6, 84, 0)}, tail={"rot": (-12, 0, 0)},
+             comb={"rot": (10, 0, 0)}, wattle={"rot": (-16, 0, 0)})
+    bake(a, "Karate_Kick", Spline([(0, pose()), (7, guard), (15, chamber), (19, kick), (27, kick), (32, chamber),
+                                   (39, guard), (47, pose())]), 50, KARATE_LAG)
+
+    # Karate_Punch, 1.7 s
+    jab_l = g(body={"rot": (6, 0, -14), "loc": (0, 0, -0.022 * d)}, head={"rot": (6, 0, -4)},
+              wing_L={"rot": (-86, -58, 0), "scale": (1.0, 1.3, 1.0)}, wing_R={"rot": (-30, 44, 0)})
+    jab_r = g(body={"rot": (6, 0, 14), "loc": (0, 0, -0.022 * d)}, head={"rot": (6, 0, 4)},
+              wing_R={"rot": (-86, 58, 0), "scale": (1.0, 1.3, 1.0)}, wing_L={"rot": (-30, -44, 0)})
+    big_r = g(body={"rot": (12, 0, 22), "loc": (0, -0.01 * d, -0.03 * d)}, head={"rot": (10, 0, 8)},
+              wing_R={"rot": (-92, 66, 0), "scale": (1.0, 1.4, 1.0)}, wing_L={"rot": (-20, -36, 0)}, tail={"rot": (2, 0, 10)},
+              comb={"rot": (-10, 0, 8)}, wattle={"rot": (12, 0, 6)})
+    bake(a, "Karate_Punch", Spline([(0, pose()), (7, guard), (11, jab_l), (16, guard), (20, jab_r), (25, guard),
+                                    (29, big_r), (37, big_r), (44, guard), (50, pose())]), 53, KARATE_LAG)
+
+    # Karate_Bow, 1.8 s
+    tight = pose(wing_L={"rot": (0, 6, 0)}, wing_R={"rot": (0, -6, 0)})
+    bow = pose(body={"rot": (26, 0, 0), "loc": (0, 0, -0.01 * d)}, head={"rot": (16, 0, 0)},
+               wing_L={"rot": (0, 6, 0)}, wing_R={"rot": (0, -6, 0)}, comb={"rot": (-6, 0, 0)},
+               tail={"rot": (-14, 0, 0)}, wattle={"rot": (-20, 0, 0)})
+    bake(a, "Karate_Bow", Spline([(0, pose()), (8, tight), (20, bow), (34, bow), (46, tight), (52, pose())]), 55, KARATE_LAG)
 
 
 if __name__ == "__main__":

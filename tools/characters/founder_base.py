@@ -84,9 +84,10 @@ def head_sdf(p, cfg):
     f = cfg["face"]
     n = f.get("nose", 1.0)
     head = head_base(p, cfg)
-    tip = sdf.ellipsoid(p, (0, -0.123, 0.811), (0.0215 * n, 0.022, 0.0175))
-    bridge = sdf.round_cone(p, (0, -0.100, 0.846), (0, -0.119, 0.816), 0.009, 0.014)
-    wing = lambda q: sdf.sphere(q, (0.0165 * n, -0.111, 0.8055), 0.0105)
+    out = f.get("nose_out", 1.0)       # how far the nose stands off the face
+    tip = sdf.ellipsoid(p, (0, -0.100 - 0.023 * out, 0.811), (0.0215 * n, 0.022 * (0.5 + 0.5 * out), 0.0175))
+    bridge = sdf.round_cone(p, (0, -0.100, 0.846), (0, -0.100 - 0.019 * out, 0.816), 0.009, 0.014)
+    wing = lambda q: sdf.sphere(q, (0.0165 * n, -0.100 - 0.011 * out, 0.8055), 0.0105)
     nose = sdf.smin_all([tip, bridge, both(wing, p)], 0.008)
     head = sdf.smin(head, nose, 0.013)
 
@@ -560,12 +561,15 @@ def build(cfg, hair_pieces, only=None):
     painted = lambda key, rough: rig.make_material(f"{name}_{key}", "#FFFFFF", roughness=rough, vertex_colours=True)
 
     if wanted("Skin"):
-        head = sculpt.solid(lambda q: head_sdf(q, cfg), (-0.135, -0.150, 0.650), (0.135, 0.130, 0.985), 0.003, 6500)
+        # a painted face needs closer points to carry the sheet's detail
+        head_tris = 36000 if cfg.get("painted") else 6500
+        head = sculpt.solid(lambda q: head_sdf(q, cfg), (-0.135, -0.150, 0.650), (0.135, 0.130, 0.985), 0.003, head_tris)
         enlarge(paint_head(head, cfg)).weigh(weights_head)
         mouth = enlarge(mouth_piece(cfg)).weigh(head_only)
         arm_l = sculpt.solid(lambda q: left_arm(q, cfg), (0.150, -0.075, 0.275), (0.305, 0.055, 0.545), 0.0025, 2200, longest=0.024, relax=0)
         arm_l.paint(c["skin"]).weigh(weights_left_arm)
-        objects["Skin"] = sculpt.assemble(f"{name}_Skin", [head, mouth] + pair(arm_l), painted("Skin", 0.72), arm, h)
+        face_bits = [] if cfg.get("painted") else [mouth]          # a painted face carries its own mouth
+        objects["Skin"] = sculpt.assemble(f"{name}_Skin", [head] + face_bits + pair(arm_l), painted("Skin", 0.72), arm, h)
 
     if wanted("Face"):
         pieces = eye_pieces(cfg, 1) + eye_pieces(cfg, -1) + cfg.get("face_extras", lambda _cfg: [])(cfg)
@@ -575,7 +579,7 @@ def build(cfg, hair_pieces, only=None):
 
     if wanted("Hair"):
         brows = sculpt.solid(lambda q: brow_sdf(q, cfg), (-0.10, -0.135, 0.845), (0.10, -0.050, 0.905), 0.0014, 700)
-        pieces = [brows] + hair_pieces(cfg)
+        pieces = ([] if cfg.get("painted") else [brows]) + hair_pieces(cfg)
         for piece in pieces:
             enlarge(piece).weigh(head_only)
         objects["Hair"] = sculpt.assemble(f"{name}_Hair", pieces, flat("Hair", c["hair"], 0.62), arm, h)

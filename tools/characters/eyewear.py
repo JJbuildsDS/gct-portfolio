@@ -38,6 +38,11 @@ STYLES = {
     # thin round wire frame, black lenses
     "wire_round": dict(shape="round", lens_width=0.054, lens_height=0.054, gap=0.024, rim=0.0026,
                        lens_thickness=0.005, arm_radius=0.0022, frame=("#1B1B1B", 0.35), lens=("#0A0A0A", 0.1)),
+    # the rooster's GCT shades, scaled to a founder: flat top, straight brow bar,
+    # one matte black for frame and lenses. Every founder wears this pair.
+    "gct_shades": dict(shape="half", lens_width=0.074, lens_height=0.056, lift=-0.0055, gap=0.021, rim=0.0,
+                       lens_thickness=0.0064, arm_radius=0.0040, frame=("#0A0A0A", 0.35), lens=("#0A0A0A", 0.35),
+                       bar=(0.0088, 0.0080), bevel=0.0012),
     # everyday clear glasses: black frame, no lens mesh at all
     "clear_square": dict(shape="soft_rect", lens_width=0.062, lens_height=0.05, gap=0.021, rim=0.007,
                          lens_thickness=0.008, arm_radius=0.0045, frame=("#121212", 0.55), lens=None),
@@ -47,6 +52,7 @@ STYLES = {
 def add(name, style, arm, height, centre, face_wrap=0.16, arm_length=0.115, arm_spread=0.02, bone="Head"):
     """Build one pair, skin it to the head bone and return the object."""
     spec = STYLES[style]
+    centre = (centre[0], centre[1], centre[2] + spec.get("lift", 0.0))
     if spec["frame"] == "tortoise":
         frame_mat = rig.make_pattern_material(name + "_Frame", tortoise_pixels(), roughness=0.3)
     else:
@@ -57,7 +63,8 @@ def add(name, style, arm, height, centre, face_wrap=0.16, arm_length=0.115, arm_
         gap=spec["gap"] * height, centre=tuple(c * height for c in centre), wrap_radius=face_wrap * height,
         lens_material=lens_mat, frame_material=frame_mat, lens_thickness=spec["lens_thickness"] * height,
         rim=spec["rim"] * height, arm_length=arm_length * height, arm_radius=spec["arm_radius"] * height,
-        arm_drop=0.012 * height, arm_spread=arm_spread * height, bevel=0.0012 * height, uv_scale=16.0 / height)
+        arm_drop=0.012 * height, arm_spread=arm_spread * height, bevel=spec.get("bevel", 0.0012) * height,
+        bar=tuple(b * height for b in spec["bar"]) if spec.get("bar") else None, uv_scale=16.0 / height)
     obj = rig.join([frame, lens], name)
     rig.skin(obj, arm, {bone: np.ones(len(obj.data.vertices))})
     return obj

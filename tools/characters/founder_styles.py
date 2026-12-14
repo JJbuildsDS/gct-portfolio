@@ -101,7 +101,8 @@ def beard_sdf(p, cfg):
     base = fb.head_base(p, cfg)
     region = np.maximum(fb.beard_region(p, cfg), 0.737 - z)
     full = rig.smoothstep(0.0, -0.007, region)             # thin at its edges, full in the middle
-    thick = 0.0016 + full * (0.0032 + 0.0045 * rig.smoothstep(0.800, 0.765, z) * rig.smoothstep(-0.02, -0.07, y))
+    k = cfg.get("beard_scale", 1.0)                        # a painted beard needs less bulk
+    thick = (0.0016 + full * (0.0032 + 0.0045 * rig.smoothstep(0.800, 0.765, z) * rig.smoothstep(-0.02, -0.07, y))) * k
     return sculpt.shell(base, thick, region, 0.0035)
 
 
@@ -140,7 +141,9 @@ FOUNDERS = {
                   low_z=0.855, high_z=0.935, side=0.006, cap=0.007, k=0.004, pack=0.58, tris=11000),
         top=dict(kind="hoodie", sleeves="pushed", hem=0.405),
         bottom=dict(thigh=1.0, ankle=1.0, hem=0.050),
-        eyewear=[("Sunglasses", "tortoise_square")],
+        eyewear=[("Sunglasses", "gct_shades")],
+        sheet_tweaks=dict(face=dict(nose_out=0.55, jaw=0.70, cheek=0.90, chin=0.92),
+                          hair=dict(r_top=0.0135, r_low=0.0105, t_top=0.026, t_low=0.010, tris=16000)),
         colours=dict(COMMON, skin="#EBA57D", blush="#E88468", lip="#D9705C", mouth="#8A4031", hair="#352622",
                      top="#3A3130", bottom="#B8967A", shoes="#F1E6DA", sole="#E9DCCD"),
     ),
@@ -156,7 +159,9 @@ FOUNDERS = {
         face_extras=ear_studs,
         top=dict(kind="hoodie", sleeves="long", hem=0.400, arm_from=0.62),
         bottom=dict(thigh=1.06, ankle=1.10, hem=0.046, cargo=True, folds=((0.026, 0.068), (0.052, 0.066)), tris=6000),
-        eyewear=[("Sunglasses", "black_rect")],
+        eyewear=[("Sunglasses", "gct_shades")],
+        sheet_tweaks=dict(face=dict(nose_out=0.6)),
+        beard_scale=0.5,
         colours=dict(COMMON, skin="#EDA57A", blush="#E88468", lip="#D9785F", mouth="#8A4031", hair="#17120F",
                      top="#4E4833", bottom="#28231F", shoes="#F1E8DE", sole="#1E1A17"),
     ),
@@ -171,7 +176,9 @@ FOUNDERS = {
                   extra=[((-0.030, -0.106, 0.909), 0.016), ((0.004, -0.110, 0.905), 0.015), ((0.036, -0.104, 0.908), 0.016)]),
         top=dict(kind="jacket", sleeves="long", hem=0.400, arm_from=0.62, grow=0.005, sleeve=0.97),
         bottom=dict(thigh=0.90, ankle=0.86, hem=0.046),
-        eyewear=[("Glasses", "clear_square"), ("Sunglasses", "wire_round")],
+        eyewear=[("Glasses", "clear_square"), ("Sunglasses", "gct_shades")],
+        sheet_tweaks=dict(face=dict(nose_out=0.5, jaw=0.70, cheek=0.84, chin=0.82),
+                          hair=dict(r_top=0.0175, r_low=0.0130, t_top=0.031, t_low=0.013, tris=16000)),
         colours=dict(COMMON, skin="#E69A6E", blush="#E07E60", lip="#CF735A", mouth="#844030", hair="#241A17",
                      top="#2B2321", inner="#F2E7DE", bottom="#6F8FBE", shoes="#8F8884", sole="#F1ECE6"),
     ),

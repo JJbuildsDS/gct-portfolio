@@ -8,7 +8,7 @@ Studio GCT portfolio website. Read this, `CREDITS.md` and `GAPS.md` at the start
 | --- | --- |
 | 1. Study and direction | Done and approved by Jasraaj on 10 Dec 2026 |
 | 2A. Avatar sheets | Done and approved by Jasraaj on 14 Dec 2026, at 152 of 300 credits |
-| 2B. 3D characters | Built on 14 Dec 2026: rooster and three founders, hand-built at no cost. Waiting for Jasraaj's approval |
+| 2B. 3D characters | Round 2 built on 14 Dec 2026 after Jasraaj's changes: founders painted from the sheets, rooster sunglasses on all, smoother clips, rooster karate. Hand-built at no cost. Waiting for Jasraaj's approval |
 | 3. Hero | Not started |
 | 4. Portfolio | Not started |
 | 5. Mobile and launch | Not started |
@@ -75,34 +75,40 @@ How the route was chosen, all on 14 Dec 2026 with nothing spent:
 - Blender runs headless in the cloud container as the `bpy` Python module (5.3.1), so modelling, rigging and export need nothing on Jasraaj's Mac.
 - Three routes were put to Jasraaj: Meshy Pro for one month at US$20, Figma Weave credits, or a free hand-built route. He asked for Blender, turned down a first rough hand-built founder, and then asked for the founders to be made the way the rooster was made. The founders were rebuilt by hand to the rooster's finish. No paid tool was used.
 
-Built:
-- The rooster, modelled by hand from the approved sheet in brand colours, sunglasses always on. Twelve bones, four clips (Idle, Run, Peek, Wave), 15,124 triangles, 162 KB after compression.
-- Three founders, modelled by hand from the approved sheets. Each has modelled eyes, its own hair, build and everyday clothes, a Mixamo-named skeleton of 22 bones shared by all three, and seven clips: Sit_Idle, Sit_Work, Stand_Up, Run, Peek, Wave and a standing Idle.
-- Eyewear as separate nodes: one pair of sunglasses per founder and one everyday pair. The site shows or hides a node; nothing is baked into a face.
+Round 1 (commit b71fdbb) was shown to Jasraaj on 14 Dec 2026. He kept the rooster and asked for these changes: the founders must look like the approved sheets, their motion must be smoother, all founders wear the same sunglasses as the rooster, and the rooster gets a few karate moves. He chose to stay free and in Blender, with the sheet images painted onto the models, and said Figma could be tried if it gives better results.
+
+Built in round 2:
+- The rooster, modelled by hand from the approved sheet in brand colours, sunglasses always on. Twelve bones, eight clips: Idle, Run, Peek, Wave, Karate_Chop, Karate_Kick, Karate_Punch, Karate_Bow. 16,516 triangles.
+- Three founders, modelled by hand from the approved sheets, then coloured from the sheets themselves: each vertex takes its colour from the front, side or back view of its sheet, so brows, stubble, beard pattern, hair fade, fabric shading and shoe colours come from the sheet. Faces and hair were reshaped against the sheets (nose, jaw, cheeks, chin, hair thickness), and the modelled eyes sit where the sheet's eyes are. Each has a Mixamo-named skeleton of 22 bones shared by all three and seven clips: Sit_Idle, Sit_Work, Stand_Up, Run, Peek, Wave and a standing Idle.
+- Smoother clips: every clip is now a spline through key poses, keyed on every frame, with each bone trailing the one before it a little, so the body moves as a chain instead of all at once.
+- Sunglasses: all three founders wear the rooster's design, flat-top black shades, as a separate node. Founder 3 also keeps his everyday pair as its own node.
 - Body, face, hair, top, bottom and shoes are separate nodes on one rig, so Phase 3 can swap outfits.
 
 | File | Size after compression | Triangles |
 | --- | --- | --- |
-| `founder1.glb` | 508 KB | 54,184 |
-| `founder2.glb` | 494 KB | 53,545 |
-| `founder3.glb` | 551 KB | 61,892 |
-| `rooster.glb` | 162 KB | 15,124 |
-| Total | 1,715 KB of the 5 MB hero budget, before the table and props | |
+| `founder1.glb` | 750 KB | 86,208 |
+| `founder2.glb` | 708 KB | 80,574 |
+| `founder3.glb` | 811 KB | 93,914 |
+| `rooster.glb` | 206 KB | 16,516 |
+| Total | 2,474 KB of the 5 MB hero budget, before the table and props | |
+
+Round 1 was 1,715 KB. The painted faces need more triangles to hold the sheet detail.
 
 - A check page and screenshot script, and a compression script.
-- An interactive check page for Jasraaj's own devices, private to him: pick a character and a clip, turn it, switch the sunglasses, read the frame rate. Source in `tools/characters/preview/`.
+- An interactive check page for Jasraaj's own devices, private to him: pick a character and a clip, turn it, switch the sunglasses, read the frame rate. Source in `tools/characters/preview/`. Updated with the round 2 models.
 
-In the private project files, folder `phase-2b/`: `models/` (the four GLB files and a note on which founder is which), `checks/` (each founder next to its sheet, eyewear close-ups, every clip) and `inputs/` (crops of the sheets).
+In the private project files, folder `phase-2b/`: `models/` (the four GLB files and a note on which founder is which), `checks/` (painted founders next to their sheets, faces next to the sheet faces, every founder clip, the rooster's karate clips) and `inputs/` (crops of the sheets, which the painting step reads; they stay out of this repo).
 
-How close the founders are to the sheets, stated plainly: build, clothes, colours, hair shape, beard and eyewear follow each sheet and the three read as different people. The look is simpler than the painted sheets, closer to a vinyl toy: plain faces, hair as rounded lobes or strands, no fabric texture. The faces do not move.
+How close the founders are to the sheets, stated plainly: much closer than round 1 in colour and detail, but not an exact match. Faces are softer and a little smudged because colour is stored per vertex, head shapes are rounder than the sheets, founder 2's hair still reads as a helmet and founder 3's curls as rounded lobes, and a few smudges show on trousers. Figma Weave image-to-3D was prepared as a comparison test for one founder but has not run: Weave asks the account owner to accept the model provider's terms in the Weave app once. Nothing has been spent on it.
 
 ## What was tested in Phase 2B
 
-- Every GLB named above was loaded in headless Chromium (three.js, software graphics, up to 2400 px wide) through `tools/characters/viewer/shoot.mjs`. Each founder was looked at from the front, side and back, in close-ups of the head, with sunglasses on and off, and at eight frames of each of the seven clips on the compressed files. The rooster was looked at from four angles and at eight frames of each of its four clips.
+- Round 2: every GLB named above was loaded in headless Chromium through `viewer/shoot.mjs`. Each founder was compared with its sheet from the front, side and back and in a face close-up, and seven clips were checked at several frames each on the compressed files. The rooster's four karate clips were checked at key frames on the compressed file. The check page was run from a local server at 1440 x 900 with all four characters: no console errors, all clip buttons listed, including the karate clips. Smoothness was judged from stills only, not from watching the motion at full speed.
+- Round 1: every GLB was loaded in headless Chromium (three.js, software graphics, up to 2400 px wide) through `tools/characters/viewer/shoot.mjs`. Each founder was looked at from the front, side and back, in close-ups of the head, with sunglasses on and off, and at eight frames of each of the seven clips on the compressed files. The rooster was looked at from four angles and at eight frames of each of its four clips.
 - The interactive check page was run from a local server at 1440 x 900 and 390 x 844: fonts loaded, no console errors, no sideways overflow; switching between the four characters, the clip buttons, the backdrop buttons and the sunglasses control worked. It was not opened inside claude.ai, so its behaviour there is unconfirmed.
 - Not tested: frame rate (software graphics cannot give one), any real browser or phone, and the models inside the hero scene.
 - Not built: the sticker outfits. Only the everyday outfit exists for each founder. See `GAPS.md` G8.
 
 ## Next step
 
-Jasraaj looks at the three founders and the rooster and approves or asks for changes. After approval: the typeface comparison Jasraaj agreed to, then Phase 3, which needs `GAPS.md` B1 settled first.
+Jasraaj looks at the round 2 founders and the rooster's karate clips and approves or asks for changes. If he wants a closer likeness, the Figma Weave test needs him to accept the model terms in Weave first; its credit cost is shown for his approval before it runs. After approval: the typeface comparison Jasraaj agreed to, then Phase 3, which needs `GAPS.md` B1 settled first.

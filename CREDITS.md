@@ -22,6 +22,7 @@ OpenArt spend log for the Studio GCT website. Budget: 300 credits for the whole 
 | 10 Dec 2026 | 2A | OpenArt, GPT Image 2.5 Sunburst, image to image, 2K, 16:9, medium, 2 references (founder 3 sheet v2, 1 photo) | Founder 3 sunglasses-on check | 15 | 136 |
 | 14 Dec 2026 | 2A | OpenArt, GPT Image 2.5 Sunburst, image to image, 2K, 16:9, medium, 2 references (founder 2 sheet v1, 1 photo) | Founder 2 sheet v2: straighter hair, as Jasraaj chose | 16 | 152 |
 | 14 Dec 2026 | 2B | None. OpenArt's model list was read, which costs nothing. The rooster, the three founders, the eyewear and the clips were built in code | Tool check and hand-built models | 0 | 152 |
+| 14 Dec 2026 | 2B | None. Round 2: sheets painted onto the founders, rooster sunglasses on all, smoother clips, rooster karate, all in Blender. Figma Weave prices were read and one run was asked for, which Weave refused until the model terms are accepted; nothing was charged | Round 2 rebuild | 0 | 152 |
 
 ## How the price was checked
 
