@@ -84,7 +84,7 @@ Followed from the brief without a separate answer: the shades glyph is not place
 | E4 | Two photos are very small | Larger versions if they exist |
 | E5 | No photo shows any founder's shoes clearly, except one founder's trainers. Shoes on the other two sheets are designed | Say what each founder usually wears on their feet, or accept the designed pairs |
 | E6 | Default outfits were picked from the photos: founder 1 a black hoodie and khaki trousers, founder 2 an olive hoodie and black cargos (Jasraaj's instruction, colours picked by the thread), founder 3 a black jacket over an off-white hoodie with jeans | Confirm, or name other outfits or colours |
-| E7 | Founder 2's hair was redone on 14 Dec as straight and swept up. The front view matches the photos better. Side and back still show some clumped texture, and the sunglasses check still shows the earlier hair | A yes, or another redo |
+| E7 | Founder 2's hair was redone on 14 Dec as straight and swept up. Jasraaj approved the set as is. The sunglasses check still shows the earlier hair; the 3D model follows sheet v2 | Nothing needed |
 | E8 | Reference photos for the sheets were uploaded to the studio's own OpenArt account, because the image model works from them. Results sit in that account's default project, uncategorised | Say if they should be filed elsewhere or removed |
 | E9 | Founder 1 has no photo in sunglasses. The pair on that check (brown tortoiseshell, dark green lenses) is designed | A yes, or a description of the pair |
 | E10 | The sunglasses checks are close-ups, so faces there read a little more detailed than on the full-body sheets. The 3D models will follow the sheets | Nothing needed unless the close-ups look off |
@@ -111,4 +111,4 @@ Checks for Jasraaj, on his own laptop and phone. The full steps are the seven it
 
 ## Recommended next step
 
-Jasraaj approves the Phase 2A images or lists changes, and answers E5 to E9. Then Phase 2B can start. A9 (sticker set), D1 (media upload) and B1 (the `CLAUDE.md` conflict) are still needed before Phases 3 and 4.
+Phase 2A was approved on 14 Dec 2026. E5, E6, E8 and E9 can be answered during Phase 2B. A9 (sticker set), D1 (media upload) and B1 (the `CLAUDE.md` conflict) are still needed before Phases 3 and 4.

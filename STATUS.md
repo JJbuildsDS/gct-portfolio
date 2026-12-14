@@ -7,7 +7,7 @@ Studio GCT portfolio website. Read this, `CREDITS.md` and `GAPS.md` at the start
 | Phase | State |
 | --- | --- |
 | 1. Study and direction | Done and approved by Jasraaj on 10 Dec 2026 |
-| 2A. Avatar sheets | Done on 10 Dec 2026. Waiting for Jasraaj's approval. Phase 2B must not start before it |
+| 2A. Avatar sheets | Done and approved by Jasraaj on 14 Dec 2026, at 152 of 300 credits |
 | 2B. 3D characters | Not started |
 | 3. Hero | Not started |
 | 4. Portfolio | Not started |
@@ -68,4 +68,4 @@ Every image was downloaded and looked at in full and in close crops. Checked: th
 
 ## Next step
 
-Jasraaj approves the Phase 2A images or asks for changes, and answers the open points in `GAPS.md` section E. Then Phase 2B: check which approved tool can turn the sheets into rigged 3D models, state its cost and ask before using it.
+Phase 2B: check which approved tool can turn the approved sheets into rigged 3D models, state its cost and ask before using it. Jasraaj approved the set as is on 14 Dec 2026, so founder 2's sunglasses check keeps the earlier hair; the 3D model follows sheet v2. The open points in `GAPS.md` section E can be settled during 2B.
