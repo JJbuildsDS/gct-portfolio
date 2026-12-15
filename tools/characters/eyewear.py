@@ -40,7 +40,7 @@ STYLES = {
                        lens_thickness=0.005, arm_radius=0.0022, frame=("#1B1B1B", 0.35), lens=("#0A0A0A", 0.1)),
     # the rooster's GCT shades, scaled to a founder: flat top, straight brow bar,
     # one matte black for frame and lenses. Every founder wears this pair.
-    "gct_shades": dict(shape="half", lens_width=0.074, lens_height=0.056, lift=-0.0055, gap=0.021, rim=0.0,
+    "gct_shades": dict(shape="half", lens_width=0.080, lens_height=0.056, lift=-0.0055, gap=0.021, rim=0.0,
                        lens_thickness=0.0064, arm_radius=0.0040, frame=("#0A0A0A", 0.35), lens=("#0A0A0A", 0.35),
                        bar=(0.0088, 0.0080), bevel=0.0012),
     # everyday clear glasses: black frame, no lens mesh at all

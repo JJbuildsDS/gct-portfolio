@@ -53,7 +53,7 @@ The Node scripts need `three`, `@gltf-transform/core`, `@gltf-transform/extensio
 - Each founder is a set of skinned nodes on one skeleton: `<Character>_Skin`, `_Face`, `_Hair`, `_Top`, `_Bottom`, `_Shoes` and `_Sunglasses`. Founder 3 also has `_Inner` and `_Glasses`. An outfit swap hides or replaces `_Top`, `_Bottom` and `_Shoes` and leaves the rest.
 - Eyewear is a node named `<Character>_Sunglasses` or `<Character>_Glasses`. Both are visible in the file, so the site must hide the sunglasses node on load. With sunglasses on, hide `_Glasses`. The rooster's sunglasses stay on.
 - When built with `--sheets`, `_Skin`, `_Hair`, `_Top`, `_Bottom`, `_Inner` and `_Shoes` carry their colours per vertex (`COLOR_0`) under one material each, so changing those colours means rebuilding, not swapping a material. An outfit swap replaces the node. Compression may merge identical materials, so a node's material name can belong to another node. Read nodes by node name, not material name.
-- All sunglasses use the rooster's design: flat-top black shades.
+- All sunglasses use the rooster's design: flat-top black shades. When a founder is built with `--sheets`, the shades move with the eyes to the sheet's eye line.
 - All three founders share bone names and clip names, so one piece of site code drives them all.
 - Do not call `skeleton.pose()` on the compressed files. Compression folds a de-quantising matrix into the skin, so restore saved bone transforms instead.
 

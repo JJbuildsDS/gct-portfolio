@@ -121,7 +121,7 @@ Checks for Jasraaj, on his own laptop and phone. The full steps are the seven it
 | G6 | The scale is a working value: founders 1.30 m to the top of the hair, rooster 0.5 m | Check in the hero scene in Phase 3 |
 | G7 | No frame rate exists for any model. The check page was run on software graphics only and was not opened inside claude.ai | Jasraaj opens the check page on his laptop and phone and reads the frame rate shown there. A full check follows once the hero is built |
 | G8 | The sticker outfits (coffee, F1, football, archery, music) are not built. Each founder has only the everyday outfit. Top, bottom and shoes are separate nodes on the rig so outfits can swap | Built in Phase 3 with the sticker system, once the sticker set (A9) is confirmed |
-| G9 | In each founder file the sunglasses node is visible, and founder 3's everyday pair is too | Nothing needed. The site hides the sunglasses on load and swaps the two pairs |
+| G9 | In each founder file the sunglasses node is visible, and founder 3's everyday pair is too. From a three-quarter angle a thin edge of eye white can show beside the shades on founders 1 and 3 | Nothing needed for the nodes: the site hides the sunglasses on load and swaps the two pairs. Say if the sliver matters |
 | G10 | The rooster's four karate clips (chop, kick, punch, bow) are new and not yet placed in any scene. Where they play (hero, pop-ins) is not decided | Decide in Phase 3 or 4 |
 | G11 | Round 2 raised the four models from 1,715 KB to 2,474 KB, still under the 5 MB hero budget before the table and props | Check the full hero payload in Phase 3 |
 

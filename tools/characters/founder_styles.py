@@ -162,6 +162,7 @@ FOUNDERS = {
         eyewear=[("Sunglasses", "gct_shades")],
         sheet_tweaks=dict(face=dict(nose_out=0.6)),
         beard_scale=0.5,
+        eyewear_fit=dict(centre=(0.0, -0.121, 0.8430)),   # shorter nose, so the shades sit closer to the face
         colours=dict(COMMON, skin="#EDA57A", blush="#E88468", lip="#D9785F", mouth="#8A4031", hair="#17120F",
                      top="#4E4833", bottom="#28231F", shoes="#F1E8DE", sole="#1E1A17"),
     ),

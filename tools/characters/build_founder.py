@@ -35,6 +35,10 @@ def build(who, out_path, only=None, clips=True, sheets=None):
             fit = dict(founder_styles.EYEWEAR_FIT, **cfg.get("eyewear_fit", {}))
             # glasses are sized for the plain head, so they grow with it
             k, pivot = founder_base.HEAD_SCALE, founder_base.HEAD_PIVOT
+            if label == "Sunglasses" and sheets:
+                # the eyes were moved to the sheet's eye line, so the shades follow them
+                moved = cfg["eyes"]["z"] - founder_styles.FOUNDERS[who]["eyes"]["z"]
+                fit["centre"] = (fit["centre"][0], fit["centre"][1], fit["centre"][2] + moved)
             fit["centre"] = tuple((pivot + (np.array(fit["centre"]) - pivot) * k) / k)
             objects[label] = eyewear.add(f"{cfg['name']}_{label}", style, arm, cfg["height"] * k, **fit)
     if sheets:
