@@ -109,7 +109,8 @@ function pose(name, t) {
   model.updateMatrixWorld(true);
 }
 
-// cells: [{az, el, anim, t, hide: [names], show: [names], zoom, lookY}], drawn in a grid
+// cells: [{az, el, anim, t, hide: [names], show: [names], zoom, lookY, ortho, target}], drawn in a grid.
+// ortho: view height in metres for an orthographic camera aimed at target [x, y, z].
 function sheet(cells, columns, background = '#FAF1E0') {
   const w = renderer.domElement.width, h = renderer.domElement.height;
   const rows = Math.ceil(cells.length / columns);
@@ -129,6 +130,16 @@ function sheet(cells, columns, background = '#FAF1E0') {
       else o.visible = o.userData.defaultVisible ?? true;
     });
     const az = THREE.MathUtils.degToRad(cell.az || 0), el = THREE.MathUtils.degToRad(cell.el ?? 5);
+    if (cell.ortho) {
+      // an orthographic view of a set height (metres) around a set point: lines up with a drawn sheet
+      const t = new THREE.Vector3(...cell.target);
+      const half = cell.ortho / 2, aspect = cw / ch;
+      const cam = new THREE.OrthographicCamera(-half * aspect, half * aspect, half, -half, 0.01, 100);
+      cam.position.set(t.x + 10 * Math.sin(az), t.y, t.z + 10 * Math.cos(az));
+      cam.lookAt(t);
+      renderer.render(scene, cam);
+      return;
+    }
     camera.aspect = cw / ch;
     const fit = Math.max(size.y, size.x / camera.aspect, size.z / camera.aspect) * 1.25;
     const dist = (fit / 2) / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) / (cell.zoom || 1);

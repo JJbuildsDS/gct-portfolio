@@ -8,7 +8,7 @@ Studio GCT portfolio website. Read this, `CREDITS.md` and `GAPS.md` at the start
 | --- | --- |
 | 1. Study and direction | Done and approved by Jasraaj on 10 Dec 2026 |
 | 2A. Avatar sheets | Done and approved by Jasraaj on 14 Dec 2026, at 152 of 300 credits |
-| 2B. 3D characters | Round 2 was not accepted on 15 Dec 2026. Founder 1 rebuilt from scratch from his sheet the same day, alone, for Jasraaj to check before the other two are made. Rooster kept. No cost so far. Waiting for Jasraaj's check of founder 1 |
+| 2B. 3D characters | Round 2 was not accepted on 15 Dec 2026. Founder 1 rebuilt from scratch the same day (round 3), then again with only the Blender skills plugin's workflow (round 4), alone, for Jasraaj to check before the other two are made. Rooster kept. No cost so far. Waiting for Jasraaj's check of the round 4 founder 1 |
 | 3. Hero | Not started |
 | 4. Portfolio | Not started |
 | 5. Mobile and launch | Not started |
@@ -110,7 +110,20 @@ Round 3, 15 Dec 2026. Jasraaj did not accept round 2 and asked for the founders 
 
 How close it is, stated plainly: from the front the face, brows, eyes, smile, hoodie, trousers and shoes follow the sheet closely. The main differences are the hair, which is lower and smoother than the sheet's tall curls (curls show in the colour, not in the shape), the side of the face, which is softer than the sheet's profile, a light edge at the temples and a few colour seams at the neck, the trouser hems and the shoes. Shoes have no modelled laces.
 
+Round 4, 15 Dec 2026. Jasraaj asked for the founder to be made again using only the Blender skills plugin (the `blender-skills` pack: director, character-artist, sculpting, retopology, hair-groom, uv-workflow, materials, rigging, animation, export-pipeline, validation and visual-match checklists). Founder 1 was rebuilt alone in `tools/characters/plugin_route/`, with no sheet projection and no outline measuring:
+- Blockout from primitives (ellipsoids, capsules, tori), with the clothes as separate meshes, fused with a voxel remesh and retopologised with QuadriFlow plus a shrinkwrap back to the high-res shape. Where QuadriFlow refused a mesh (the hoodie), the retopology skill's voxel quad remesh was used.
+- Hair by the stylised hair-groom route: a solid hair mass with a few hundred curl clumps on top, fused into one mesh.
+- Flat palette materials (`MAT_` names), stubble painted as vertex colour on the head. One smart UV unwrap per mesh so textures can be added later.
+- The plugin's humanoid rig (`root`, `pelvis`, `spine_01` to `spine_03`, `neck`, `head`, `L_`/`R_` clavicle, arm, hand, leg, foot, toe), automatic weights, then smoothed, limited to four bones per vertex and normalised. Every vertex is weighted. Eyes, brows, mouth, hair and sunglasses follow the head bone.
+- Seven clips keyed in Blender as Bezier key poses at 30 fps and pushed to NLA tracks: `AN_Founder1_Idle`, `_Sit_Idle`, `_Sit_Work`, `_Stand_Up`, `_Run`, `_Peek`, `_Wave`. All in place, no scale keys.
+- The face was compared with the sheet in five passes (the plugin's screenshot compare loop). Blender's own renderer cannot run in this cloud container (no GPU display library), so the compare pictures come from the three.js viewer with an orthographic camera matched to the sheet.
+- `founder1.glb` (round 4): 862 KB after compression, 100,868 triangles with the sunglasses, inside the plugin's 50k to 100k hero character budget only just. Silhouette overlap with the sheet (intersection over union): front 0.86, side 0.74, back 0.87.
+
+How close it is, stated plainly: the colours, clothes, curly hair, brows, eyes and smile read as founder 1, and the hairline is clean. It is a simpler, rounder toy than the sheet. The hoodie is wider and boxier, the sleeve rolls do not show, the trousers flare more at the ankle, the shoes are flatter, the hair is a wider, rounder mass than the sheet's tall curls with short sides, and the face is smoother with a heavier jaw. In the typing clip the hands hang over the keys rather than lying flat.
+
 ## What was tested in Phase 2B
+
+- Round 4, founder 1 only: the compressed file was loaded in headless Chromium (three.js, software graphics) and compared with the sheet from the front, right side and back with an orthographic camera, in face close-ups with and without sunglasses, and at eight frames of each of the seven clips, plus six close poses. The Blender file was checked with `plugin_route/validate.py` against the plugin's validation checklist: scale 1.26 m, standing on Z 0, transforms applied, no loose geometry, no unused material slots, 16 materials. Open tube ends on the brows, mouth and hoodie cords show as non-manifold edges; the hair is triangles after decimation. Not tested: frame rate, any real browser or phone, the check page with this model.
 
 - Round 3, founder 1 only: the compressed file was loaded in headless Chromium and compared with the sheet from the front, right side and back, in face close-ups with and without sunglasses, and at three frames of each of the seven clips. The updated check page was published but was not opened in a browser after the update.
 - Round 2: every GLB named above was loaded in headless Chromium through `viewer/shoot.mjs`. Each founder was compared with its sheet from the front, side and back and in a face close-up, and seven clips were checked at several frames each on the compressed files. The rooster's four karate clips were checked at key frames on the compressed file. The check page was run from a local server at 1440 x 900 with all four characters: no console errors, all clip buttons listed, including the karate clips. Smoothness was judged from stills only, not from watching the motion at full speed.
@@ -121,4 +134,4 @@ How close it is, stated plainly: from the front the face, brows, eyes, smile, ho
 
 ## Next step
 
-Jasraaj checks the new founder 1 against his sheet. With his yes, founders 2 and 3 are built the same way; with changes, founder 1 is reworked first. Earlier note, kept for the record: Jasraaj looks at the round 2 founders and the rooster's karate clips and approves or asks for changes. If he wants a closer likeness, the Figma Weave test needs him to accept the model terms in Weave first; its credit cost is shown for his approval before it runs. After approval: the typeface comparison Jasraaj agreed to, then Phase 3, which needs `GAPS.md` B1 settled first.
+Jasraaj checks the round 4 founder 1 (Blender skills plugin route) against his sheet. With his yes, founders 2 and 3 are built the same way; with changes, founder 1 is reworked first. Earlier: Jasraaj checks the new founder 1 against his sheet. With his yes, founders 2 and 3 are built the same way; with changes, founder 1 is reworked first. Earlier note, kept for the record: Jasraaj looks at the round 2 founders and the rooster's karate clips and approves or asks for changes. If he wants a closer likeness, the Figma Weave test needs him to accept the model terms in Weave first; its credit cost is shown for his approval before it runs. After approval: the typeface comparison Jasraaj agreed to, then Phase 3, which needs `GAPS.md` B1 settled first.

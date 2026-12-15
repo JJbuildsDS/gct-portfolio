@@ -55,6 +55,21 @@ node tools/characters/compress.mjs out/founder1.raw.glb out/founder1.glb --textu
 - `sheet_founder.py` labels faces into parts (skin, hair, top, bottom, shoes), places the joints from the sheet, weights the whole surface at once and smooths the weights, adds the eyes and the rooster's shades, and adds the seven clips.
 - Traps: just above the crotch the legs are still two separate runs, and one of them would count as an arm; `arm_share` only takes runs out past the torso. The sleeve on founder 1 is pushed up, so the cuff is not the wrist: the wrist is the narrowest point of the bare forearm.
 
+### Blender skills plugin route (round 4)
+
+`plugin_route/founder1.py` builds founder 1 using only the workflows of the `blender-skills` plugin, run as Blender Python (`bpy`) because no Blender MCP or Blender window is reachable from the cloud container:
+
+```bash
+./venv/bin/python tools/characters/plugin_route/founder1.py out/founder1.raw.glb [--no-clips] [--blend out/founder1.blend]   # about 2 to 3 min
+node tools/characters/compress.mjs out/founder1.raw.glb out/founder1.glb
+./venv/bin/python tools/characters/plugin_route/validate.py out/founder1.blend   # plugin validation checklist numbers
+```
+
+- Order follows the plugin: blockout from primitives (character-artist), voxel remesh to fuse (sculpting), QuadriFlow and shrinkwrap (retopology; voxel quad remesh when QuadriFlow refuses), solid hair mass plus curl clumps (hair-groom, stylised), smart UV per mesh (uv-workflow), flat `MAT_` palette materials with painted stubble (materials, stylized-style), humanoid rig with auto weights, smooth, limit 4, normalise (rigging), Bezier key poses pushed to NLA (animation, `founder1_clips.py`), GLB +Y up (export-pipeline).
+- Names follow the plugin: meshes `SM_Char_Founder1_*`, materials `MAT_*`, collections `COL_Founder1_*`, armature `ARM_Founder1`, clips `AN_Founder1_<Clip>`. Bones use the plugin's humanoid names, not the Mixamo-style names of rounds 1 to 3.
+- Poses in `founder1_clips.py` are degrees about the armature axes, carried by the parent bone, plus an optional `twist` about the bone's own length.
+- Traps: QuadriFlow needs doubles merged and normals recalculated first, and can still refuse a clean mesh; booleans go before the voxel fuse, not after; scale a thin part about its own centre, not the world origin. Blender's renderers need a display library the container lacks, so checks render through `viewer/shoot.mjs` (cells take `ortho` height and `target` for a sheet-matched orthographic camera).
+
 The Node scripts need `three`, `@gltf-transform/core`, `@gltf-transform/extensions`, `@gltf-transform/functions`, `meshoptimizer`, `sharp` and `playwright`. The first six are already in this repo's `package.json` or come with it.
 
 ## Conventions the site code can rely on
