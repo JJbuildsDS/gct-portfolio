@@ -245,6 +245,31 @@ def side_glasses(view, eye_row):
     fill_from_around(view, ndimage.binary_dilation(thin, iterations=3), y0, x0, sigma=6.0)
 
 
+def hide_side_eye(view, eye_row, reach=110):
+    """Paint out the eye on a side view: the bright eye white near the face's
+    front edge at eye height, with the iris beside it."""
+    from skimage.morphology import convex_hull_image
+    r = int(eye_row)
+    cols = np.where(view.mask[r])[0]
+    x1 = cols.max()
+    y0, x0 = r - 40, x1 - reach
+    box = view.img[y0:r + 40, x0:x1]
+    mx, mn = box.max(axis=2), box.min(axis=2)
+    white = (mn > 150) & ((mx - mn) < 70)
+    lab, n = ndimage.label(white)
+    if n == 0:
+        return
+    sizes = ndimage.sum(white, lab, range(1, n + 1))
+    keep = lab == 1 + int(np.argmax(sizes))
+    ys, xs = np.where(keep)
+    yy, xx = np.mgrid[0:box.shape[0], 0:box.shape[1]]
+    near = np.hypot(yy - ys.mean(), xx - xs.mean()) < 22
+    keep |= (mx < 110) & near
+    hull = convex_hull_image(keep)
+    fill_from_around(view, ndimage.binary_dilation(hull, iterations=5), y0, x0)
+    view._near = {}
+
+
 class SheetHead:
     """Head landmarks read from the sheet (pixels)."""
 

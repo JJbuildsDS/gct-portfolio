@@ -44,6 +44,8 @@ Asked on 14 Dec 2026: a tool to turn the founder sheets into 3D models. Jasraaj 
 | Figma Weave | Weave credits from the connected Figma account. Estimates shown per run: Meshy 7.1 Multi-Image 109, Hunyuan 3D V3 106, Tripo H3.1 53, Rodin V2 36. No rigging model | Founder meshes only. Estimate: 450 to 900 credits with one redo each. Jasraaj's Weave balance could not be read |
 | Hand-built in code | Nothing | Used for the rooster and, at Jasraaj's request on 14 Dec 2026, for the three founders. The paid routes above were not used |
 
+15 Dec 2026: founder 1 rebuilt from scratch, still hand-built in code. Nothing spent. OpenArt total unchanged at 152 of 300.
+
 ## Attribution kept from the existing site
 
 The current site (to be moved to /legacy) is a fork of brunosimon/folio-2025 under the MIT licence, with a chicken model by jeremy (CC-BY) and music by Kounine (CC0). Those credits stay with it.

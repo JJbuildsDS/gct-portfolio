@@ -41,6 +41,20 @@ node tools/characters/compress.mjs out/founder1.raw.glb out/founder1.glb
 
 `build_founder.py` also takes `--sheets <folder>/<name>` to paint the founder from sheet crops named `<name>-front.png`, `<name>-side.png` and `<name>-back.png` (1296 px squares). The crops are private and are not in this repo. Without `--sheets` the founder is built in flat colours. It also takes `--only Skin,Face,Hair` to build some parts and `--no-clips` to skip the animation, which is quicker while shaping. `compress.mjs --no-meshopt` writes a file that loads without the meshopt decoder; the check page uses those.
 
+### From scratch (round 3)
+
+`sheet_founder.py` builds a founder from the sheet itself rather than from hand-placed shapes:
+
+```bash
+./venv/bin/python tools/characters/sheet_founder.py founder1 <inputs>/<name> out/founder1.raw.glb   # about 45 s, 2.3 GB memory
+node tools/characters/compress.mjs out/founder1.raw.glb out/founder1.glb --texture-size 2048
+```
+
+- `sheet_shape.py` reads the outlines. Each height of the figure is a set of rounded cross-sections: width from the front view, depth from the side view. The head is two layers (hair and face) read from hair-coloured and skin-coloured pixels, plus ears, nose and neck. The stack becomes a volume that is blurred and meshed (marching cubes). `Shape.arm_share` says how much a point belongs to an arm, from the same cross-sections, and drives the skin weights.
+- `sheet_texture.py` paints a 2048 px texture: every texel finds its 3D point and takes a weighted colour from the front, back and side views, checked against depth maps so hidden views do not count. Texels no view sees take the colour of the nearest seen points of the same part. Clothes refuse colours that belong to another part, and nothing takes the backdrop colour.
+- `sheet_founder.py` labels faces into parts (skin, hair, top, bottom, shoes), places the joints from the sheet, weights the whole surface at once and smooths the weights, adds the eyes and the rooster's shades, and adds the seven clips.
+- Traps: just above the crotch the legs are still two separate runs, and one of them would count as an arm; `arm_share` only takes runs out past the torso. The sleeve on founder 1 is pushed up, so the cuff is not the wrist: the wrist is the narrowest point of the bare forearm.
+
 The Node scripts need `three`, `@gltf-transform/core`, `@gltf-transform/extensions`, `@gltf-transform/functions`, `meshoptimizer`, `sharp` and `playwright`. The first six are already in this repo's `package.json` or come with it.
 
 ## Conventions the site code can rely on

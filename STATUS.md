@@ -8,7 +8,7 @@ Studio GCT portfolio website. Read this, `CREDITS.md` and `GAPS.md` at the start
 | --- | --- |
 | 1. Study and direction | Done and approved by Jasraaj on 10 Dec 2026 |
 | 2A. Avatar sheets | Done and approved by Jasraaj on 14 Dec 2026, at 152 of 300 credits |
-| 2B. 3D characters | Round 2 built on 14 Dec 2026 after Jasraaj's changes: founders painted from the sheets, rooster sunglasses on all, smoother clips, rooster karate. Hand-built at no cost. Waiting for Jasraaj's approval |
+| 2B. 3D characters | Round 2 was not accepted on 15 Dec 2026. Founder 1 rebuilt from scratch from his sheet the same day, alone, for Jasraaj to check before the other two are made. Rooster kept. No cost so far. Waiting for Jasraaj's check of founder 1 |
 | 3. Hero | Not started |
 | 4. Portfolio | Not started |
 | 5. Mobile and launch | Not started |
@@ -101,8 +101,18 @@ In the private project files, folder `phase-2b/`: `models/` (the four GLB files 
 
 How close the founders are to the sheets, stated plainly: much closer than round 1 in colour and detail, but not an exact match. Faces are softer and a little smudged because colour is stored per vertex, head shapes are rounder than the sheets, founder 2's hair still reads as a helmet and founder 3's curls as rounded lobes, and a few smudges show on trousers. Figma Weave image-to-3D was prepared as a comparison test for one founder but has not run: Weave asks the account owner to accept the model provider's terms in the Weave app once. Nothing has been spent on it.
 
+Round 3, 15 Dec 2026. Jasraaj did not accept round 2 and asked for the founders to be made from scratch so they look exactly like the approved sheets, and for one character to be made first and checked before the rest. Founder 1 was rebuilt alone with a new method (`sheet_founder.py`, see `tools/characters/README.md`):
+- The body is not hand-modelled. Its shape is read straight off the sheet: every height of the figure takes its width from the front view and its depth from the side view, the head is built from separate hair and face layers read the same way, and the result is meshed and smoothed.
+- The colour is a 2048 px texture painted from the front, back and side views, instead of colour per vertex, so the face keeps the sheet's detail. The modelled eyes take the sheet's drawn eyes; the sheet's eyes are painted out of the skin under them.
+- Same 22-bone skeleton and seven clips as before, with the joints placed from the sheet (the wrist is found below the pushed-up sleeve). Arm weights now come from the same slices as the shape, so arms, hands and hoodie bend without tearing.
+- The rooster's sunglasses, sized to the sheet's eyes and set clear of the face.
+- `founder1.glb` from scratch: 1,087 KB after compression, 73,046 triangles with the sunglasses. The other two founders and the rooster are unchanged.
+
+How close it is, stated plainly: from the front the face, brows, eyes, smile, hoodie, trousers and shoes follow the sheet closely. The main differences are the hair, which is lower and smoother than the sheet's tall curls (curls show in the colour, not in the shape), the side of the face, which is softer than the sheet's profile, a light edge at the temples and a few colour seams at the neck, the trouser hems and the shoes. Shoes have no modelled laces.
+
 ## What was tested in Phase 2B
 
+- Round 3, founder 1 only: the compressed file was loaded in headless Chromium and compared with the sheet from the front, right side and back, in face close-ups with and without sunglasses, and at three frames of each of the seven clips. The updated check page was published but was not opened in a browser after the update.
 - Round 2: every GLB named above was loaded in headless Chromium through `viewer/shoot.mjs`. Each founder was compared with its sheet from the front, side and back and in a face close-up, and seven clips were checked at several frames each on the compressed files. The rooster's four karate clips were checked at key frames on the compressed file. The check page was run from a local server at 1440 x 900 with all four characters: no console errors, all clip buttons listed, including the karate clips. Smoothness was judged from stills only, not from watching the motion at full speed.
 - Round 1: every GLB was loaded in headless Chromium (three.js, software graphics, up to 2400 px wide) through `tools/characters/viewer/shoot.mjs`. Each founder was looked at from the front, side and back, in close-ups of the head, with sunglasses on and off, and at eight frames of each of the seven clips on the compressed files. The rooster was looked at from four angles and at eight frames of each of its four clips.
 - The interactive check page was run from a local server at 1440 x 900 and 390 x 844: fonts loaded, no console errors, no sideways overflow; switching between the four characters, the clip buttons, the backdrop buttons and the sunglasses control worked. It was not opened inside claude.ai, so its behaviour there is unconfirmed.
@@ -111,4 +121,4 @@ How close the founders are to the sheets, stated plainly: much closer than round
 
 ## Next step
 
-Jasraaj looks at the round 2 founders and the rooster's karate clips and approves or asks for changes. If he wants a closer likeness, the Figma Weave test needs him to accept the model terms in Weave first; its credit cost is shown for his approval before it runs. After approval: the typeface comparison Jasraaj agreed to, then Phase 3, which needs `GAPS.md` B1 settled first.
+Jasraaj checks the new founder 1 against his sheet. With his yes, founders 2 and 3 are built the same way; with changes, founder 1 is reworked first. Earlier note, kept for the record: Jasraaj looks at the round 2 founders and the rooster's karate clips and approves or asks for changes. If he wants a closer likeness, the Figma Weave test needs him to accept the model terms in Weave first; its credit cost is shown for his approval before it runs. After approval: the typeface comparison Jasraaj agreed to, then Phase 3, which needs `GAPS.md` B1 settled first.
