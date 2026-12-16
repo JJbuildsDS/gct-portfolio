@@ -41,7 +41,7 @@ def smooth(x, a, b):
     return t * t * (3 - 2 * t)
 
 
-def paint(path, n_geo=1024, n_out=2048, seed=3):
+def paint(path, n_geo=1024, n_out=2048, seed=3, base_rgb=None):
     p = surface_points(n_geo)
     x, y, z = p[..., 0], p[..., 1], p[..., 2]
     ax = np.abs(x)
@@ -63,7 +63,7 @@ def paint(path, n_geo=1024, n_out=2048, seed=3):
         im = im.resize((n_out, n_out), Image.BICUBIC)
         return np.clip(np.asarray(im, dtype=np.float64), 0, 1)
     stub, blush, lip_lo, lip_up, groove = map(up, (stub, blush, lip_lo, lip_up, groove))
-    skin = np.array([226, 152, 112]) / 255.0
+    skin = np.array([226, 152, 112]) / 255.0 if base_rgb is None else np.array([int(base_rgb[i:i + 2], 16) for i in (1, 3, 5)]) / 255.0
     img = np.ones((n_out, n_out, 3)) * skin
     rng = np.random.default_rng(seed)
     grain = rng.random((n_out, n_out))

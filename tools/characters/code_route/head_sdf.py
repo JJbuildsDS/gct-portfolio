@@ -146,5 +146,5 @@ def hair_base(p):
     hz = hairline_z(p)
     d = d + np.clip(0.008 - 0.5 * (p[..., 2] - hz), 0, 0.008)     # thinner toward the hairline: a soft edge
     d = smax(d, hz - p[..., 2], 0.004)
-    d = smax(d, -(head(p) - 0.0015), 0.002)      # never inside the skin
+    d = smax(d, -(head(p) - 0.0003), 0.001)      # never inside the skin, no gap above it
     return d

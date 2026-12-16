@@ -82,7 +82,8 @@ def pick_roots(verts, normals, rng, region, spacing_fn):
 
 
 def build(base_verts, base_normals, seed=11, cell=0.0011,
-          lo=(-0.185, -0.225, 0.95), hi=(0.185, 0.195, 1.31), blend=0.0055):
+          lo=(-0.185, -0.225, 0.95), hi=(0.185, 0.195, 1.31), blend=0.0055, base_fn=None, trim_fn=None):
+    base_fn = base_fn or H.hair_base
     rng = np.random.default_rng(seed)
     region = lambda v: ((v[:, 2] > 1.095) & ~((v[:, 1] < -0.06) & (v[:, 2] < 1.168))) | ((v[:, 2] > 1.062) & (np.abs(v[:, 0]) > 0.075) & (v[:, 1] > -0.07) & (v[:, 1] < 0.05)) | ((v[:, 2] > 1.015) & (v[:, 1] > 0.04))
     spacing = lambda p: 0.0270 if p[2] > 1.15 else 0.0230
@@ -115,13 +116,17 @@ def build(base_verts, base_normals, seed=11, cell=0.0011,
     for ix in range(n[0]):
         x = lo[0] + ix * cell
         q = np.stack([np.full_like(Y, x), Y, Z], -1)
-        base = H.hair_base(q)
+        base = base_fn(q)
         c = curls[ix].astype(np.float64)
         # curls never poke into the face: keep them off the skin
         hh = np.clip(0.5 + 0.5 * (c - base) / blend, 0, 1)
         un = c + (base - c) * hh - blend * hh * (1 - hh)
         skin = H.head(q)
-        un = np.maximum(un, -(skin - 0.0012))
+        un = np.maximum(un, -(skin - 0.0003))
+        if trim_fn is not None:
+            t = trim_fn(q)
+            ht = np.clip(0.5 - 0.5 * (un - t) / 0.003, 0, 1)
+            un = un + (t - un) * ht + 0.003 * ht * (1 - ht)       # smooth cut to the outline hull
         vals[ix] = un
     v, f, _, _ = measure.marching_cubes(vals, 0.0, spacing=(cell, cell, cell))
     return v + lo, f[:, ::-1].astype(np.int32), count
