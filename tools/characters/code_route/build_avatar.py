@@ -296,14 +296,15 @@ def materials(body, hoodie, trousers, shoes, soles, hair, lids, brows):
         assign(b, bm)
 
 
-def eyes():
-    N = 512
+def eye_texture(iris, N=512):
+    """Painted eyeball: off-white sclera, iris (sRGB 0-1) darker toward the rim, dark limbal ring,
+    small pupil."""
     yy, xx = np.mgrid[0:N, 0:N]
     cx = (xx - N / 2 + 0.5) / (N / 2); cy = (N / 2 - yy - 0.5) / (N / 2)
     r = np.hypot(cx, cy)
     img = np.ones((N, N, 3)) * np.array([0.96, 0.95, 0.93])
-    iris_r, pupil_r = 0.80, 0.44
-    iris = np.array([int(PALETTE["iris"][i:i + 2], 16) / 255 for i in (1, 3, 5)])
+    iris_r, pupil_r = 0.78, 0.30
+    iris = np.asarray(iris, float)
     t = np.clip((r - pupil_r) / (iris_r - pupil_r), 0, 1)
     low = np.clip(0.5 - cy / iris_r * 0.5, 0, 1)
     body = iris * (0.75 + 0.5 * low[..., None])
@@ -312,11 +313,17 @@ def eyes():
     ring = np.clip(1 - np.abs(r - iris_r + 0.025) / 0.03, 0, 1)
     img = img * (1 - ring[..., None] * 0.7)
     img = np.where((r < pupil_r)[..., None], np.array([0.02, 0.015, 0.015]), img)
-    Image.fromarray((np.clip(img, 0, 1) * 255).astype(np.uint8)).save("/tmp/avatar_iris.png")
+    return np.clip(img, 0, 1)
+
+
+def eyes():
+    iris = np.array([int(PALETTE["iris"][i:i + 2], 16) / 255 for i in (1, 3, 5)])
+    Image.fromarray((eye_texture(iris) * 255).astype(np.uint8)).save("/tmp/avatar_iris.png")
     eye_m = principled("MAT_Eye", "#ffffff", 0.35, image=bpy.data.images.load("/tmp/avatar_iris.png"))
+    eye_m["iris_srgb"] = list(iris)
     eb = eye_m.node_tree.nodes["Principled BSDF"]
-    eb.inputs["Coat Weight"].default_value = 1.0          # glossy cornea as a clear coat: highlight, no refraction
-    eb.inputs["Coat Roughness"].default_value = 0.02
+    eb.inputs["Coat Weight"].default_value = 0.5          # glossy cornea as a clear coat: highlight, no refraction
+    eb.inputs["Coat Roughness"].default_value = 0.05
     for c, side in ((H.EYE_L, "L"), (H.EYE_R, "R")):
         bpy.ops.mesh.primitive_uv_sphere_add(segments=64, ring_count=32, radius=H.EYE_R_BALL, location=tuple(c))
         e = bpy.context.active_object

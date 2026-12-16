@@ -27,6 +27,16 @@ def _sdf2d(mask, smooth=1.0):
     return d
 
 
+def _sdf_rows(mask, cap=100.0):
+    """Signed distance along each row only (pixels), capped. Used for the rounding so that it never
+    pulls the top of the hair or the soles inward: it acts within each horizontal slice."""
+    big = 1e6
+    inside = ndimage.distance_transform_edt(mask, sampling=(big, 1.0))
+    outside = ndimage.distance_transform_edt(~mask, sampling=(big, 1.0))
+    d = np.where(mask, -(inside - 0.5), outside - 0.5)
+    return np.clip(d, -cap, cap).astype(np.float32)
+
+
 def _run_halfwidth(mask):
     """For every pixel inside the mask, half the length of its horizontal run; outside pixels take
     the value of the nearest inside pixel."""
@@ -52,6 +62,7 @@ class View:
         self.cx = lm["head_centre_col"]
         self.y0 = side_y0
         self.d = _sdf2d(mask) * self.s
+        self.dr = ndimage.gaussian_filter1d(_sdf_rows(mask), 1.0, axis=1) * self.s
         self.t = _run_halfwidth(mask) * self.s
 
     def rc(self, p):
@@ -83,12 +94,16 @@ class VisualHull:
         a, oa = self.f.sample(self.f.d, p)
         b, ob = self.sd.sample(self.sd.d, p)
         a = a + oa; b = b + ob
+        ar, _ = self.f.sample(self.f.dr, p)
+        br, _ = self.sd.sample(self.sd.dr, p)
         ta, _ = self.f.sample(self.f.t, p)
         tb, _ = self.sd.sample(self.sd.t, p)
         k = np.clip(self.kfrac * np.minimum(ta, tb), 0.003, self.kmax)
-        # polynomial smooth max with a per-point radius
-        h = np.clip(0.5 - 0.5 * (b - a) / k, 0.0, 1.0)
-        return (b + (a - b) * h + k * h * (1 - h)).astype(np.float32)
+        # corners rounded within each horizontal slice (polynomial smooth max of the row distances,
+        # per-point radius), then held exactly inside both 2D outlines
+        h = np.clip(0.5 - 0.5 * (br - ar) / k, 0.0, 1.0)
+        rnd = br + (ar - br) * h + k * h * (1 - h)
+        return np.maximum(np.maximum(rnd, a), b).astype(np.float32)
 
 
 def load(concept_dir, mask_fn, lm_front, lm_side, side_y0=-0.014):

@@ -67,12 +67,39 @@ def lights():
     area("LGT_Fill", (1.8, -2.0, 1.2), 2.8, 90)
     area("LGT_Rim_L", (-1.2, 1.6, 1.9), 1.4, 120, (0, 0, 0.8))
     area("LGT_Rim_R", (1.3, 1.5, 1.8), 1.4, 100, (0, 0, 0.8))
+    area("LGT_Floor_Fill", (0.0, -1.4, 0.18), 1.2, 70, (0, 0, 0.04))     # low soft fill on the white shoes
+    eye_lights()
     w = bpy.context.scene.world or bpy.data.worlds.new("World")
     bpy.context.scene.world = w
     w.use_nodes = True
     bgn = w.node_tree.nodes["Background"]
     bgn.inputs["Color"].default_value = (*hexrgb(BG_HEX), 1)
     bgn.inputs["Strength"].default_value = 0.30
+
+
+def eye_lights():
+    """The sheet's eyes show one small crisp catchlight. The big soft lights would mirror in the
+    glossy eyeballs as large grey patches, so they skip the eyeballs (Cycles light linking) and a
+    small light lights the eyes and gives the catchlight."""
+    eyes = [o for o in bpy.data.objects if o.type == "MESH" and "_Eye_" in o.name]
+    if not eyes:
+        return
+    coll = bpy.data.collections.get("LL_Eyes") or bpy.data.collections.new("LL_Eyes")
+    for o in eyes:
+        if o.name not in coll.objects:
+            coll.objects.link(o)
+    for o in bpy.data.objects:
+        if o.type == "LIGHT" and o.name.startswith("LGT_") and o.name != "LGT_Eye_Catch":
+            o.light_linking.receiver_collection = coll
+            for c in coll.collection_objects:
+                c.light_linking.link_state = "EXCLUDE"
+    ld = bpy.data.lights.new("LGT_Eye_Catch", "POINT")
+    ld.shadow_soft_size = 0.012
+    ld.energy = float(bpy.context.scene.get("gct_eye_light", 6.0))
+    ob = bpy.data.objects.new("LGT_Eye_Catch", ld)
+    bpy.context.scene.collection.objects.link(ob)
+    ob.location = (-0.30, -1.30, 1.30)
+    ob.light_linking.receiver_collection = coll                    # only the eyes
 
 
 def floor():
@@ -102,7 +129,8 @@ def camera(name, view, size, lm, zmin, zmax, offset=0.0):
         cam.location = (-(col - (w - 1) / 2) * s + offset, -4.0, zc)
         cam.rotation_euler = (math.radians(90), 0, 0)
     elif view == "side":
-        cam.location = (-4.0, (col - (w - 1) / 2) * s + offset, zc)      # image right is the character's front (-y)
+        y0 = float(lm[view].get("side_y_of_centre", -0.014))                # model y of the side crop's centre column
+        cam.location = (-4.0, (col - (w - 1) / 2) * s + y0 + offset, zc)      # image right is the character's front (-y)
         cam.rotation_euler = (math.radians(90), 0, math.radians(-90))
     cam["res"] = size
     return cam
@@ -157,6 +185,22 @@ def render(cam, path):
     bg = np.array(hexrgb(BG_HEX), np.float32)
     out = rgb * a + bg * (1 - a)              # Cycles writes PNG with straight alpha
     Image.fromarray((np.clip(out, 0, 1) * 255 + 0.5).astype(np.uint8)).save(path.replace(".png", "_comp.png"))
+    # silhouette: the same camera with the floor hidden, alpha only (the white shoes are within a few
+    # Delta E of the background, so thresholding the colour image loses their outline)
+    floors = [o for o in sc.objects if o.name.startswith("FLOOR_")]
+    keep = (sc.cycles.samples, sc.cycles.use_denoising)
+    for o in floors:
+        o.hide_render = True
+    sc.cycles.samples, sc.cycles.use_denoising = 4, False
+    mp = path.replace(".png", "_alpha.png")
+    sc.render.filepath = mp
+    bpy.ops.render.render(write_still=True)
+    a = np.asarray(Image.open(mp))[..., 3] > 127
+    Image.fromarray((a * 255).astype(np.uint8)).save(path.replace(".png", "_mask.png"))
+    for o in floors:
+        o.hide_render = False
+    sc.cycles.samples, sc.cycles.use_denoising = keep
+    sc.render.filepath = path
 
 
 def main():

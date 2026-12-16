@@ -36,19 +36,75 @@ eval_boxed, sdf_mesh, keep_largest = BA.eval_boxed, BA.sdf_mesh, BA.keep_largest
 # Front outline at ear height (rows 15-20 %) is 0.124-0.133 m from the centre on the sheet, 0.107-0.118 m
 # on the round 5 head: the ears move out and up. At 24 % (jaw) the sheet is 0.102 m, the head 0.088 m.
 H.EAR_C = np.array([0.119, 0.028, 1.037])
-_head0 = H.head
+# v09 render vs sheet rows: eyes 5 mm high, brows 10 mm high, mouth 4 mm high
+H.EYE_L = np.array([0.0485, -0.093, 1.047])
+H.EYE_R = H.EYE_L * np.array([-1, 1, 1])
+MOUTH_Z = 0.9660
+# sheet feet: 18.5 % of H wide each from the front, 21.5 % long from the side; a 0.27 m shoe turned
+# out about 28 degrees gives both
+B.SHOE_YAW = 28.0
 
 
-def _head_v03(p):
-    from sdf import ellipsoid
+def smile_z(x):
+    return MOUTH_Z + 6.0 * x * x
+
+
+def _head_v04(p):
+    """Round 5 head with the Step 3 face fixes: a smaller rounded nose with a bridge, the mouth
+    moved down to the sheet's mouth line with defined lips, a fuller jaw, ears out to the sheet's
+    width on a root that joins them to the head."""
+    from sdf import ellipsoid, sphere, round_cone, capsule
     m = H.mirror_x(p)
-    d = _head0(p)
-    d = smin(d, ellipsoid(p, (0, -0.030, 0.952), (0.097, 0.075, 0.035)), 0.02)          # fuller jaw
-    d = smin(d, ellipsoid(m, (0.104, 0.030, 1.036), (0.012, 0.020, 0.028)), 0.008)       # ear root
+    d = ellipsoid(p, (0, 0.004, 1.098), (0.102, 0.121, 0.128))                 # cranium
+    d = smin(d, ellipsoid(p, (0, -0.045, 1.005), (0.092, 0.085, 0.090)), 0.03)  # face and cheeks
+    d = smin(d, ellipsoid(p, (0, -0.040, 0.963), (0.080, 0.078, 0.052)), 0.045)  # jaw
+    d = smin(d, ellipsoid(p, (0, -0.030, 0.952), (0.097, 0.075, 0.035)), 0.02)   # fuller jaw (sheet 0.102 m at 24 %)
+    d = smin(d, ellipsoid(p, (0, -0.090, 0.936), (0.048, 0.040, 0.030)), 0.02)  # chin
+    d = smin(d, sphere(m, (0.053, -0.080, 1.004), 0.041), 0.035)                # full cheeks
+    d = smin(d, capsule(m, (0.0, -0.110, 1.088), (0.064, -0.096, 1.086), 0.016), 0.018)   # brow ridge
+    # nose: narrow bridge, small round tip, small wings
+    d = smin(d, round_cone(p, (0, -0.126, 1.040), (0, -0.146, 1.012), 0.004, 0.008), 0.012)
+    d = smin(d, sphere(p, (0, -0.148, 1.004), 0.0135), 0.010)
+    d = smin(d, sphere(m, (0.0150, -0.137, 0.997), 0.0095), 0.007)
+    d = smax(d, -ellipsoid(m, (0.0090, -0.148, 0.991), (0.0040, 0.0045, 0.0026)), 0.002)   # nostrils
+    # muzzle and lips, on the sheet's mouth line
+    dz = MOUTH_Z - 0.9745
+    d = smin(d, ellipsoid(p, (0, -0.108, 0.982 + dz), (0.052, 0.030, 0.026)), 0.020)
+    d = smin(d, ellipsoid(p, (0, -0.136, 0.979 + dz), (0.042, 0.012, 0.0075)), 0.005)   # upper lip
+    d = smin(d, ellipsoid(p, (0, -0.132, 0.963 + dz), (0.034, 0.013, 0.0095)), 0.005)   # lower lip
+    x = p[..., 0]
+    groove = np.abs(p[..., 2] - smile_z(x)) - 0.0012
+    groove = np.maximum(groove, np.abs(x) - 0.050)
+    groove = np.maximum(groove, p[..., 1] + 0.110)
+    d = smax(d, -groove, 0.0025)                                                # mouth line
+    d = smax(d, -sphere(m, (0.051, -0.124, smile_z(0.051) + 0.001), 0.0042), 0.004)   # smile corners
+    d = smax(d, -sphere(m, H.EYE_L, H.EYE_R_BALL + 0.0012), 0.003)             # eye sockets
+    d = smin(d, H.ear_sdf(m), 0.010)
+    d = smin(d, ellipsoid(m, (0.104, 0.030, 1.036), (0.012, 0.020, 0.028)), 0.008)   # ear root
+    d = smin(d, round_cone(p, (0, 0.012, 0.84), (0, 0.004, 0.97), 0.060, 0.055), 0.03)   # neck
     return d
 
 
-H.head = _head_v03
+def _brow_v04(p, side):
+    """Brow strip lying on the skin (0 to 3 mm above it) so it is never buried."""
+    m = p.copy(); m[..., 0] *= side
+    a, b, c = (0.022, 1.081), (0.051, 1.089), (0.085, 1.081)
+    x, z = m[..., 0], m[..., 2]
+
+    def seg(p0, p1, r0, r1):
+        px, pz = x - p0[0], z - p0[1]
+        dx, dz = p1[0] - p0[0], p1[1] - p0[1]
+        t = np.clip((px * dx + pz * dz) / (dx * dx + dz * dz), 0, 1)
+        return np.hypot(px - t * dx, pz - t * dz) - (r0 + (r1 - r0) * t)
+    d2 = np.minimum(seg(a, b, 0.0115, 0.0115), seg(b, c, 0.0115, 0.0080))
+    d2 = np.maximum(d2, (1.0745 - 0.012 * (x - 0.02)) - z)
+    hs = H.head(p)
+    return np.maximum(d2, np.abs(hs - 0.0014) - 0.0016)
+
+
+H.smile_z = smile_z
+H.brow = _brow_v04
+H.head = _head_v04
 
 
 def pct_z(pct):
@@ -92,10 +148,65 @@ class Fields:
     def hoodie(self, p):
         return self._near(self._hoodie, p)
 
+    # surface details on the fitted hoodie (the outline cut removes the sculpt's own) ---------------
+    def _front_surface(self):
+        """y of the fitted hoodie's front surface on a grid over the chest and belly."""
+        if hasattr(self, "_yf"):
+            return
+        from scipy.interpolate import RegularGridInterpolator
+        xs = np.arange(-0.14, 0.1401, 0.005); zs = np.arange(0.44, 0.90, 0.005); ys = np.arange(-0.24, 0.0, 0.001)
+        X, Z, Y = np.meshgrid(xs, zs, ys, indexing="ij")
+        self._relief_on = False
+        d = self.hoodie(np.stack([X, Y, Z], -1))
+        self._relief_on = True
+        inside = d < 0
+        first = np.where(inside.any(-1), np.argmax(inside, -1), len(ys) - 1)
+        yf = ys[first]
+        self._yf = RegularGridInterpolator((xs, zs), yf, bounds_error=False, fill_value=None)
+
+    def relief(self, p, d):
+        if not getattr(self, "_relief_on", True):
+            return d
+        self._front_surface()
+        x, y, z = p[..., 0], p[..., 1], p[..., 2]
+        box = (np.abs(x) < 0.14) & (z > 0.44) & (z < 0.90) & (y < 0.0)
+        if not box.any():
+            return d
+        q = p[box]
+        yr = q[..., 1] - self._yf(np.stack([q[..., 0], q[..., 2]], -1))      # negative = in front of the surface
+        qx, qz = np.abs(q[..., 0]), q[..., 2]
+
+        def seg(ax, az, bx, bz):
+            dx, dz = bx - ax, bz - az
+            t = np.clip(((qx - ax) * dx + (qz - az) * dz) / (dx * dx + dz * dz), 0, 1)
+            return np.hypot(qx - ax - t * dx, qz - az - t * dz)
+        out = d[box]
+        # kangaroo pocket: a panel raised 1.2 mm with seam grooves round its top and slanted openings
+        top, bot, wt, wb = 0.600, 0.482, 0.085, 0.125
+        e = np.minimum(np.minimum(seg(0, top, wt, top), seg(wt, top, wb, bot)), seg(0, bot, wb, bot))
+        frac = np.clip((top - qz) / (top - bot), 0, 1)
+        inside = (qz < top) & (qz > bot) & (qx < wt + (wb - wt) * frac)
+        out = out - 0.0012 * (inside & (np.abs(yr) < 0.006))
+        groove = np.hypot(np.minimum(seg(0, top, wt, top), seg(wt, top, wb, bot)), yr) - 0.0020
+        out = smax(out, -groove, 0.0012)
+        # rib band at the hem: a groove along its top edge and fine vertical ribs
+        band = (qz < 0.478) & (qz > 0.448)
+        out = smax(out, -(np.hypot(qz - 0.478, yr) - 0.0016), 0.001)
+        out = out + 0.0005 * band * np.sin(q[..., 0] * 2 * np.pi / 0.006) * (np.abs(yr) < 0.004)
+        # drawstrings: cords lying on the chest from the hood opening, with tipped ends
+        cord = np.hypot(seg(0.038, 0.862, 0.040, 0.735), yr + 0.0040) - 0.0045
+        tip = np.hypot(seg(0.040, 0.735, 0.040, 0.712), yr + 0.0045) - 0.0060
+        out = smin(out, np.minimum(cord, tip), 0.002)
+        d = d.copy(); d[box] = out
+        return d
+
     def _hoodie(self, p, e):
         z = p[..., 2]
-        m = 0.030 + (0.007 - 0.030) * sstep(0.80, 0.86, z)          # small margin round the neck
-        d = smin(B.hoodie(p), B.drawstrings(p), 0.002) - m
+        # margin: wide everywhere (the outline decides), small only at the front of the neck where the
+        # sheet shows the skin in the hood's V
+        front_neck = sstep(0.80, 0.86, z) * (1 - sstep(0.05, 0.08, np.abs(p[..., 0]))) * (p[..., 1] < 0.0)
+        m = 0.045 + (0.007 - 0.045) * front_neck
+        d = B.hoodie(p) - m
         d = smax(d, e, 0.012)
         d = smax(d, self.z_hem - z, 0.002)                          # hem
         sleeve = np.abs(p[..., 0]) - self.x_sleeve
@@ -112,7 +223,12 @@ class Fields:
         hi = z > 0.78
         if hi.any():                                                 # hood wraps the neck, never inside it
             d[hi] = smax(d[hi], -(H.head(p[hi]) - 0.0005), 0.002)
-        return d
+        d = self.relief(p, d)
+        # crease where the sleeve lies against the torso, front and back, armpit to cuff
+        xc = np.interp(z, [0.60, 0.68, 0.76], [0.214, 0.205, 0.190])
+        g = np.maximum(np.abs(np.abs(p[..., 0]) - xc) - 0.0022, -(d + 0.007))
+        g = np.maximum(g, np.maximum(z - 0.765, self.z_cuff + 0.012 - z))
+        return smax(d, -g, 0.002)
 
     def trousers(self, p):
         return self._near(self._trousers, p)
@@ -121,11 +237,11 @@ class Fields:
         z = p[..., 2]
         m_ = B.mx(p)
         ext = round_cone(m_, (0.155, 0.002, 0.118), (0.168, 0.0, 0.040), 0.068, 0.066)
-        d = smin(B.trousers(p), ext, 0.02) - 0.022
+        d = smin(B.trousers(p), ext, 0.02) - 0.040
         d = smax(d, e, 0.010)
         hem = self.z_them - 0.25 * np.maximum(p[..., 1], 0) - z                   # hem, lower at the heel
         q = p.copy(); q[..., 2] = 0.05
-        fp = B.shoe_upper(q) - 0.014                                               # shoe footprint
+        fp = B.shoe_upper(q) - 0.028                                               # shoe footprint
         shoe = self._shoe_upper(p, self.hull(p))
         rest = np.maximum(-(shoe - 0.0004), self.z_them - 0.016 - z)               # rests on the shoe, at most 16 mm lower
         w = sstep(0.004, -0.004, fp)
@@ -138,7 +254,7 @@ class Fields:
         return self._near(self._shoe_upper, p)
 
     def _shoe_upper(self, p, e):
-        d = smin(B.shoe_upper(p), B.laces(p), 0.002) - 0.014
+        d = smin(B.shoe_upper(p), B.laces(p), 0.002) - 0.028
         d = smax(d, e, 0.004)
         return smax(d, 0.020 - p[..., 2], 0.002)
 
@@ -146,7 +262,7 @@ class Fields:
         return self._near(self._sole, p)
 
     def _sole(self, p, e):
-        d = B.shoe_sole(p) - 0.012
+        d = B.shoe_sole(p) - 0.026
         d = smax(d, e, 0.003)
         d = smax(d, -p[..., 2], 0.001)
         return smax(d, p[..., 2] - 0.030, 0.002)
@@ -155,7 +271,7 @@ class Fields:
         return self._near(self._hands, p)
 
     def _hands(self, p, e):
-        d = B.hands(p) - 0.008
+        d = B.hands(p) - 0.012
         d = smax(d, e, 0.003)
         return smax(d, p[..., 2] - (self.z_cuff + 0.03), 0.004)
 
@@ -189,7 +305,9 @@ class Fields:
     def hair_core(self, p):
         d = H.hair_base(p)
         e = self.hull(p)
-        fill = smax(e + 0.016, H.hairline_z(p) - p[..., 2], 0.004)        # grow to the outline above the hairline
+        phi = np.degrees(np.abs(np.arctan2(p[..., 0], -p[..., 1])))
+        hz = np.where(phi < 125, np.maximum(H.hairline_z(p), 1.088), H.hairline_z(p))   # never over the ears
+        fill = smax(e + 0.016, hz - p[..., 2], 0.004)                                   # grow to the outline above the hairline
         fill = smax(fill, -(H.head(p) - 0.0003), 0.001)
         d = smin(d, fill, 0.006)
         return smax(d, e + 0.010, 0.004)
@@ -224,7 +342,7 @@ def build(out, concept_dir, hair_cache=None, cell=0.0017):
         low = sdf_mesh(f"LidLow_{side}", lambda p, e=eye: H.lid_shell(p, e, False), lo, hi, 0.0006)
         lids.append((up, lash, low))
     brows = [sdf_mesh(f"Brow_{'L' if s > 0 else 'R'}", lambda p, s=s: H.brow(p, s),
-                      (-0.11 if s < 0 else 0.0, -0.14, 1.05), (0.0 if s < 0 else 0.11, -0.05, 1.12), 0.0007) for s in (1, -1)]
+                      (-0.11 if s < 0 else 0.0, -0.14, 1.04), (0.0 if s < 0 else 0.11, -0.05, 1.11), 0.0007) for s in (1, -1)]
 
     base = sdf_mesh("HairBase", F.hair_core, (-0.17, -0.22, 0.94), (0.17, 0.20, 1.26), 0.0018, smooth=2)
     import hair_sdf as HS

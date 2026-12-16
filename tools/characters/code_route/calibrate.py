@@ -64,6 +64,20 @@ def control_socket(mat):
     return mix.inputs["B"]
 
 
+def set_eye_texture(tex, iris_srgb, work):
+    """Repaint the eye texture with a new iris colour: write a PNG, point the image at it, pack it."""
+    import build_avatar as BA
+    from PIL import Image
+    path = os.path.join(work, "eye_texture_cal.png")
+    Image.fromarray((BA.eye_texture(iris_srgb) * 255).astype(np.uint8)).save(path)
+    if tex.packed_file:
+        tex.unpack(method="REMOVE")
+    tex.source = "FILE"
+    tex.filepath = path
+    tex.reload()
+    tex.pack()
+
+
 def base_socket(name):
     return bpy.data.materials[name].node_tree.nodes["Principled BSDF"].inputs["Base Color"]
 
@@ -88,17 +102,25 @@ def main():
     sc["gct_look"] = look
     # low base specular: the sheet's darks are deep and its skin saturated, which a strong specular
     # layer (it does not follow the base colour) would wash out
-    for mname, spec in (("MAT_Fabric_Hoodie", 0.03), ("MAT_Hair", 0.05), ("MAT_Brows", 0.03), ("MAT_Skin", 0.25),
-                        ("MAT_Skin_Lids", 0.25), ("MAT_Fabric_Chinos", 0.15)):
+    for mname, spec in (("MAT_Fabric_Hoodie", 0.03), ("MAT_Hair", 0.03), ("MAT_Brows", 0.03), ("MAT_Skin", 0.06),
+                        ("MAT_Skin_Lids", 0.06), ("MAT_Fabric_Chinos", 0.15)):
         if mname in bpy.data.materials:
             b = bpy.data.materials[mname].node_tree.nodes["Principled BSDF"]
             b.inputs["Specular IOR Level"].default_value = spec
             if mname == "MAT_Hair":
                 b.inputs["Coat Weight"].default_value = 0.0
-                b.inputs["Sheen Weight"].default_value = 0.25
+                b.inputs["Sheen Weight"].default_value = 0.0
+                b.inputs["Roughness"].default_value = 0.55
             if mname == "MAT_Fabric_Hoodie":
                 b.inputs["Sheen Weight"].default_value = 0.03
     lids0 = np.array(base_socket("MAT_Skin_Lids").default_value[:3]) if "MAT_Skin_Lids" in bpy.data.materials else None
+    if os.environ.get("RESET_SMALL"):     # start the small dark parts dark, so their detectors find them
+        base_socket("MAT_Brows").default_value = (0.004, 0.003, 0.0025, 1)
+        bpy.data.materials["MAT_Eye"]["iris_srgb"] = [0.20, 0.11, 0.075]
+        import build_avatar as BA
+        em = bpy.data.materials["MAT_Eye"]
+        tex = [n for n in em.node_tree.nodes if n.type == "TEX_IMAGE"][0].image
+        set_eye_texture(tex, np.array(em["iris_srgb"]), work)
     RV.clean_scene()
     zmin, zmax = RV.figure_bounds()
     RV.lights(); RV.floor(); RV.setup_render(samples)
@@ -124,8 +146,8 @@ def main():
             new[mname] = (sock, cur * np.clip(ratio, 0.05, 20.0))
         top = max(float(v.max()) for n, (_, v) in new.items() if n != "MAT_Skin")
         scale = 1.0
-        if top > MAX_ALBEDO:                         # raise the exposure, scale every material down
-            scale = MAX_ALBEDO / top
+        if top > MAX_ALBEDO or top < 0.70:           # move the exposure so the brightest albedo sits near 0.85
+            scale = 0.85 / top
             sc["gct_exposure"] = float(sc.get("gct_exposure", 0.0)) - float(np.log2(scale))
             for m in bpy.data.materials:
                 if m.name in new or not m.use_nodes or m.name in ("MAT_Eye", "MAT_Skin_Lids"):
@@ -135,15 +157,30 @@ def main():
                     b.inputs["Base Color"].default_value = (*(np.array(b.inputs["Base Color"].default_value[:3]) * scale), 1)
         for mname, (sock, v) in new.items():
             sock.default_value = (*np.clip(v * scale, 1e-4, 3.0), 1.0)
+        if "iris" in meas and "MAT_Eye" in bpy.data.materials:   # repaint the iris colour in the eye texture
+            em = bpy.data.materials["MAT_Eye"]
+            cur = np.array(em.get("iris_srgb", [0.475, 0.251, 0.165]))
+            lin = np.where(cur <= 0.04045, cur / 12.92, ((cur + 0.055) / 1.055) ** 2.4)
+            lin = np.clip(lin * np.clip(inv(concept["iris"]) / inv(meas["iris"]), 0.2, 5.0), 1e-4, 1)
+            srgb = np.where(lin <= 0.0031308, lin * 12.92, 1.055 * lin ** (1 / 2.4) - 0.055)
+            em["iris_srgb"] = list(srgb)
+            import build_avatar as BA
+            tex = [n for n in em.node_tree.nodes if n.type == "TEX_IMAGE"][0].image
+            set_eye_texture(tex, srgb, work)
         if lids0 is not None and "MAT_Skin" in new:  # lids follow the skin
             tint = np.array(control_socket(bpy.data.materials["MAT_Skin"]).default_value[:3])
-            base_socket("MAT_Skin_Lids").default_value = (*np.clip(lids0 * tint, 1e-4, 1), 1)
+            sk = np.array([int("e8a07a"[i:i + 2], 16) / 255 for i in (0, 2, 4)])      # skin base of the painted texture
+            sk = np.where(sk <= 0.04045, sk / 12.92, ((sk + 0.055) / 1.055) ** 2.4)
+            base_socket("MAT_Skin_Lids").default_value = (*np.clip(sk * tint, 1e-4, 1), 1)
         if "MAT_Eye" in bpy.data.materials and scale != 1.0:   # eyes keep their brightness on screen
             es = control_socket(bpy.data.materials["MAT_Eye"])
             es.default_value = (*(np.array(es.default_value[:3]) * scale), 1)
     for o in list(bpy.data.objects):
         if o.type in ("CAMERA", "LIGHT") or o.name.startswith("FLOOR_"):
             bpy.data.objects.remove(o)
+    for img in bpy.data.images:                  # keep the painted textures inside the .blend
+        if img.source in ("FILE", "GENERATED") and img.size[0] > 0:
+            img.pack()
     bpy.ops.wm.save_as_mainfile(filepath=out)
     json.dump(hist, open(out.replace(".blend", "_calibration.json"), "w"), indent=1)
 
