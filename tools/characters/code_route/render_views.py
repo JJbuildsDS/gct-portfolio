@@ -67,7 +67,7 @@ def lights():
     area("LGT_Fill", (1.8, -2.0, 1.2), 2.8, 90)
     area("LGT_Rim_L", (-1.2, 1.6, 1.9), 1.4, 120, (0, 0, 0.8))
     area("LGT_Rim_R", (1.3, 1.5, 1.8), 1.4, 100, (0, 0, 0.8))
-    area("LGT_Floor_Fill", (0.0, -1.4, 0.18), 1.2, 70, (0, 0, 0.04))     # low soft fill on the white shoes
+    area("LGT_Floor_Fill", (0.0, -1.4, 0.18), 1.2, float(bpy.context.scene.get("gct_floor_fill", 70.0)), (0, 0, 0.04))     # low soft fill on the white shoes
     eye_lights()
     w = bpy.context.scene.world or bpy.data.worlds.new("World")
     bpy.context.scene.world = w
@@ -77,6 +77,10 @@ def lights():
     bgn.inputs["Strength"].default_value = 0.30
 
 
+def aim(ob, target):
+    ob.rotation_euler = (Vector(target) - ob.location).to_track_quat("-Z", "Y").to_euler()
+
+
 def eye_lights():
     """The sheet's eyes show one small crisp catchlight. The big soft lights would mirror in the
     glossy eyeballs as large grey patches, so they skip the eyeballs (Cycles light linking) and a
@@ -84,26 +88,45 @@ def eye_lights():
     eyes = [o for o in bpy.data.objects if o.type == "MESH" and "_Eye_" in o.name]
     if not eyes:
         return
-    coll = bpy.data.collections.get("LL_Eyes") or bpy.data.collections.new("LL_Eyes")
-    for o in eyes:
-        if o.name not in coll.objects:
-            coll.objects.link(o)
+    # the link state lives on the collection entry, so the big lights and the eye lights each need
+    # their own collection: one marks the eyes EXCLUDE, the other INCLUDE (only the eyes)
+    def coll_with(name, state):
+        c = bpy.data.collections.get(name) or bpy.data.collections.new(name)
+        for o in eyes:
+            if o.name not in c.objects:
+                c.objects.link(o)
+        for co in c.collection_objects:
+            co.light_linking.link_state = state
+        return c
+    excl = coll_with("LL_Eyes_Exclude", "EXCLUDE")
+    coll = coll_with("LL_Eyes_Only", "INCLUDE")
     for o in bpy.data.objects:
-        if o.type == "LIGHT" and o.name.startswith("LGT_") and o.name != "LGT_Eye_Catch":
-            o.light_linking.receiver_collection = coll
-            for c in coll.collection_objects:
-                c.light_linking.link_state = "EXCLUDE"
+        if o.type == "LIGHT" and o.name.startswith("LGT_") and not o.name.startswith("LGT_Eye_"):
+            o.light_linking.receiver_collection = excl
+    sc = bpy.context.scene
+    # soft front light for the eyes' colour: diffuse only, so it never mirrors as a grey patch
+    fd = bpy.data.lights.new("LGT_Eye_Fill", "AREA")
+    fd.size = 0.8
+    fd.energy = float(sc.get("gct_eye_fill", 40.0))
+    fo = bpy.data.objects.new("LGT_Eye_Fill", fd)
+    sc.collection.objects.link(fo)
+    fo.location = (-0.35, -1.6, 1.35)
+    aim(fo, (0.0, -0.09, 1.047))
+    fo.visible_glossy = False
+    fo.light_linking.receiver_collection = coll
+    # small point light: the crisp catchlight only (glossy only)
     ld = bpy.data.lights.new("LGT_Eye_Catch", "POINT")
     ld.shadow_soft_size = 0.012
-    ld.energy = float(bpy.context.scene.get("gct_eye_light", 6.0))
+    ld.energy = float(sc.get("gct_eye_light", 6.0))
     ob = bpy.data.objects.new("LGT_Eye_Catch", ld)
-    bpy.context.scene.collection.objects.link(ob)
-    ob.location = (-0.30, -1.30, 1.30)
+    sc.collection.objects.link(ob)
+    ob.location = (0.30, -1.30, 1.35)
+    ob.visible_diffuse = False
     ob.light_linking.receiver_collection = coll                    # only the eyes
 
 
 def floor():
-    bpy.ops.mesh.primitive_plane_add(size=8, location=(0, 0, 0))
+    bpy.ops.mesh.primitive_plane_add(size=8, location=(0, 0, -0.0003))   # just under the soles: no coplanar faces
     f = bpy.context.object
     f.name = "FLOOR_ShadowCatcher"
     f.is_shadow_catcher = True

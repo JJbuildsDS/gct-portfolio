@@ -22,6 +22,7 @@ import numpy as np  # noqa: E402
 from PIL import Image  # noqa: E402
 
 import body_sdf as B  # noqa: E402
+import sneaker as SN  # noqa: E402
 import head_sdf as H  # noqa: E402
 import vhull as VH  # noqa: E402
 import build_avatar as BA  # noqa: E402
@@ -62,11 +63,11 @@ def _head_v04(p):
     d = smin(d, ellipsoid(p, (0, -0.090, 0.936), (0.048, 0.040, 0.030)), 0.02)  # chin
     d = smin(d, sphere(m, (0.053, -0.080, 1.004), 0.041), 0.035)                # full cheeks
     d = smin(d, capsule(m, (0.0, -0.110, 1.088), (0.064, -0.096, 1.086), 0.016), 0.018)   # brow ridge
-    # nose: narrow bridge, small round tip, small wings
-    d = smin(d, round_cone(p, (0, -0.126, 1.040), (0, -0.146, 1.012), 0.004, 0.008), 0.012)
-    d = smin(d, sphere(p, (0, -0.148, 1.004), 0.0135), 0.010)
-    d = smin(d, sphere(m, (0.0150, -0.137, 0.997), 0.0095), 0.007)
-    d = smax(d, -ellipsoid(m, (0.0090, -0.148, 0.991), (0.0040, 0.0045, 0.0026)), 0.002)   # nostrils
+    # nose (v13): the sheet's nose is a broad soft bulb with a low bridge and full wings
+    d = smin(d, round_cone(p, (0, -0.122, 1.040), (0, -0.140, 1.012), 0.006, 0.011), 0.016)
+    d = smin(d, sphere(p, (0, -0.150, 1.004), 0.0170), 0.012)
+    d = smin(d, sphere(m, (0.0185, -0.133, 0.998), 0.0125), 0.010)
+    d = smax(d, -ellipsoid(m, (0.0105, -0.146, 0.990), (0.0035, 0.0040, 0.0022)), 0.002)   # nostrils
     # muzzle and lips, on the sheet's mouth line
     dz = MOUTH_Z - 0.9745
     d = smin(d, ellipsoid(p, (0, -0.108, 0.982 + dz), (0.052, 0.030, 0.026)), 0.020)
@@ -88,7 +89,7 @@ def _head_v04(p):
 def _brow_v04(p, side):
     """Brow strip lying on the skin (0 to 3 mm above it) so it is never buried."""
     m = p.copy(); m[..., 0] *= side
-    a, b, c = (0.022, 1.081), (0.051, 1.089), (0.085, 1.081)
+    a, b, c = (0.030, 1.074), (0.053, 1.082), (0.079, 1.075)   # v19: 7 mm lower than v15 (side brow_line -1.08 % in v18)
     x, z = m[..., 0], m[..., 2]
 
     def seg(p0, p1, r0, r1):
@@ -97,7 +98,7 @@ def _brow_v04(p, side):
         t = np.clip((px * dx + pz * dz) / (dx * dx + dz * dz), 0, 1)
         return np.hypot(px - t * dx, pz - t * dz) - (r0 + (r1 - r0) * t)
     d2 = np.minimum(seg(a, b, 0.0115, 0.0115), seg(b, c, 0.0115, 0.0080))
-    d2 = np.maximum(d2, (1.0745 - 0.012 * (x - 0.02)) - z)
+    d2 = np.maximum(d2, (1.0675 - 0.012 * (x - 0.02)) - z)
     hs = H.head(p)
     return np.maximum(d2, np.abs(hs - 0.0014) - 0.0016)
 
@@ -131,6 +132,14 @@ class Fields:
         zs = np.linspace(self.z_hem, self.z_cuff, 40)
         tw = VH.torso_halfwidth(fm, lmf, zs)
         self.x_sleeve = float(np.nanmax(tw)) + 0.006
+        # sleeve tubes (v14): round cross-section whose width comes from the front outline, from the
+        # crease against the torso to the outer edge, so the side view gets a sleeve as deep as it is
+        # wide instead of a block as deep as the torso
+        self.arm_z = np.linspace(self.z_cuff - 0.02, 0.80, 60)
+        xo = VH.outer_extent(fm, lmf, self.arm_z)
+        xin = np.interp(self.arm_z, [0.60, 0.68, 0.76], [0.214, 0.205, 0.190])
+        self.arm_xc = 0.5 * (xo + xin)
+        self.arm_w = 0.5 * (xo - xin) + 0.004
         log("hull ready; hem", round(self.z_hem, 4), "cuff", round(self.z_cuff, 4), "trouser hem",
             round(self.z_them, 4), "sleeve cut |x| >", round(self.x_sleeve, 4))
 
@@ -206,9 +215,23 @@ class Fields:
         # sheet shows the skin in the hood's V
         front_neck = sstep(0.80, 0.86, z) * (1 - sstep(0.05, 0.08, np.abs(p[..., 0]))) * (p[..., 1] < 0.0)
         m = 0.045 + (0.007 - 0.045) * front_neck
+        # near the cuff the sleeve follows its own tube, so the hoodie does not fill the forearm outline
+        # on the arms the sleeve follows its own tube (sculpt grown 14 mm), so it is a round sleeve
+        # and not a block as deep as the torso, which is what the side outline alone gives there
         d = B.hoodie(p) - m
         d = smax(d, e, 0.012)
-        d = smax(d, self.z_hem - z, 0.002)                          # hem
+        arm = np.abs(p[..., 0]) > self.x_sleeve - 0.01
+        if arm.any():
+            q = p[arm]; zq = q[..., 2]
+            xc = np.interp(zq, self.arm_z, self.arm_xc); w = np.interp(zq, self.arm_z, self.arm_w)
+            w = 0.040 + (w - 0.040) * sstep(self.z_cuff, self.z_cuff + 0.035, zq)      # bunches into the cuff
+            # depth limit only: across x the outline decides (x is scaled down so the tube never cuts
+            # it or splits the sleeve from the torso); the sheet's side view shows sleeves about 1.35x
+            # deeper than the front view's width
+            tube = np.hypot(0.5 * (np.abs(q[..., 0]) - xc), (q[..., 1] - 0.004) / 1.35) - w
+            wt = sstep(self.x_sleeve - 0.01, self.x_sleeve + 0.01, np.abs(q[..., 0])) * (1 - sstep(0.74, 0.80, zq))
+            d[arm] = smax(d[arm], tube - (1 - wt) * 0.2, 0.010)       # where wt is 0 the tube is switched off
+        d = smax(d, self.z_hem + 0.013 * sstep(0.0, 0.12, p[..., 1]) - z, 0.002)   # hem, 13 mm higher at the back (side view)
         sleeve = np.abs(p[..., 0]) - self.x_sleeve
         d = smax(d, np.minimum(self.z_cuff + 0.016 - z, sleeve), 0.002)     # loose sleeve ends above the cuff
         arm = np.abs(p[..., 0]) > self.x_sleeve - 0.01
@@ -216,11 +239,13 @@ class Fields:
             q = p[arm]
             fa = self._hands(q, self.hull(q) - 0.03)
             band = smax(fa - 0.0075, -(fa - 0.0004), 0.001)
-            band = smax(band, self.z_cuff - q[..., 2], 0.002)
+            band = smax(band, self.z_cuff - 0.012 - q[..., 2], 0.002)                 # v17: 12 mm lower (cuff -1.2 % in v16)
             band = smax(band, q[..., 2] - (self.z_cuff + 0.030), 0.002)
             band = band + 0.0006 * np.sin(q[..., 2] * 2 * np.pi / 0.0045)         # rib ridges
+            fo, fov = self.hull.f.sample(self.hull.f.d, q)
+            band = smax(band, fo + fov - 0.004, 0.003)       # v20: inside the FRONT outline only (the side outline cut the band's front)
             d[arm] = smin(d[arm], band, 0.008)
-        hi = z > 0.78
+        hi = z > 0.70                                                # v17: from 0.70 so the neck hole has no floor inside the body
         if hi.any():                                                 # hood wraps the neck, never inside it
             d[hi] = smax(d[hi], -(H.head(p[hi]) - 0.0005), 0.002)
         d = self.relief(p, d)
@@ -239,13 +264,14 @@ class Fields:
         ext = round_cone(m_, (0.155, 0.002, 0.118), (0.168, 0.0, 0.040), 0.068, 0.066)
         d = smin(B.trousers(p), ext, 0.02) - 0.040
         d = smax(d, e, 0.010)
-        hem = self.z_them - 0.25 * np.maximum(p[..., 1], 0) - z                   # hem, lower at the heel
-        q = p.copy(); q[..., 2] = 0.05
-        fp = B.shoe_upper(q) - 0.028                                               # shoe footprint
-        shoe = self._shoe_upper(p, self.hull(p))
-        rest = np.maximum(-(shoe - 0.0004), self.z_them - 0.016 - z)               # rests on the shoe, at most 16 mm lower
-        w = sstep(0.004, -0.004, fp)
-        d = smax(d, w * rest + (1 - w) * hem, 0.002)
+        # hem flat at the sheet's trouser-hem height (lower at the heel); where the sneaker rises
+        # into the leg the trousers are cut around it, so the hem rests on the shoe (v13)
+        hem = self.z_them - 0.12 * np.maximum(p[..., 1], 0) - z
+        d = smax(d, hem, 0.002)
+        near = (z < 0.16)
+        if near.any():
+            sh = np.minimum(SN.upper(p[near]), SN.sole(p[near]))
+            d[near] = smax(d[near], -(sh - 0.0008), 0.002)
         d = smax(d, z - (self.z_hem + 0.025), 0.004)                              # top hidden under the hoodie
         d = d + 0.004 * sstep(self.z_hem - 0.010, self.z_hem + 0.004, z)          # tucked inside the hoodie hem
         return d
@@ -254,35 +280,31 @@ class Fields:
         return self._near(self._shoe_upper, p)
 
     def _shoe_upper(self, p, e):
-        d = smin(B.shoe_upper(p), B.laces(p), 0.002) - 0.028
-        d = smax(d, e, 0.004)
-        return smax(d, 0.020 - p[..., 2], 0.002)
+        # modelled sneaker (sneaker.py), not cut by the outline: the outline cut made flat walls
+        return SN.shoe(p)
 
     def sole(self, p):
         return self._near(self._sole, p)
 
     def _sole(self, p, e):
-        d = B.shoe_sole(p) - 0.026
-        d = smax(d, e, 0.003)
-        d = smax(d, -p[..., 2], 0.001)
-        return smax(d, p[..., 2] - 0.030, 0.002)
+        return SN.sole(p)
 
     def hands(self, p):
         return self._near(self._hands, p)
 
     def _hands(self, p, e):
-        d = B.hands(p) - 0.012
+        d = B.hands(p) - 0.020                                    # v16: chunkier, the outline still caps them
         d = smax(d, e, 0.003)
         return smax(d, p[..., 2] - (self.z_cuff + 0.03), 0.004)
 
     def body(self, p):
         if not hasattr(self, "_parts"):
             def torso(q):
-                return np.where(q[..., 2] < 0.845, self.hoodie(q) + 0.009, 1.0)
+                return np.where(q[..., 2] < 0.845, self.hoodie(q) + 0.009 + 0.004 * sstep(0.70, 0.76, q[..., 2]), 1.0)   # v20: deeper under the chest and hood
 
             def ankles(q):
                 m = q.copy(); m[..., 0] = np.abs(m[..., 0])
-                return round_cone(m, (0.150, 0.004, 0.130), (0.172, -0.010, 0.045), 0.032, 0.030)
+                return round_cone(m, (0.165, 0.010, 0.135), tuple(SN.to_world((0.0, 0.056, 0.042))), 0.026, 0.024)   # into the sneaker opening
 
             def legs(q):
                 d = self.trousers(q)
@@ -292,7 +314,7 @@ class Fields:
                 eval_boxed(torso, (-0.42, -0.26, 0.40), (0.42, 0.26, 0.86)),
                 eval_boxed(self.hands, (-0.38, -0.12, 0.33), (0.38, 0.12, 0.66)),
                 eval_boxed(legs, (-0.33, -0.23, 0.04), (0.33, 0.23, 0.50)),
-                eval_boxed(lambda q: np.minimum(self.shoe_upper(q), self.sole(q)) + 0.007, (-0.35, -0.26, -0.005), (0.35, 0.26, 0.16)),
+                eval_boxed(lambda q: np.minimum(self.shoe_upper(q), self.sole(q)) + 0.012, (-0.35, -0.26, -0.005), (0.35, 0.26, 0.16)),
                 eval_boxed(ankles, (-0.23, -0.06, 0.0), (0.23, 0.06, 0.18)),
             ]
             self._k = [None, 0.02, 0.01, 0.02, 0.01, 0.01]
@@ -307,9 +329,12 @@ class Fields:
         e = self.hull(p)
         phi = np.degrees(np.abs(np.arctan2(p[..., 0], -p[..., 1])))
         hz = np.where(phi < 125, np.maximum(H.hairline_z(p), 1.088), H.hairline_z(p))   # never over the ears
+        hz = hz - 0.008 * sstep(150, 170, phi)                                            # v20: nape hairline 8 mm lower (5.6 mm gap in v19)
         fill = smax(e + 0.016, hz - p[..., 2], 0.004)                                   # grow to the outline above the hairline
         fill = smax(fill, -(H.head(p) - 0.0003), 0.001)
         d = smin(d, fill, 0.006)
+        t = sstep(45, 60, phi) * (1 - sstep(95, 110, phi))                                # v20: temples clear down to the brow,
+        d = smax(d, (1.078 - p[..., 2]) - (1 - t) * 0.2, 0.004)                           # as in the sheet's side view
         return smax(d, e + 0.010, 0.004)
 
 
@@ -320,7 +345,13 @@ def build(out, concept_dir, hair_cache=None, cell=0.0017):
 
     body = sdf_mesh("SM_Char_Founder1_Body", F.body, (-0.37, -0.26, -0.005), (0.37, 0.24, 1.245), cell, smooth=2)
     info["body_islands"] = keep_largest(body, 1)
-    hoodie = sdf_mesh("SM_Char_Founder1_Hoodie", eval_boxed(F.hoodie, (-0.42, -0.26, 0.40), (0.42, 0.26, 1.0)),
+    hfun = eval_boxed(F.hoodie, (-0.42, -0.26, 0.40), (0.42, 0.26, 1.0))
+
+    def hoodie_shell(p):
+        # v20: the body is cut out of the hoodie, so the hoodie is a fabric layer whose inside lies on
+        # the body (open at the neck, hem and cuffs) and no part of it sits inside the body
+        return np.maximum(hfun(p), -(F.body(p) - 0.0005))
+    hoodie = sdf_mesh("SM_Char_Founder1_Hoodie", hoodie_shell,
                       (-0.42, -0.26, 0.40), (0.42, 0.26, 1.0), 0.0022, smooth=2)
     info["hoodie_islands"] = keep_largest(hoodie, 1)
     trousers = sdf_mesh("SM_Char_Founder1_Trousers", eval_boxed(F.trousers, (-0.33, -0.23, 0.03), (0.33, 0.23, 0.50)),
@@ -343,6 +374,7 @@ def build(out, concept_dir, hair_cache=None, cell=0.0017):
         lids.append((up, lash, low))
     brows = [sdf_mesh(f"Brow_{'L' if s > 0 else 'R'}", lambda p, s=s: H.brow(p, s),
                       (-0.11 if s < 0 else 0.0, -0.14, 1.04), (0.0 if s < 0 else 0.11, -0.05, 1.11), 0.0007) for s in (1, -1)]
+    info["brow_islands"] = [keep_largest(b, 1) for b in brows]          # drops slivers at the eye-socket rim
 
     base = sdf_mesh("HairBase", F.hair_core, (-0.17, -0.22, 0.94), (0.17, 0.20, 1.26), 0.0018, smooth=2)
     import hair_sdf as HS

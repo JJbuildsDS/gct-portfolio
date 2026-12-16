@@ -303,7 +303,7 @@ def eye_texture(iris, N=512):
     cx = (xx - N / 2 + 0.5) / (N / 2); cy = (N / 2 - yy - 0.5) / (N / 2)
     r = np.hypot(cx, cy)
     img = np.ones((N, N, 3)) * np.array([0.96, 0.95, 0.93])
-    iris_r, pupil_r = 0.78, 0.30
+    iris_r, pupil_r = 0.62, 0.31
     iris = np.asarray(iris, float)
     t = np.clip((r - pupil_r) / (iris_r - pupil_r), 0, 1)
     low = np.clip(0.5 - cy / iris_r * 0.5, 0, 1)
@@ -322,8 +322,8 @@ def eyes():
     eye_m = principled("MAT_Eye", "#ffffff", 0.35, image=bpy.data.images.load("/tmp/avatar_iris.png"))
     eye_m["iris_srgb"] = list(iris)
     eb = eye_m.node_tree.nodes["Principled BSDF"]
-    eb.inputs["Coat Weight"].default_value = 0.5          # glossy cornea as a clear coat: highlight, no refraction
-    eb.inputs["Coat Roughness"].default_value = 0.05
+    eb.inputs["Coat Weight"].default_value = 0.0          # no clear coat: it mirrored the world as a grey veil
+    eb.inputs["Roughness"].default_value = 0.06            # the catchlight comes from render_views.eye_lights
     for c, side in ((H.EYE_L, "L"), (H.EYE_R, "R")):
         bpy.ops.mesh.primitive_uv_sphere_add(segments=64, ring_count=32, radius=H.EYE_R_BALL, location=tuple(c))
         e = bpy.context.active_object

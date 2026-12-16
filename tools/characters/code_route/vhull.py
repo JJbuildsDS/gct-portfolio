@@ -18,6 +18,9 @@ from scipy import ndimage
 H_M = 1.25
 
 
+VBLUR = 6.0
+
+
 def _sdf2d(mask, smooth=1.0):
     inside = ndimage.distance_transform_edt(mask)
     outside = ndimage.distance_transform_edt(~mask)
@@ -62,8 +65,10 @@ class View:
         self.cx = lm["head_centre_col"]
         self.y0 = side_y0
         self.d = _sdf2d(mask) * self.s
-        self.dr = ndimage.gaussian_filter1d(_sdf_rows(mask), 1.0, axis=1) * self.s
-        self.t = _run_halfwidth(mask) * self.s
+        # the row distances and run half-widths are also blurred down the image (VBLUR px): row-to-row
+        # jumps in them made horizontal stripes on the sleeves and trousers up to v12
+        self.dr = ndimage.gaussian_filter(_sdf_rows(mask), (VBLUR, 1.0)) * self.s
+        self.t = ndimage.gaussian_filter(_run_halfwidth(mask), (VBLUR, 0.0)) * self.s
 
     def rc(self, p):
         z = p[..., 2]
@@ -131,4 +136,17 @@ def torso_halfwidth(front_mask, lm, zs):
         while b < len(row) - 1 and row[b + 1]:
             b += 1
         out.append(max(cx - a, b - cx) * s)
+    return np.array(out)
+
+
+def outer_extent(front_mask, lm, zs):
+    """Outermost figure column on each side of the front outline at each height, as |x| in metres
+    (the mean of the two sides). Used for the sleeve tubes."""
+    r0, r1 = lm["figure_px"][0], lm["figure_px"][1]
+    s = H_M / (r1 - r0); cx = lm["head_centre_col"]
+    out = []
+    for z in zs:
+        r = int(round(r1 - z / s))
+        xs = np.nonzero(front_mask[r])[0]
+        out.append(np.nan if not len(xs) else 0.5 * ((cx - xs.min()) + (xs.max() - cx)) * s)
     return np.array(out)

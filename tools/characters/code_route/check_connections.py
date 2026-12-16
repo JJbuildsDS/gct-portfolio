@@ -106,7 +106,7 @@ def main():
     # hand to sleeve: hoodie vertices in the lowest 8 mm of each sleeve
     hv = V["Hoodie"]
     for side, sgn in (("L", 1), ("R", -1)):
-        sl = hv[(sgn * hv[:, 0] > 0.2)]
+        sl = hv[(sgn * hv[:, 0] > 0.215) & (hv[:, 2] > 0.55)]      # the sleeve only (the hem also reaches |x| 0.2)
         zc = sl[:, 2].min()
         rim = sl[sl[:, 2] < zc + 0.008]
         d = signed(T["Body"], rim)
@@ -126,29 +126,41 @@ def main():
     pts = []
     for deg in np.linspace(-175, 175, 71):
         phi = math.radians(deg)
-        hz = float(H.hairline_z(np.array([[math.sin(phi), -math.cos(phi), 0]]))[0]) + 0.002
+        hz = float(H.hairline_z(np.array([[math.sin(phi), -math.cos(phi), 0]]))[0])
+        if abs(deg) < 125:                       # the build's hairline (build_avatar_vh.hair_core): never below 1.088 there
+            hz = max(hz, 1.088)
+        hz += 0.002
         loc = T["Body"].ray_cast(Vector((0, 0.0, hz)) + Vector((math.sin(phi), -math.cos(phi), 0)) * 0.3,
                                  Vector((-math.sin(phi), math.cos(phi), 0)))[0]
-        if loc is not None:
+        if loc is not None and math.hypot(loc[0], loc[1] - 0.004) < 0.112:   # a hit further out is the ear, not scalp
             pts.append(loc[:])
     pts = np.array(pts)
     dh = signed(T["Hair"], pts)
     res["gaps_mm"]["hair_to_scalp_max"] = round(1000 * float(dh.max()), 2)
     res["gaps_mm"]["hair_to_scalp_points"] = int(len(pts))
+    res["gaps_mm"]["hair_to_scalp_worst_point"] = [round(float(c), 3) for c in pts[int(np.argmax(dh))]]
     # trouser hem to shoe top
     tv = V["Trousers"]
     for side, sgn in (("L", 1), ("R", -1)):
         leg = tv[sgn * tv[:, 0] > 0]
         rim = leg[leg[:, 2] < leg[:, 2].min() + 0.010]
         d = np.minimum(signed(T["Shoes"], rim), signed(T["Soles"], rim))
-        res["gaps_mm"][f"trouser_hem_to_shoe_{side}"] = round(1000 * sector_gap(rim, d, rim.mean(0))[0], 2)
+        res["gaps_mm"][f"trouser_hem_to_shoe_{side}_max_sector"] = round(1000 * sector_gap(rim, d, rim.mean(0))[0], 2)
+        # the sheet's hem rests on the top of the shoe at the front and hangs free at the sides:
+        # report the front quarter (sectors facing -y) and the closest contact as well
+        c = rim.mean(0)
+        ang = np.degrees(np.arctan2(rim[:, 1] - c[1], rim[:, 0] - c[0]))
+        front = (ang > -135) & (ang < -45)
+        res["gaps_mm"][f"trouser_hem_to_shoe_{side}_front"] = round(1000 * float(d[front].min()), 2) if front.any() else None
+        res["gaps_mm"][f"trouser_hem_to_shoe_{side}_closest"] = round(1000 * float(d.min()), 2)
     # brows to skin
     bv = V["Brows"]
     res["gaps_mm"]["brows_nearest_skin"] = round(1000 * float(signed(T["Body"], bv[::7]).min()), 2)
     # pass-through: body vertices outside their cover
     b = V["Body"]
     db_h = signed(T["Hoodie"], b[(b[:, 2] > 0.47) & (b[:, 2] < 0.80) & (np.abs(b[:, 0]) < 0.17)])
-    db_t = signed(T["Trousers"], b[(b[:, 2] > 0.12) & (b[:, 2] < 0.43)])
+    legs = b[(b[:, 2] > 0.12) & (b[:, 2] < 0.43) & (np.abs(b[:, 0]) < 0.25)]                       # not the hands
+    db_t = np.minimum(signed(T["Trousers"], legs), np.minimum(signed(T["Shoes"], legs), signed(T["Soles"], legs)))   # covered by trousers or shoe
     feet = b[b[:, 2] < 0.09]
     db_s = np.minimum(np.minimum(signed(T["Shoes"], feet), signed(T["Soles"], feet)), signed(T["Trousers"], feet))
     res["pass_through"]["body_through_hoodie"] = int((db_h > 0.0005).sum())

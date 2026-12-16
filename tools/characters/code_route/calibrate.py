@@ -11,6 +11,7 @@ patches; nothing is projected onto the model.
 usage: blender-python calibrate.py <in.blend> <out.blend> <work_dir> [--rounds 3] [--samples 24]
 """
 import json
+import math
 import os
 import sys
 
@@ -29,7 +30,7 @@ CONTROL = {   # patch -> material name
     "chinos_lit": "MAT_Fabric_Chinos", "sneaker_upper_lit": "MAT_Leather_Sneaker", "sole": "MAT_Rubber_Sole",
     "brows": "MAT_Brows",
 }
-MAX_ALBEDO = 0.92
+MAX_ALBEDO = 1.0     # white sneaker may go up to this before the exposure moves (v13: 0.92 moved it every build)
 
 
 def agx_inverse(look="None"):
@@ -78,6 +79,62 @@ def set_eye_texture(tex, iris_srgb, work):
     tex.pack()
 
 
+def orient_meshes():
+    """The marching-cubes meshes came out with inward normals (negative signed volume). Cycles
+    shades them anyway, but the web export and the connection checks need outward normals."""
+    import bmesh
+    flipped = []
+    for o in bpy.data.objects:
+        if o.type != "MESH":
+            continue
+        me = o.data
+        me.calc_loop_triangles()
+        v = np.array([x.co[:] for x in me.vertices])
+        t = np.array([tr.vertices[:] for tr in me.loop_triangles])
+        if not len(t):
+            continue
+        vol = np.einsum("ij,ij->i", v[t[:, 0]], np.cross(v[t[:, 1]], v[t[:, 2]])).sum() / 6
+        if vol < 0:
+            bm = bmesh.new(); bm.from_mesh(me)
+            bmesh.ops.reverse_faces(bm, faces=bm.faces[:])
+            bm.to_mesh(me); bm.free(); me.update()
+            flipped.append(o.name)
+    print("normals flipped outward:", flipped, flush=True)
+
+
+def eye_setup(work):
+    """Eyes as in the sheet: matte-glossy ball with no clear coat (the coat mirrored the world as a
+    grey veil), a dark matte lash line, both irises turned so they sit where the sheet has them,
+    and the eye lights' strengths stored on the scene for render_views."""
+    sc = bpy.context.scene
+    if os.environ.get("FLOOR_FILL"):
+        sc["gct_floor_fill"] = float(os.environ["FLOOR_FILL"])
+    if os.environ.get("EXPOSURE0"):
+        sc["gct_exposure"] = float(os.environ["EXPOSURE0"])
+    sc["gct_eye_fill"] = float(os.environ.get("EYE_FILL", sc.get("gct_eye_fill", 40.0)))
+    sc["gct_eye_light"] = float(os.environ.get("EYE_CATCH", sc.get("gct_eye_light", 20.0)))
+    if "MAT_Eye" in bpy.data.materials:
+        em = bpy.data.materials["MAT_Eye"]
+        b = em.node_tree.nodes["Principled BSDF"]
+        b.inputs["Coat Weight"].default_value = 0.0
+        b.inputs["Roughness"].default_value = 0.06
+        b.inputs["Specular IOR Level"].default_value = 0.5
+        if os.environ.get("EYE_RESET"):
+            em["iris_srgb"] = [0.42, 0.21, 0.13]
+            tex = [n for n in em.node_tree.nodes if n.type == "TEX_IMAGE"][0].image
+            set_eye_texture(tex, np.array(em["iris_srgb"]), work)
+            t = em.node_tree.nodes.get("CAL_Tint")
+            if t is not None:
+                t.inputs[7].default_value = (0.9, 0.9, 0.9, 1)
+    if "MAT_Lash" in bpy.data.materials:
+        b = bpy.data.materials["MAT_Lash"].node_tree.nodes["Principled BSDF"]
+        b.inputs["Specular IOR Level"].default_value = 0.05
+        b.inputs["Roughness"].default_value = 0.7
+    ob = bpy.data.objects.get("SM_Char_Founder1_Eye_R")
+    if ob is not None:
+        ob.rotation_euler[2] = math.radians(float(os.environ.get("EYE_R_YAW", -30.0)))
+
+
 def base_socket(name):
     return bpy.data.materials[name].node_tree.nodes["Principled BSDF"].inputs["Base Color"]
 
@@ -113,6 +170,8 @@ def main():
                 b.inputs["Roughness"].default_value = 0.55
             if mname == "MAT_Fabric_Hoodie":
                 b.inputs["Sheen Weight"].default_value = 0.03
+    orient_meshes()
+    eye_setup(work)
     lids0 = np.array(base_socket("MAT_Skin_Lids").default_value[:3]) if "MAT_Skin_Lids" in bpy.data.materials else None
     if os.environ.get("RESET_SMALL"):     # start the small dark parts dark, so their detectors find them
         base_socket("MAT_Brows").default_value = (0.004, 0.003, 0.0025, 1)
@@ -144,10 +203,15 @@ def main():
             cur = np.array(sock.default_value[:3])
             ratio = inv(concept[patch]) / inv(meas[patch])
             new[mname] = (sock, cur * np.clip(ratio, 0.05, 20.0))
-        top = max(float(v.max()) for n, (_, v) in new.items() if n != "MAT_Skin")
+        # the white sneaker and sole are clipped at albedo 1 instead of moving the exposure: moving it
+        # for them lifted every shadow patch above the sheet (v12 to v14)
+        for n in ("MAT_Leather_Sneaker", "MAT_Rubber_Sole"):
+            if n in new:
+                new[n] = (new[n][0], new[n][1] * min(1.0, MAX_ALBEDO / float(new[n][1].max())))   # uniform, keeps the hue
+        top = max(float(v.max()) for n, (_, v) in new.items() if n not in ("MAT_Skin", "MAT_Leather_Sneaker", "MAT_Rubber_Sole"))
         scale = 1.0
-        if top > MAX_ALBEDO or top < 0.70:           # move the exposure so the brightest albedo sits near 0.85
-            scale = 0.85 / top
+        if top > MAX_ALBEDO:                         # move the exposure only if a material would pass albedo 1
+            scale = 0.93 / top
             sc["gct_exposure"] = float(sc.get("gct_exposure", 0.0)) - float(np.log2(scale))
             for m in bpy.data.materials:
                 if m.name in new or not m.use_nodes or m.name in ("MAT_Eye", "MAT_Skin_Lids"):
@@ -185,4 +249,5 @@ def main():
     json.dump(hist, open(out.replace(".blend", "_calibration.json"), "w"), indent=1)
 
 
-main()
+if __name__ == "__main__":
+    main()
