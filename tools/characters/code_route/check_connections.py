@@ -158,7 +158,13 @@ def main():
     res["gaps_mm"]["brows_nearest_skin"] = round(1000 * float(signed(T["Body"], bv[::7]).min()), 2)
     # pass-through: body vertices outside their cover
     b = V["Body"]
-    db_h = signed(T["Hoodie"], b[(b[:, 2] > 0.47) & (b[:, 2] < 0.80) & (np.abs(b[:, 0]) < 0.17)])
+    # the hoodie is a fabric layer (v20 on), so "covered" means a ray from the skin along its normal
+    # meets the hoodie within 5 cm; a body vertex poking out has no hoodie in front of it
+    bo = ob["Body"]
+    bn = np.array([(bo.matrix_world.to_3x3() @ v.normal).normalized()[:] for v in bo.data.vertices])
+    selh = (b[:, 2] > 0.47) & (b[:, 2] < 0.80) & (np.abs(b[:, 0]) < 0.17)
+    db_h = np.array([0.0 if T["Hoodie"].ray_cast(Vector(p) + Vector(n) * 1e-4, Vector(n), 0.05)[0] is not None else 1.0
+                     for p, n in zip(b[selh], bn[selh])])
     legs = b[(b[:, 2] > 0.12) & (b[:, 2] < 0.43) & (np.abs(b[:, 0]) < 0.25)]                       # not the hands
     db_t = np.minimum(signed(T["Trousers"], legs), np.minimum(signed(T["Shoes"], legs), signed(T["Soles"], legs)))   # covered by trousers or shoe
     feet = b[b[:, 2] < 0.09]

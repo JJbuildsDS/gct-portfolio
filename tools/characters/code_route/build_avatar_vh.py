@@ -243,7 +243,7 @@ class Fields:
             band = smax(band, q[..., 2] - (self.z_cuff + 0.030), 0.002)
             band = band + 0.0006 * np.sin(q[..., 2] * 2 * np.pi / 0.0045)         # rib ridges
             fo, fov = self.hull.f.sample(self.hull.f.d, q)
-            band = smax(band, fo + fov - 0.004, 0.003)       # v20: inside the FRONT outline only (the side outline cut the band's front)
+            band = smax(band, fo + fov - 0.008, 0.003)       # v23: within 8 mm of the FRONT outline (the side outline cut the band front)
             d[arm] = smin(d[arm], band, 0.008)
         hi = z > 0.70                                                # v17: from 0.70 so the neck hole has no floor inside the body
         if hi.any():                                                 # hood wraps the neck, never inside it
@@ -300,11 +300,11 @@ class Fields:
     def body(self, p):
         if not hasattr(self, "_parts"):
             def torso(q):
-                return np.where(q[..., 2] < 0.845, self.hoodie(q) + 0.009 + 0.004 * sstep(0.70, 0.76, q[..., 2]), 1.0)   # v20: deeper under the chest and hood
+                return np.where(q[..., 2] < 0.845, self.hoodie(q) + 0.009, 1.0)   # (v20 tried 13 mm near the neck: the head came loose)
 
             def ankles(q):
                 m = q.copy(); m[..., 0] = np.abs(m[..., 0])
-                return round_cone(m, (0.165, 0.010, 0.135), tuple(SN.to_world((0.0, 0.056, 0.042))), 0.026, 0.024)   # into the sneaker opening
+                return round_cone(m, (0.165, 0.010, 0.135), tuple(SN.to_world((0.0, 0.056, 0.042))), 0.023, 0.021)   # into the sneaker opening
 
             def legs(q):
                 d = self.trousers(q)
@@ -314,7 +314,7 @@ class Fields:
                 eval_boxed(torso, (-0.42, -0.26, 0.40), (0.42, 0.26, 0.86)),
                 eval_boxed(self.hands, (-0.38, -0.12, 0.33), (0.38, 0.12, 0.66)),
                 eval_boxed(legs, (-0.33, -0.23, 0.04), (0.33, 0.23, 0.50)),
-                eval_boxed(lambda q: np.minimum(self.shoe_upper(q), self.sole(q)) + 0.012, (-0.35, -0.26, -0.005), (0.35, 0.26, 0.16)),
+                eval_boxed(lambda q: np.minimum(self.shoe_upper(q), self.sole(q)) + 0.010, (-0.35, -0.26, -0.005), (0.35, 0.26, 0.16)),
                 eval_boxed(ankles, (-0.23, -0.06, 0.0), (0.23, 0.06, 0.18)),
             ]
             self._k = [None, 0.02, 0.01, 0.02, 0.01, 0.01]
@@ -334,7 +334,8 @@ class Fields:
         fill = smax(fill, -(H.head(p) - 0.0003), 0.001)
         d = smin(d, fill, 0.006)
         t = sstep(45, 60, phi) * (1 - sstep(95, 110, phi))                                # v20: temples clear down to the brow,
-        d = smax(d, (1.078 - p[..., 2]) - (1 - t) * 0.2, 0.004)                           # as in the sheet's side view
+        zc = 1.078 + 0.017 * sstep(45, 55, phi) * (1 - sstep(80, 92, phi))               # v23: 1.095 behind the brow tail
+        d = smax(d, (zc - p[..., 2]) - (1 - t) * 0.2, 0.004)                              # as in the sheet's side view
         return smax(d, e + 0.010, 0.004)
 
 
