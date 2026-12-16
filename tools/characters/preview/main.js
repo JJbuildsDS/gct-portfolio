@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { CHARACTERS } from './characters.js';
 
 const stage = document.getElementById('stage');
@@ -25,8 +26,11 @@ controls.enableDamping = true;
 controls.enablePan = false;
 controls.maxPolarAngle = Math.PI * 0.52;
 
-scene.add(new THREE.HemisphereLight(0xffffff, 0xd8c8b0, 1.5));
-const key = new THREE.DirectionalLight(0xffffff, 2.4);
+// Soft studio light from every side, so skin and cloth read as matte and rounded.
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.45;
+scene.add(new THREE.HemisphereLight(0xffffff, 0xd8c8b0, 1.0));
+const key = new THREE.DirectionalLight(0xfff4ea, 2.0);
 key.position.set(1.5, 3, 2.5);
 key.castShadow = true;
 key.shadow.mapSize.set(1024, 1024);

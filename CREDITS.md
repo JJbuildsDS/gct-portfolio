@@ -25,6 +25,7 @@ OpenArt spend log for the Studio GCT website. Budget: 300 credits for the whole 
 | 14 Dec 2026 | 2B | None. Round 2: sheets painted onto the founders, rooster sunglasses on all, smoother clips, rooster karate, all in Blender. Figma Weave prices were read and one run was asked for, which Weave refused until the model terms are accepted; nothing was charged | Round 2 rebuild | 0 | 152 |
 | 15 Dec 2026 | 2B | None. Round 3, founder 1 rebuilt from scratch in code | Founder 1 from scratch | 0 | 152 |
 | 15 Dec 2026 | 2B | None. Round 4, founder 1 rebuilt in Blender with only the Blender skills plugin's workflow | Founder 1, plugin route | 0 | 152 |
+| 16 Dec 2026 | 2B | None. Round 5, founder 1 sculpted in code and finished in Blender | Founder 1, code route | 0 | 152 |
 
 ## How the price was checked
 

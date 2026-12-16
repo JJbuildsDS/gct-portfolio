@@ -70,6 +70,25 @@ node tools/characters/compress.mjs out/founder1.raw.glb out/founder1.glb
 - Poses in `founder1_clips.py` are degrees about the armature axes, carried by the parent bone, plus an optional `twist` about the bone's own length.
 - Traps: QuadriFlow needs doubles merged and normals recalculated first, and can still refuse a clean mesh; booleans go before the voxel fuse, not after; scale a thin part about its own centre, not the world origin. Blender's renderers need a display library the container lacks, so checks render through `viewer/shoot.mjs` (cells take `ortho` height and `target` for a sheet-matched orthographic camera).
 
+### Code route (round 5)
+
+`code_route/` sculpts founder 1 in code and finishes him in Blender. Every form is a signed distance field (smooth unions of ellipsoids, cones and tori in numpy), so cheeks, nose, lips, ears and the neck melt into one surface with no seams or gaps. Landmarks are measured off the approved sheet. Blender's Cycles renderer runs on the CPU in the cloud container, so the comparison pictures are real soft-light renders, not the web viewer.
+
+```bash
+HAIR_CACHE=out/hair.npz ./venv/bin/python tools/characters/code_route/head_preview.py out/head    # head, eyes, lids, brows, hair; renders front, side, face. About 5 min the first time, then the hair is cached
+HEAD_BLEND=out/head.blend ./venv/bin/python tools/characters/code_route/body_preview.py out/body   # adds the clothes and hands; renders front, side, back
+./venv/bin/python tools/characters/code_route/build_founder1.py out/body.blend out/founder1.raw.glb [--blend out/founder1.blend]
+node tools/characters/compress.mjs out/founder1.raw.glb out/founder1.glb
+```
+
+- `head_sdf.py`: skull, face, cheeks, nose, lips and smile line, eye sockets, ears (bowl, antihelix, tragus, lobe) blended into the head, eyelid shells, lash line, brows laid on the forehead, the hair mass cut along a measured hairline.
+- `hair_sdf.py`: a few hundred spiral curl locks rooted on the hair mass, lying along the head, fused to it and to each other into one mesh.
+- `head_tex.py`: the skin texture, painted from 3D positions on the head: stubble along the jaw and over the lip, lips, cheek colour.
+- `body_sdf.py`: hoodie with hood, kangaroo pocket, ribbed hem and pushed-up sleeve rolls, drawstrings, straight trousers with a break over the shoe, sneakers with soles and laces, hands.
+- `build_founder1.py`: cuts each mesh to a web budget (about 110k triangles in all), names meshes `SM_Char_Founder1_*`, adds the rooster-style sunglasses, builds the plugin humanoid rig plus `L_eye`, `R_eye`, `L_lid_up`, `R_lid_up`, weights the meshes (head by height, sleeves and trousers by distance to the bones, hands by bone heat), keys the seven clips from `plugin_route/founder1_clips.py`, then keys eye moves and blinks into every clip.
+- Eyes: each eyeball turns on its own bone. In every clip the eyes make short eased glances (3 to 4 frames) with holds in between, and blink (closed in 3 frames, open in 5). The upper lid is a full cap over the ball that swings shut about the eye centre, and it follows the eyes down a little when they look down.
+- Traps: remove a UV sphere's default UV map before adding a planar one, or the iris lands on the wrong map; marching cubes on the full hair takes minutes, so keep `HAIR_CACHE`; heat weights let the arm bones pull the chest of a fused hoodie, so the hoodie is weighted by distance instead.
+
 The Node scripts need `three`, `@gltf-transform/core`, `@gltf-transform/extensions`, `@gltf-transform/functions`, `meshoptimizer`, `sharp` and `playwright`. The first six are already in this repo's `package.json` or come with it.
 
 ## Conventions the site code can rely on

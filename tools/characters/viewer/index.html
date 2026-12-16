@@ -18,6 +18,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 // A plain check page: loads one GLB and draws a grid of views or animation
 // frames into a single canvas, so one screenshot shows the whole model.
@@ -31,8 +32,11 @@ document.body.appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(22, 1, 0.01, 100);
-scene.add(new THREE.HemisphereLight(0xffffff, 0xd8c8b0, 1.5));
-const key = new THREE.DirectionalLight(0xffffff, 2.4);
+// Soft studio light from every side, so skin and cloth read as matte and rounded.
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.45;
+scene.add(new THREE.HemisphereLight(0xffffff, 0xd8c8b0, 1.0));
+const key = new THREE.DirectionalLight(0xfff4ea, 2.0);
 key.position.set(1.5, 3, 2.5);
 key.castShadow = true;
 key.shadow.mapSize.set(2048, 2048);
