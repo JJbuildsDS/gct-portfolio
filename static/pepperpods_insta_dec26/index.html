@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Pepper Pods · December posts preview · Studio GCT</title>
+<link rel="icon" href="/pepperpods_insta_dec26/avatar.webp">
+<style>
+  :root { --bg: #fff; --fg: #0c0c0c; --muted: #737373; --line: #dbdbdb; --btn: #efefef; --blue: #0095f6; --brown: #5C4133; --cream: #DCD2C3; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #f2f2f2; color: var(--fg); font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; text-align: left; }
+  svg { display: block; }
+  .app { max-width: 470px; min-height: 100vh; margin: 0 auto; background: var(--bg); position: relative; }
+  .note { position: sticky; top: 0; z-index: 30; background: var(--brown); color: var(--cream); font-size: 11px; letter-spacing: .04em; text-align: center; padding: 6px 12px; }
+  .top { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; }
+  .top b { font-size: 18px; font-weight: 700; }
+  .prof { display: flex; align-items: center; gap: 22px; padding: 6px 16px 10px; }
+  .avatar { width: 86px; height: 86px; border-radius: 50%; overflow: hidden; flex: none; box-shadow: 0 0 0 2px #fff, 0 0 0 4px #c13584; }
+  .avatar img { width: 100%; height: 100%; display: block; }
+  .name { font-weight: 600; font-size: 15px; margin-bottom: 6px; }
+  .stats { display: flex; gap: 22px; }
+  .stats b { display: block; font-size: 16px; font-weight: 600; }
+  .stats span { font-size: 13px; }
+  .bio { padding: 0 16px 12px; font-size: 14px; line-height: 1.38; }
+  .bio .cat { color: var(--muted); }
+  .btns { display: flex; gap: 6px; padding: 0 16px 14px; }
+  .btns span { flex: 1; text-align: center; background: var(--btn); border-radius: 8px; padding: 7px 0; font-weight: 600; font-size: 14px; }
+  .btns .f { background: var(--blue); color: #fff; }
+  .tabs { display: flex; border-bottom: 1px solid var(--line); }
+  .tabs button { flex: 1; display: flex; justify-content: center; padding: 10px 0; opacity: .45; text-align: center; }
+  .tabs .on { opacity: 1; border-bottom: 1px solid #000; margin-bottom: -1px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+  .tile { position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: #eee; display: block; }
+  .tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .tile svg { position: absolute; top: 7px; right: 7px; filter: drop-shadow(0 0 2px rgba(0,0,0,.6)); }
+  .tile .d { position: absolute; left: 6px; bottom: 6px; color: #fff; font-size: 11px; font-weight: 600; text-shadow: 0 0 4px rgba(0,0,0,.8); }
+  .sched { display: none; }
+  .sched.on { display: block; }
+  .sched h2 { font-size: 15px; font-weight: 600; padding: 16px 16px 6px; }
+  .sched p.sub { color: var(--muted); font-size: 12px; padding: 0 16px 10px; }
+  .row { display: flex; align-items: center; gap: 12px; width: 100%; padding: 8px 16px; border-top: 1px solid #f0f0f0; }
+  .row img { width: 48px; height: 60px; object-fit: cover; border-radius: 4px; flex: none; background: #eee; }
+  .row .w { flex: none; width: 92px; font-size: 12px; color: var(--muted); line-height: 1.35; }
+  .row .w b { display: block; color: var(--fg); font-size: 13px; font-weight: 600; }
+  .row .ti { font-size: 13px; line-height: 1.35; }
+  .row .ti span { display: block; color: var(--muted); font-size: 12px; }
+  .gridwrap.off { display: none; }
+  .foot { color: var(--muted); font-size: 12px; text-align: center; padding: 22px 16px 40px; line-height: 1.6; }
+  /* feed */
+  .feed { position: fixed; inset: 0; z-index: 40; background: rgba(0,0,0,.6); display: none; }
+  .feed.open { display: block; }
+  .feed .col { max-width: 470px; height: 100%; margin: 0 auto; background: var(--bg); overflow-y: auto; color: var(--fg); }
+  .fhead { position: sticky; top: 0; z-index: 5; background: var(--bg); display: flex; align-items: center; gap: 14px; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  .fhead div { line-height: 1.15; }
+  .fhead small { color: var(--muted); font-size: 12px; }
+  .post { border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+  .ph { display: flex; align-items: center; gap: 10px; padding: 10px 12px; }
+  .mini { width: 32px; height: 32px; border-radius: 50%; overflow: hidden; flex: none; }
+  .mini img { width: 100%; height: 100%; display: block; }
+  .ph b { font-size: 14px; font-weight: 600; display: block; }
+  .ph small { font-size: 12px; color: var(--fg); }
+  .car { position: relative; background: #000; }
+  .track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .track::-webkit-scrollbar { display: none; }
+  .track video { flex: none; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; scroll-snap-align: start; display: block; background: #111; }
+  .count { position: absolute; top: 12px; right: 12px; background: rgba(0,0,0,.65); color: #fff; border-radius: 12px; font-size: 12px; padding: 3px 9px; }
+  .arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 30px; height: 30px; border-radius: 50%; background: rgba(255,255,255,.9); box-shadow: 0 1px 4px rgba(0,0,0,.15); display: grid; place-items: center; }
+  .arrow.l { left: 10px; } .arrow.r { right: 10px; }
+  .arrow[hidden] { display: none; }
+  @media (hover: none) { .arrow { display: none; } }
+  .acts { display: flex; align-items: center; gap: 16px; padding: 10px 12px 6px; position: relative; }
+  .acts .sp { flex: 1; }
+  .dots { position: absolute; left: 50%; transform: translateX(-50%); display: flex; gap: 4px; }
+  .dots i { width: 6px; height: 6px; border-radius: 50%; background: #c7c7c7; }
+  .dots i.on { background: var(--blue); }
+  .cap { padding: 2px 12px; font-size: 14px; line-height: 1.4; }
+  .cap b { font-weight: 600; margin-right: 5px; }
+  .when { padding: 6px 12px 0; color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .03em; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="note">DESIGN PREVIEW BY STUDIO GCT · SCHEDULED POSTS, 16 DEC 2026 TO 2 JAN 2027</div>
+  <div class="top">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m15 5-7 7 7 7"/></svg>
+    <b>pepper__pods</b>
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </div>
+  <div class="prof">
+    <div class="avatar"><img src="/pepperpods_insta_dec26/avatar.webp" alt="Pepper Pods"></div>
+    <div>
+      <div class="name">Pepper Pods</div>
+      <div class="stats"><div><b id="count">18</b><span>new posts</span></div><div><b>16 Dec</b><span>first</span></div><div><b>2 Jan</b><span>last</span></div></div>
+    </div>
+  </div>
+  <div class="bio"><span class="cat">Restaurant</span><br>A Legacy, Served Fresh.<br>Hotel Tushar Elegant, Kavi Nagar, Ghaziabad<br>Also on Swiggy and Zomato</div>
+  <div class="btns"><span class="f">Follow</span><span>Message</span><span>Contact</span></div>
+  <div class="tabs">
+    <button class="on" id="tGrid" aria-label="Grid"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg></button>
+    <button id="tList" aria-label="Posting schedule"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M7 13h3M7 17h3M14 13h3"/></svg></button>
+  </div>
+  <div class="gridwrap" id="gridwrap"><div class="grid" id="grid"></div></div>
+  <div class="sched" id="sched">
+    <h2>Posting schedule</h2>
+    <p class="sub">All times IST. One post a day, in the order they go live.</p>
+    <div id="rows"></div>
+  </div>
+  <p class="foot">This is how the profile grid will look once the last post is live on 2 Jan.<br>Tap any post to play it. Carousels swipe sideways.<br>The calendar icon above lists every post with its date and time.</p>
+</div>
+
+<div class="feed" id="feed"><div class="col" id="col">
+  <div class="fhead">
+    <button id="close" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m15 5-7 7 7 7"/></svg></button>
+    <div><small>PEPPER__PODS</small><br><b>Posts</b></div>
+  </div>
+  <div id="posts"></div>
+</div></div>
+
+<script>
+const PLAN = [{"n": "01", "t": "2026-12-16 12:30", "cap": "Office party ka plan group mein bhejo. Poora dining area, 100 log tak. Booking ke liye WhatsApp: 74285 55668.", "title": "Office ki Christmas party", "s": ["01_23Dec_VenueKaunDhundhega_Slide1", "01_23Dec_SabkaBudgetAlag_Slide2", "01_23Dec_AadheVegAadheNonVeg_Slide3", "01_23Dec_BookingKeLiyeWhatsApp_Slide4"]}, {"n": "02", "t": "2026-12-17 19:00", "cap": "Manchow, Sweet Corn ya Lemon Coriander? Comment mein number likho.", "title": "Teen soup. Tumhara kaunsa?", "s": ["02_17Dec_TeenSoupTumharaKaunsa"]}, {"n": "03", "t": "2026-12-18 13:00", "cap": "Is meeting ko koi decline nahi karta. Paneer Lababdar, Friday raat, Pepper Pods.", "title": "Friday ki last meeting", "s": ["03_18Dec_FridayKiLastMeeting"]}, {"n": "04", "t": "2026-12-19 18:00", "cap": "Office group mein bhejo. Naam hum nahi lenge.", "title": "Secret Santa", "s": ["04_19Dec_SecretSanta_Slide1", "04_19Dec_SecretSanta_Slide2", "04_19Dec_SecretSanta_Slide3", "04_19Dec_SecretSanta_Slide4"]}, {"n": "05", "t": "2026-12-20 10:30", "cap": "Aaj kitchen ki chhutti. Navrattan Korma, garam naan, aur poori family ek table pe.", "title": "Sunday ko khana kaun banayega?", "s": ["05_20Dec_SundayKoiNahi"]}, {"n": "06", "t": "2026-12-21 19:15", "cap": "Pepper Pods ki har kahani mein thodi si kali mirch hoti hai. Aaj Veg Hakka Noodles ke upar, taaza pisi hui.", "title": "Naam Pepper Pods hai", "s": ["06_14Dec_KaliMirchTohBantiHai"]}, {"n": "07", "t": "2026-12-22 12:15", "cap": "Shaadi season mein ek din ghar jaisa khana bhi banta hai. Dhaba Dal, chawal, aur bas.", "title": "Aaj sirf dal chawal", "s": ["07_22Dec_SirfDalChawal"]}, {"n": "08", "t": "2026-12-23 18:00", "cap": "Christmas break ka best message sirf ek word ka hota hai.", "title": "Pahunche?", "s": ["08_21Dec_Pahunche"]}, {"n": "09", "t": "2026-12-24 18:00", "cap": "Isse invitation samjho. Time tum log decide kar lo.", "title": "Kal milte hain", "s": ["09_24Dec_KalMilteHain_Slide1", "09_24Dec_ChristmasPeMilteHain_Slide2"]}, {"n": "10", "t": "2026-12-25 10:00", "cap": "Jiska intezaar tha, woh aa gaya. Merry Christmas from Pepper Pods.", "title": "Merry Christmas, Kavi Nagar", "s": ["10_25Dec_TheWelcome"]}, {"n": "11", "t": "2026-12-26 12:30", "cap": "Christmas khatam, guests abhi bhi ghar pe. Kashmiri Dum Aloo aur naan, Swiggy aur Zomato pe.", "title": "Ghar pe guests", "s": ["11_26Dec_GharPeGuests"]}, {"n": "12", "t": "2026-12-27 10:30", "cap": "2026 ka aakhri Sunday. Sab ko bula lo, table hum laga denge.", "title": "Saal ka aakhri Sunday", "s": ["12_27Dec_FamilyLunchTohBantaHai"]}, {"n": "13", "t": "2026-12-28 18:30", "cap": "Delhi se dost aaye hain? Unhe dikhao Kavi Nagar mein bhi kuch khaas hai. Pepper Pods, Hotel Tushar Elegant.", "title": "Unhe Kavi Nagar dikhao", "s": ["13_28Dec_UnheKaviNagarDikhao"]}, {"n": "14", "t": "2026-12-29 19:00", "cap": "Kuch photos volume badha ke dekhne ka mann karta hai. Kavi Nagar, tumhari kaunsi hai?", "title": "Camera roll mein awaaz", "s": ["14_29Dec_CameraRoll_Slide1", "14_29Dec_ThodaAurPaasAao_Slide2", "14_29Dec_SabkiTaali_Slide3", "14_29Dec_KaunsiAwaaz_Slide4"]}, {"n": "15", "t": "2026-12-30 17:30", "cap": "Kal sab ki party hai. Aaj ki shaam sirf aapki. Pepper Pods, Kavi Nagar.", "title": "Aaj table khali hai", "s": ["15_30Dec_AajTableKhaliHai"]}, {"n": "16", "t": "2026-12-31 11:00", "cap": "Iss saal kisi bahaane milna hua, achha laga. Naye saal mein bhi milte rehna. Team Pepper Pods", "title": "Kavi Nagar, milte rehna", "s": ["16_31Dec_MilteRehna"]}, {"n": "17", "t": "2027-01-01 19:00", "cap": "Sardiyon ki raatein lambi hain. Baatein bhi, dinner bhi. Table aapki hai.", "title": "Raatein lambi ho gayi hain", "s": ["17_16Dec_DinnerBhiLamba"]}, {"n": "18", "t": "2027-01-02 12:30", "cap": "Tumhara ‘iss baar kuch naya’ har baar kis dish pe khatam hota hai?", "title": "Menu khola. Wahi mangwaya.", "s": ["18_15Dec_TheUsual"]}];
+// Instagram shows newest first.
+const POSTS = PLAN.slice().reverse();
+const base = '/pepperpods_insta_dec26';
+const vid = k => `${base}/v/${k}.mp4`, pic = k => `${base}/p/${k}.webp`;
+const when = t => new Date(t.replace(' ', 'T') + ':00+05:30');
+const fDay = d => d.toLocaleDateString('en-GB', { timeZone: 'Asia/Kolkata', weekday: 'short', day: 'numeric', month: 'short' });
+const fTime = d => d.toLocaleTimeString('en-GB', { timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit', hour12: true }).replace(' ', '\u00a0');
+const fShort = d => d.toLocaleDateString('en-GB', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short' });
+
+const multi = '<svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M8 2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm-4 4v14a2 2 0 0 0 2 2h14v-2H6V6Z"/></svg>';
+const reel = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 8h18M8 3l3 5M14 3l3 5"/><path d="m10 11.5 5 3-5 3z" fill="#fff"/></svg>';
+const ic = d => `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const heart = ic('<path d="M12 20s-7-4.4-9-8.6C1.6 8.2 3.6 5 6.8 5c2 0 3.3 1.1 5.2 3 1.9-1.9 3.2-3 5.2-3 3.2 0 5.2 3.2 3.8 6.4C19 15.6 12 20 12 20Z"/>');
+const chat = ic('<path d="M20 12a8 8 0 1 1-3.2-6.4A8 8 0 0 1 20 12Zm0 0v8l-3.5-2.2"/>');
+const send = ic('<path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/>');
+const save = ic('<path d="M6 3h12v18l-6-5-6 5z"/>');
+const chevron = d => `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.6" stroke-linecap="round"><path d="${d}"/></svg>`;
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+
+document.getElementById('grid').innerHTML = POSTS.map((p, i) => {
+  const d = when(p.t);
+  return `<button class="tile" data-i="${i}" aria-label="Open ${esc(p.title)}"><img src="${pic(p.s[0])}" alt="" loading="${i < 9 ? 'eager' : 'lazy'}">${p.s.length > 1 ? multi : reel}</button>`;
+}).join('');
+
+document.getElementById('rows').innerHTML = PLAN.map(p => {
+  const d = when(p.t), i = POSTS.indexOf(p);
+  const kind = p.s.length > 1 ? `Carousel, ${p.s.length} slides` : 'Reel, shared to feed';
+  return `<button class="row" data-i="${i}"><img src="${pic(p.s[0])}" alt="" loading="lazy"><span class="w"><b>${fDay(d)}</b>${fTime(d)} IST</span><span class="ti">${esc(p.title)}<span>${kind}</span></span></button>`;
+}).join('');
+
+const postsEl = document.getElementById('posts');
+postsEl.innerHTML = POSTS.map((p, i) => {
+  const n = p.s.length, d = when(p.t);
+  return `
+  <article class="post" id="post-${i}" data-i="${i}">
+    <div class="ph"><span class="mini"><img src="${base}/avatar.webp" alt=""></span><div><b>pepper__pods</b><small>Pepper Pods, Hotel Tushar Elegant</small></div></div>
+    <div class="car">
+      <div class="track">${p.s.map((k, s) => `<video muted loop playsinline preload="none" poster="${pic(k)}" data-src="${vid(k)}" aria-label="${n > 1 ? `Slide ${s + 1} of ${n}` : 'Post video'}"></video>`).join('')}</div>
+      ${n > 1 ? `<span class="count">1/${n}</span>
+      <button class="arrow l" hidden aria-label="Previous">${chevron('m15 5-7 7 7 7')}</button>
+      <button class="arrow r" aria-label="Next">${chevron('m9 5 7 7-7 7')}</button>` : ''}
+    </div>
+    <div class="acts">${heart}${chat}${send}<span class="sp"></span>${n > 1 ? `<div class="dots">${'<i></i>'.repeat(n)}</div>` : ''}${save}</div>
+    <p class="cap"><b>pepper__pods</b>${esc(p.cap)}</p>
+    <p class="when">Scheduled · ${fDay(d)}, ${fTime(d)} IST</p>
+  </article>`;
+}).join('');
+
+// Play only the visible slide of the visible post.
+const state = new Map();
+const vids = post => [...post.querySelectorAll('video')];
+const cur = post => state.get(post) || 0;
+function load(v) { if (!v.src) { v.src = v.dataset.src; v.preload = 'auto'; } }
+function playIn(post, on) {
+  vids(post).forEach((v, k) => {
+    if (on && k === cur(post)) { load(v); const pr = v.play(); if (pr) pr.catch(() => {}); }
+    else if (!v.paused) v.pause();
+  });
+  if (on) { const nx = vids(post)[cur(post) + 1]; if (nx) load(nx); }
+}
+const visible = new Set();
+const io = new IntersectionObserver(es => es.forEach(e => {
+  const post = e.target.closest('.post');
+  if (e.isIntersecting && e.intersectionRatio > .55) { visible.add(post); playIn(post, true); }
+  else { visible.delete(post); playIn(post, false); }
+}), { root: document.getElementById('col'), threshold: [0, .55, .8] });
+
+postsEl.querySelectorAll('.post').forEach(post => {
+  const track = post.querySelector('.track'), n = vids(post).length;
+  io.observe(post.querySelector('.car'));
+  if (n < 2) return;
+  const count = post.querySelector('.count'), dots = post.querySelectorAll('.dots i');
+  const l = post.querySelector('.arrow.l'), r = post.querySelector('.arrow.r');
+  const update = () => {
+    const w = track.clientWidth; const i = w ? Math.round(track.scrollLeft / w) : 0;
+    if (i !== cur(post)) { state.set(post, i); if (visible.has(post)) playIn(post, true); }
+    count.textContent = `${i + 1}/${n}`;
+    dots.forEach((d, k) => d.classList.toggle('on', k === i));
+    l.hidden = i === 0; r.hidden = i === n - 1;
+  };
+  track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+  l.addEventListener('click', () => track.scrollBy({ left: -track.clientWidth, behavior: 'smooth' }));
+  r.addEventListener('click', () => track.scrollBy({ left: track.clientWidth, behavior: 'smooth' }));
+  update();
+});
+
+const feed = document.getElementById('feed'), col = document.getElementById('col');
+function open(i) {
+  feed.classList.add('open'); document.body.style.overflow = 'hidden';
+  const el = document.getElementById(`post-${i}`);
+  col.scrollTop = el.offsetTop - document.querySelector('.fhead').offsetHeight;
+}
+function close() {
+  feed.classList.remove('open'); document.body.style.overflow = '';
+  postsEl.querySelectorAll('video').forEach(v => v.pause()); visible.clear();
+}
+document.querySelectorAll('[data-i]').forEach(b => { if (!b.classList.contains('post')) b.addEventListener('click', () => open(+b.dataset.i)); });
+document.getElementById('close').addEventListener('click', close);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+
+const tG = document.getElementById('tGrid'), tL = document.getElementById('tList');
+tG.addEventListener('click', () => { tG.classList.add('on'); tL.classList.remove('on'); document.getElementById('gridwrap').classList.remove('off'); document.getElementById('sched').classList.remove('on'); });
+tL.addEventListener('click', () => { tL.classList.add('on'); tG.classList.remove('on'); document.getElementById('gridwrap').classList.add('off'); document.getElementById('sched').classList.add('on'); });
+</script>
+</body>
+</html>
