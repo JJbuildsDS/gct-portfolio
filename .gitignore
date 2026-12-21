@@ -15,3 +15,8 @@ dist
 resources/*.blend1
 resources/*.blend2
 resources/*.blend3
+# Next.js build output and the legacy site built into public/
+.next
+next-env.d.ts
+public/legacy
+*.tsbuildinfo

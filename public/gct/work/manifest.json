@@ -1,0 +1,247 @@
+{
+  "pepper-pods/cover": {
+    "w": 1920,
+    "h": 1080,
+    "slide": 6
+  },
+  "pepper-pods/post-starters": {
+    "w": 229,
+    "h": 285,
+    "slide": 7
+  },
+  "pepper-pods/post-reserve": {
+    "w": 229,
+    "h": 285,
+    "slide": 7
+  },
+  "pepper-pods/shot-in-house": {
+    "w": 433,
+    "h": 557,
+    "slide": 10
+  },
+  "pepper-pods/reel-frame": {
+    "w": 434,
+    "h": 557,
+    "slide": 10
+  },
+  "pepper-pods/menu-cover": {
+    "w": 382,
+    "h": 498,
+    "slide": 9
+  },
+  "pepper-pods/menu-pages": {
+    "w": 400,
+    "h": 518,
+    "slide": 9
+  },
+  "pepper-pods/pamphlet-1": {
+    "w": 378,
+    "h": 471,
+    "slide": 9
+  },
+  "pepper-pods/pamphlet-2": {
+    "w": 377,
+    "h": 471,
+    "slide": 9
+  },
+  "pepper-pods/palette": {
+    "w": 886,
+    "h": 304,
+    "slide": 8
+  },
+  "pepper-pods/logo-grounds": {
+    "w": 433,
+    "h": 304,
+    "slide": 8
+  },
+  "pepper-pods/type-display": {
+    "w": 434,
+    "h": 628,
+    "slide": 8
+  },
+  "pepper-pods/playbook": {
+    "w": 831,
+    "h": 112,
+    "slide": 8
+  },
+  "pepper-mint/palette": {
+    "w": 886,
+    "h": 304,
+    "slide": 13
+  },
+  "pepper-mint/logo-grounds": {
+    "w": 433,
+    "h": 304,
+    "slide": 13
+  },
+  "pepper-mint/type-text": {
+    "w": 433,
+    "h": 628,
+    "slide": 13
+  },
+  "pepper-mint/guidelines": {
+    "w": 831,
+    "h": 90,
+    "slide": 13
+  },
+  "pepper-mint/post-pick-your-zone": {
+    "w": 229,
+    "h": 285,
+    "slide": 14
+  },
+  "pepper-mint/post-walk-in": {
+    "w": 229,
+    "h": 285,
+    "slide": 14
+  },
+  "pepper-mint/reel-frame": {
+    "w": 434,
+    "h": 628,
+    "slide": 14
+  },
+  "pepper-mint/series-pick-your-zone": {
+    "w": 845,
+    "h": 213,
+    "slide": 14
+  },
+  "pepper-mint/birthday-1": {
+    "w": 170,
+    "h": 213,
+    "slide": 14
+  },
+  "pepper-mint/birthday-2": {
+    "w": 169,
+    "h": 213,
+    "slide": 14
+  },
+  "brew-pods/cover": {
+    "w": 1920,
+    "h": 1080,
+    "slide": 15
+  },
+  "brew-pods/palette": {
+    "w": 886,
+    "h": 304,
+    "slide": 16
+  },
+  "brew-pods/primary-logo": {
+    "w": 433,
+    "h": 304,
+    "slide": 16
+  },
+  "brew-pods/logo-grounds": {
+    "w": 433,
+    "h": 304,
+    "slide": 16
+  },
+  "brew-pods/cup-mockup": {
+    "w": 887,
+    "h": 628,
+    "slide": 16
+  },
+  "brew-pods/type": {
+    "w": 887,
+    "h": 304,
+    "slide": 16
+  },
+  "brew-pods/creative-first-cup": {
+    "w": 204,
+    "h": 254,
+    "slide": 5
+  },
+  "omniyat/cover": {
+    "w": 1920,
+    "h": 1080,
+    "slide": 17
+  },
+  "omniyat/reel-cover": {
+    "w": 433,
+    "h": 294,
+    "slide": 18
+  },
+  "omniyat/engagement-by-month": {
+    "w": 886,
+    "h": 466,
+    "slide": 18
+  },
+  "omniyat/pillars": {
+    "w": 887,
+    "h": 466,
+    "slide": 19
+  },
+  "omniyat/january-2026": {
+    "w": 433,
+    "h": 465,
+    "slide": 19
+  },
+  "gully-labs-royal-enfield/campaign": {
+    "w": 886,
+    "h": 881,
+    "slide": 25
+  },
+  "gully-labs-royal-enfield/launch-creative": {
+    "w": 434,
+    "h": 557,
+    "slide": 25
+  },
+  "music-videos/jhaag": {
+    "w": 433,
+    "h": 244,
+    "slide": 26
+  },
+  "music-videos/farebi": {
+    "w": 434,
+    "h": 244,
+    "slide": 26
+  },
+  "music-videos/shut-up": {
+    "w": 433,
+    "h": 244,
+    "slide": 26
+  },
+  "music-videos/love-sex-dhokha": {
+    "w": 433,
+    "h": 244,
+    "slide": 26
+  },
+  "music-videos/thehra": {
+    "w": 434,
+    "h": 244,
+    "slide": 26
+  },
+  "music-videos/je-tu-hundi-naal": {
+    "w": 433,
+    "h": 244,
+    "slide": 26
+  },
+  "avantus/cover-01": {
+    "w": 640,
+    "h": 800,
+    "source": "static/avantus_v2/img12/p01-1.webp"
+  },
+  "avantus/cover-02": {
+    "w": 640,
+    "h": 800,
+    "source": "static/avantus_v2/img12/p02-1.webp"
+  },
+  "avantus/cover-04": {
+    "w": 640,
+    "h": 800,
+    "source": "static/avantus_v2/img12/p04-1.webp"
+  },
+  "avantus/cover-07": {
+    "w": 640,
+    "h": 800,
+    "source": "static/avantus_v2/img12/p07-1.webp"
+  },
+  "avantus/cover-08": {
+    "w": 640,
+    "h": 800,
+    "source": "static/avantus_v2/img12/p08-1.webp"
+  },
+  "avantus/cover-09": {
+    "w": 640,
+    "h": 800,
+    "source": "static/avantus_v2/img12/p09-1.webp"
+  }
+}
