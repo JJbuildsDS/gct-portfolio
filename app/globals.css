@@ -1,0 +1,140 @@
+@import 'tailwindcss';
+
+/* Colour values come from lib/brandbook.ts, injected as --gct-* in layout.tsx. */
+@theme inline {
+    --color-red: var(--gct-red);
+    --color-red-600: var(--gct-red600);
+    --color-red-700: var(--gct-red700);
+    --color-red-100: var(--gct-red100);
+    --color-cream: var(--gct-cream);
+    --color-cream-50: var(--gct-cream50);
+    --color-cream-200: var(--gct-cream200);
+    --color-cream-300: var(--gct-cream300);
+    --color-ink: var(--gct-black);
+    --color-paper: var(--gct-white);
+    --color-grey-200: var(--gct-grey200);
+    --color-grey-400: var(--gct-grey400);
+    --color-grey-600: var(--gct-grey600);
+    --color-grey-800: var(--gct-grey800);
+    --color-ghee: var(--gct-ghee);
+    --font-display: var(--font-unbounded), system-ui, sans-serif;
+    --font-body: var(--font-instrument), system-ui, sans-serif;
+    --font-tag: var(--font-grotesk), var(--font-instrument), system-ui, sans-serif;
+    --ease-micro: cubic-bezier(0, 0, 0.2, 1);
+    --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+    --ease-expressive: cubic-bezier(0.4, 0, 0.2, 1);
+    --ease-entrance: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+html {
+    background: var(--gct-cream);
+    color: var(--gct-black);
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 24px;
+}
+
+body {
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+}
+
+::selection {
+    background: var(--gct-red);
+    color: var(--gct-cream);
+}
+
+/* Focus ring from the direction document: 2 px black, 4 px offset. */
+:focus-visible {
+    outline: 2px solid var(--gct-black);
+    outline-offset: 4px;
+    border-radius: 4px;
+}
+.on-dark :focus-visible,
+.on-red :focus-visible {
+    outline-color: var(--gct-cream);
+}
+
+.wrap {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding-inline: 20px;
+}
+@media (min-width: 768px) {
+    .wrap {
+        padding-inline: 40px;
+    }
+}
+@media (min-width: 1024px) {
+    .wrap {
+        padding-inline: 64px;
+    }
+}
+@media (min-width: 1440px) {
+    .wrap {
+        padding-inline: 80px;
+    }
+}
+
+.display {
+    font-family: var(--font-display);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 0.98;
+}
+
+.tag {
+    font-family: var(--font-tag);
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 1.3;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+/* Sticker surface from brand book slide 38: black outline and a hard shadow. */
+.sticker {
+    border: 2px solid var(--gct-black);
+    box-shadow: 4px 4px 0 var(--gct-black);
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+    height: auto;
+}
+.lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+    overflow: hidden;
+}
+
+@keyframes hero-rise {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+.hero-rise {
+    animation: hero-rise 600ms var(--ease-expressive) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+    }
+}

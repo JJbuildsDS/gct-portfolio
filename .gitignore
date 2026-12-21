@@ -17,3 +17,11 @@ resources/*.blend2
 resources/*.blend3
 # Python bytecode
 __pycache__/
+
+# Next.js site
+.next
+next-env.d.ts
+*.tsbuildinfo
+# Built by scripts/build-legacy.mjs
+public/legacy
+public/gpu
