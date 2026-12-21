@@ -15,8 +15,7 @@
   .note { background: #CA2058; color: #fff; font-size: 11px; letter-spacing: .04em; text-align: center; padding: 6px 12px; }
   .vers { position: sticky; top: 0; z-index: 50; background: #fff; border-bottom: 1px solid var(--line); }
   .vers .in { max-width: 470px; margin: 0 auto; display: flex; gap: 6px; padding: 8px 10px; }
-  .vers button { flex: 1 1 auto; min-height: 44px; padding: 5px 2px; white-space: nowrap; border-radius: 10px; background: var(--btn); font-size: 13px; line-height: 1.2; font-weight: 500; }
-  .vers button b { display: block; font-size: 15px; font-weight: 700; }
+  .vers button { flex: 1 1 0; min-height: 44px; padding: 5px 2px; white-space: nowrap; border-radius: 10px; background: var(--btn); font-size: 15px; line-height: 1.2; font-weight: 600; }
   .vers button[aria-pressed="true"] { background: #A81B49; color: #fff; }
   .vers button:focus-visible { outline: 2px solid #0095f6; outline-offset: 2px; }
   .top { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; }
@@ -96,7 +95,7 @@
     <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 4h16v13H14l-2 3-2-3H4z"/><circle cx="12" cy="9" r="2.4"/><path d="M8 15c1-2 7-2 8 0"/></svg></div>
   </div>
   <div class="grid" id="grid"></div>
-  <p class="foot">Use the buttons at the top to change version, 1 is the first we made and 6 is the latest. Tap any post to swipe through the carousel.<br>Photography is placeholder stock for layout review. Figures are taken from Avantus case studies and weareavantus.com.</p>
+  <p class="foot">Use the buttons at the top to change version. Tap any post to swipe through the carousel.<br>Photography is placeholder stock for layout review. Figures are taken from Avantus case studies and weareavantus.com.</p>
 </div>
 
 <div class="feed" id="feed"><div class="col" id="col">
@@ -114,9 +113,11 @@ const POSTS = [
   { n: '04', cap: 'Your users don’t quit. They trip on one step. Finding and redesigning that one step lifted eBullion’s onboarding completion 3.4x.' },
   { n: '01', cap: 'Your leads went quiet. Our AI called them. When a prospect doesn’t reply, Avantus AI Calling picks up the phone and books the meeting.' }
 ];
-// In the order they were made.
-const VERSIONS = ['Crimson', 'Statues', 'Colour', 'Depth', 'Flow', 'Flow 2'];
-let ver = Math.min(VERSIONS.length, Math.max(1, parseInt(location.hash.slice(1), 10) || 1));
+// In the order they were made. v = image set in img1.
+const VERSIONS = [{ v: 4, name: 'Depth' }, { v: 6, name: 'Flow' }];
+// #depth and #flow open a version; #4, #5 and #6 are links shared earlier.
+const fromHash = () => ({ depth: 4, flow: 6, 4: 4, 5: 6, 6: 6 })[location.hash.slice(1).toLowerCase()];
+let ver = fromHash() || 4;
 const src = (n, s, v = ver) => `/avantus_v4mult/img1/v${v}-p${n}-${s}.webp`;
 const multi = '<svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M8 2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm-4 4v14a2 2 0 0 0 2 2h14v-2H6V6Z"/></svg>';
 const ic = d => `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
@@ -161,12 +162,12 @@ postsEl.querySelectorAll('.post').forEach(post => {
 });
 
 const bar = document.getElementById('vers');
-bar.firstElementChild.innerHTML = VERSIONS.map((name, i) => `<button type="button" data-v="${i + 1}"><b>${i + 1}</b>${name}</button>`).join('');
+bar.firstElementChild.innerHTML = VERSIONS.map(({ v, name }) => `<button type="button" data-v="${v}">${name}</button>`).join('');
 const mark = () => bar.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.v === ver)));
 // Swap pictures in place, so the open post and slide stay where they are.
 const setVersion = v => {
   if (v === ver) return;
-  ver = v; mark(); history.replaceState(null, '', '#' + v);
+  ver = v; mark(); history.replaceState(null, '', '#' + VERSIONS.find(x => x.v === v).name.toLowerCase());
   document.querySelectorAll('img[data-n]').forEach(img => {
     const url = src(img.dataset.n, img.dataset.s, v), next = new Image();
     const show = () => { if (ver === v) img.src = url; };
@@ -174,7 +175,7 @@ const setVersion = v => {
   });
 };
 bar.addEventListener('click', e => { const b = e.target.closest('button'); if (b) setVersion(+b.dataset.v); });
-window.addEventListener('hashchange', () => { const v = parseInt(location.hash.slice(1), 10); if (v >= 1 && v <= VERSIONS.length) setVersion(v); });
+window.addEventListener('hashchange', () => { const v = fromHash(); if (v) setVersion(v); });
 const fit = () => document.documentElement.style.setProperty('--vh', bar.offsetHeight + 'px');
 fit(); window.addEventListener('resize', fit); mark();
 
