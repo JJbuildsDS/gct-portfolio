@@ -15,7 +15,7 @@
   .note { background: #CA2058; color: #fff; font-size: 11px; letter-spacing: .04em; text-align: center; padding: 6px 12px; }
   .vers { position: sticky; top: 0; z-index: 50; background: #fff; border-bottom: 1px solid var(--line); }
   .vers .in { max-width: 470px; margin: 0 auto; display: flex; gap: 6px; padding: 8px 10px; }
-  .vers button { flex: 1 1 auto; min-height: 44px; padding: 5px 2px; border-radius: 10px; background: var(--btn); font-size: 13px; line-height: 1.2; font-weight: 500; }
+  .vers button { flex: 1 1 auto; min-height: 44px; padding: 5px 2px; white-space: nowrap; border-radius: 10px; background: var(--btn); font-size: 13px; line-height: 1.2; font-weight: 500; }
   .vers button b { display: block; font-size: 15px; font-weight: 700; }
   .vers button[aria-pressed="true"] { background: #A81B49; color: #fff; }
   .vers button:focus-visible { outline: 2px solid #0095f6; outline-offset: 2px; }
@@ -96,7 +96,7 @@
     <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 4h16v13H14l-2 3-2-3H4z"/><circle cx="12" cy="9" r="2.4"/><path d="M8 15c1-2 7-2 8 0"/></svg></div>
   </div>
   <div class="grid" id="grid"></div>
-  <p class="foot">Use the buttons at the top to change version, 1 is the first we made and 5 is the latest. Tap any post to swipe through the carousel.<br>Photography is placeholder stock for layout review. Figures are taken from Avantus case studies and weareavantus.com.</p>
+  <p class="foot">Use the buttons at the top to change version, 1 is the first we made and 6 is the latest. Tap any post to swipe through the carousel.<br>Photography is placeholder stock for layout review. Figures are taken from Avantus case studies and weareavantus.com.</p>
 </div>
 
 <div class="feed" id="feed"><div class="col" id="col">
@@ -115,8 +115,8 @@ const POSTS = [
   { n: '01', cap: 'Your leads went quiet. Our AI called them. When a prospect doesn’t reply, Avantus AI Calling picks up the phone and books the meeting.' }
 ];
 // In the order they were made.
-const VERSIONS = ['Crimson', 'Statues', 'Colour', 'Depth', 'Flow'];
-let ver = Math.min(5, Math.max(1, parseInt(location.hash.slice(1), 10) || 1));
+const VERSIONS = ['Crimson', 'Statues', 'Colour', 'Depth', 'Flow', 'Flow 2'];
+let ver = Math.min(VERSIONS.length, Math.max(1, parseInt(location.hash.slice(1), 10) || 1));
 const src = (n, s, v = ver) => `/avantus_v4mult/img1/v${v}-p${n}-${s}.webp`;
 const multi = '<svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M8 2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm-4 4v14a2 2 0 0 0 2 2h14v-2H6V6Z"/></svg>';
 const ic = d => `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
@@ -174,7 +174,7 @@ const setVersion = v => {
   });
 };
 bar.addEventListener('click', e => { const b = e.target.closest('button'); if (b) setVersion(+b.dataset.v); });
-window.addEventListener('hashchange', () => { const v = parseInt(location.hash.slice(1), 10); if (v >= 1 && v <= 5) setVersion(v); });
+window.addEventListener('hashchange', () => { const v = parseInt(location.hash.slice(1), 10); if (v >= 1 && v <= VERSIONS.length) setVersion(v); });
 const fit = () => document.documentElement.style.setProperty('--vh', bar.offsetHeight + 'px');
 fit(); window.addEventListener('resize', fit); mark();
 
