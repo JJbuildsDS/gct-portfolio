@@ -17,3 +17,17 @@ resources/*.blend2
 resources/*.blend3
 # Python bytecode
 __pycache__/
+
+# Next.js (new site)
+.next/
+next-env.d.ts
+*.tsbuildinfo
+
+# Build output of scripts/build-legacy.mjs (the earlier site and its root pages)
+public/legacy/
+public/avantus/
+public/avantus_v2/
+public/avantus_v3/
+public/peppermint_insta_dec26/
+public/pepperpods_insta_dec26/
+public/pdf.html
