@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GCT character check</title>
+<meta name="claude:search" content="A 3D check page for the Studio GCT website characters. Pick a character and a clip, drag to turn it, switch sunglasses on or off and read the frame rate on your own device. Cream page with a red accent and a live three.js canvas.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Unbounded:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* layout: one stage that fills the page, a title top left, one control dock along the bottom */
+    --cream: #FAF1E0;
+    --cream-deep: #EFE2C8;
+    --red: #C40042;
+    --black: #0A0A0A;
+    --ink-soft: #5B5348;
+    --display: "Unbounded", "Arial Black", system-ui, sans-serif;
+    --body: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { background: var(--cream); color: var(--black); font-family: var(--body); font-size: 16px; line-height: 1.4; display: flex; flex-direction: column; }
+  header { padding: 18px 20px 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; }
+  h1 { font-family: var(--display); font-weight: 600; font-size: clamp(20px, 3.2vw, 30px); margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
+  header p { margin: 0; color: var(--ink-soft); }
+  #stage { flex: 1 1 auto; min-height: 240px; position: relative; touch-action: none; }
+  #stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; }
+  #stage canvas:active { cursor: grabbing; }
+  #status { position: absolute; z-index: 1; left: 20px; top: 12px; margin: 0; pointer-events: none; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .on-red #status { color: var(--cream); }
+  #dock { padding: 12px 20px 18px; display: flex; flex-wrap: wrap; gap: 12px 26px; align-items: flex-end; border-top: 2px solid var(--black); background: var(--cream); }
+  .group { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .group > span { font-weight: 600; font-size: 14px; }
+  .row { display: flex; flex-wrap: wrap; gap: 6px; }
+  button { font: inherit; font-weight: 500; padding: 8px 14px; border-radius: 999px; border: 2px solid var(--black); background: var(--cream); color: var(--black); cursor: pointer; }
+  button:hover { background: var(--cream-deep); }
+  button[aria-pressed="true"] { background: var(--black); color: var(--cream); }
+  button.accent[aria-pressed="true"] { background: var(--red); border-color: var(--red); color: var(--cream); }
+  button:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+  button[hidden] { display: none; }
+  #error { padding: 12px 20px; color: var(--red); font-weight: 600; }
+  @media (max-width: 480px) { header { padding: 14px 16px 0; } #dock { padding: 10px 16px 14px; gap: 10px 18px; } button { padding: 7px 12px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>GCT character check</h1>
+  <p>Drag to turn. Pinch or scroll to zoom.</p>
+</header>
+<div id="stage">
+  <p id="status" aria-live="polite">Loading</p>
+</div>
+<div id="error" hidden></div>
+<div id="dock">
+  <div class="group"><span id="l-char">Character</span><div class="row" id="characters" role="group" aria-labelledby="l-char"></div></div>
+  <div class="group"><span id="l-clip">Clip</span><div class="row" id="clips" role="group" aria-labelledby="l-clip"></div></div>
+  <div class="group"><span id="l-look">Look</span><div class="row" role="group" aria-labelledby="l-look">
+    <button id="shades" class="accent" type="button" aria-pressed="false">Sunglasses</button>
+    <button id="backdrop" type="button" aria-pressed="false">Red backdrop</button>
+  </div></div>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
