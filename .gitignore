@@ -17,3 +17,12 @@ resources/*.blend2
 resources/*.blend3
 # Python bytecode
 __pycache__/
+
+# Next.js site
+.next/
+next-env.d.ts
+*.tsbuildinfo
+# public/ is staged from static/ and the old site's build by scripts/stage-public.mjs.
+# Only public/site/ (the new site's own files) is committed.
+/public/*
+!/public/site/
