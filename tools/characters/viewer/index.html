@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Character check</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html, body { margin: 0; height: 100%; background: #FAF1E0; overflow: hidden; }
+  canvas { display: block; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "/three/build/three.module.js", "three/addons/": "/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+// A plain check page: loads one GLB and draws a grid of views or animation
+// frames into a single canvas, so one screenshot shows the whole model.
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1);
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.NeutralToneMapping;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(22, 1, 0.01, 100);
+// Soft studio light from every side, so skin and cloth read as matte and rounded.
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.45;
+scene.add(new THREE.HemisphereLight(0xffffff, 0xd8c8b0, 1.0));
+const key = new THREE.DirectionalLight(0xfff4ea, 2.0);
+key.position.set(1.5, 3, 2.5);
+key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048);
+key.shadow.radius = 6;
+key.shadow.bias = -0.0005;
+key.shadow.normalBias = 0.02;
+scene.add(key);
+const fill = new THREE.DirectionalLight(0xffffff, 0.7);
+fill.position.set(-2, 1.2, 1.5);
+scene.add(fill);
+const rim = new THREE.DirectionalLight(0xffffff, 0.5);
+rim.position.set(0, 2, -3);
+scene.add(rim);
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: 0.18 }));
+ground.rotation.x = -Math.PI / 2;
+ground.receiveShadow = true;
+scene.add(ground);
+
+const loader = new GLTFLoader();
+loader.setMeshoptDecoder(MeshoptDecoder);
+loader.setKTX2Loader(new KTX2Loader().setTranscoderPath('/three/examples/jsm/libs/basis/').detectSupport(renderer));
+
+let model = null, mixer = null, clips = {}, box = new THREE.Box3(), size = new THREE.Vector3(), centre = new THREE.Vector3();
+
+async function load(url) {
+  if (model) scene.remove(model);
+  const gltf = await loader.loadAsync(url);
+  model = gltf.scene;
+  model.traverse((o) => {
+    o.userData.rest = { p: o.position.clone(), q: o.quaternion.clone(), s: o.scale.clone() };
+    if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false; }
+  });
+  scene.add(model);
+  mixer = new THREE.AnimationMixer(model);
+  clips = Object.fromEntries(gltf.animations.map((c) => [c.name, c]));
+  model.updateMatrixWorld(true);
+  box.setFromObject(model);
+  box.getSize(size);
+  box.getCenter(centre);
+  const s = Math.max(size.x, size.y, size.z);
+  key.shadow.camera.left = key.shadow.camera.bottom = -s;
+  key.shadow.camera.right = key.shadow.camera.top = s;
+  key.shadow.camera.updateProjectionMatrix();
+  return info();
+}
+
+function info() {
+  const meshes = [], bones = [];
+  let triangles = 0;
+  model.traverse((o) => {
+    if (o.isBone) bones.push(o.name);
+    if (o.isMesh) {
+      const t = (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3;
+      triangles += t;
+      meshes.push({ name: o.name, triangles: t, skinned: !!o.isSkinnedMesh, material: o.material.name,
+        map: o.material.map ? [o.material.map.image.width, o.material.map.image.height] : null });
+    }
+  });
+  return { size: size.toArray(), triangles, meshes, bones,
+    clips: Object.values(clips).map((c) => ({ name: c.name, duration: +c.duration.toFixed(3), tracks: c.tracks.length })) };
+}
+
+function pose(name, t) {
+  mixer.stopAllAction();
+  if (name && clips[name]) {
+    const action = mixer.clipAction(clips[name]);
+    action.play();
+    mixer.setTime(Math.min(t, clips[name].duration - 1e-4));
+  } else {
+    // Restore the transforms the file shipped with. skeleton.pose() is not
+    // safe here: compressed files fold a de-quantising matrix into the skin.
+    model.traverse((o) => { if (o.userData.rest) { o.position.copy(o.userData.rest.p); o.quaternion.copy(o.userData.rest.q); o.scale.copy(o.userData.rest.s); } });
+  }
+  model.updateMatrixWorld(true);
+}
+
+// cells: [{az, el, anim, t, hide: [names], show: [names], zoom, lookY, ortho, target}], drawn in a grid.
+// ortho: view height in metres for an orthographic camera aimed at target [x, y, z].
+function sheet(cells, columns, background = '#FAF1E0') {
+  const w = renderer.domElement.width, h = renderer.domElement.height;
+  const rows = Math.ceil(cells.length / columns);
+  const cw = Math.floor(w / columns), ch = Math.floor(h / rows);
+  renderer.setScissorTest(true);
+  renderer.setClearColor(background);
+  cells.forEach((cell, i) => {
+    const col = i % columns, row = Math.floor(i / columns);
+    renderer.setViewport(col * cw, h - (row + 1) * ch, cw, ch);
+    renderer.setScissor(col * cw, h - (row + 1) * ch, cw, ch);
+    pose(cell.anim, cell.t || 0);
+    model.traverse((o) => {
+      if (!o.isMesh) return;
+      const label = o.name + ' ' + (o.parent ? o.parent.name : '');
+      if (cell.show && cell.show.some((n) => label.includes(n))) o.visible = true;
+      else if (cell.hide && cell.hide.some((n) => label.includes(n))) o.visible = false;
+      else o.visible = o.userData.defaultVisible ?? true;
+    });
+    const az = THREE.MathUtils.degToRad(cell.az || 0), el = THREE.MathUtils.degToRad(cell.el ?? 5);
+    if (cell.ortho) {
+      // an orthographic view of a set height (metres) around a set point: lines up with a drawn sheet
+      const t = new THREE.Vector3(...cell.target);
+      const half = cell.ortho / 2, aspect = cw / ch;
+      const cam = new THREE.OrthographicCamera(-half * aspect, half * aspect, half, -half, 0.01, 100);
+      cam.position.set(t.x + 10 * Math.sin(az), t.y, t.z + 10 * Math.cos(az));
+      cam.lookAt(t);
+      renderer.render(scene, cam);
+      return;
+    }
+    camera.aspect = cw / ch;
+    const fit = Math.max(size.y, size.x / camera.aspect, size.z / camera.aspect) * 1.25;
+    const dist = (fit / 2) / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) / (cell.zoom || 1);
+    const target = new THREE.Vector3(centre.x, cell.lookY ?? centre.y, centre.z);
+    camera.position.set(target.x + dist * Math.sin(az) * Math.cos(el), target.y + dist * Math.sin(el), target.z + dist * Math.cos(az) * Math.cos(el));
+    camera.lookAt(target);
+    camera.updateProjectionMatrix();
+    renderer.render(scene, camera);
+  });
+  renderer.setScissorTest(false);
+}
+
+function setDefaultVisible(names, visible) {
+  model.traverse((o) => { if (o.isMesh && names.some((n) => o.name.includes(n))) o.userData.defaultVisible = visible; });
+}
+
+window.viewer = { load, info, sheet, setDefaultVisible, renderer };
+window.viewerReady = true;
+</script>
+</body>
+</html>
