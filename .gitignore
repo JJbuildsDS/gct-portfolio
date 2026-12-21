@@ -17,3 +17,13 @@ resources/*.blend2
 resources/*.blend3
 # Python bytecode
 __pycache__/
+
+# Next.js site
+.next/
+next-env.d.ts
+*.tsbuildinfo
+
+# public/ is generated from static/ and the legacy build by scripts/sync-static.mjs.
+# Only the new site's own files in public/gct/ are tracked.
+/public/*
+!/public/gct/

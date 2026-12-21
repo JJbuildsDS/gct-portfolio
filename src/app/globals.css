@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+/* Studio GCT tokens, from the brand book. Colours live here and in src/lib/brand.ts only. */
+@theme {
+    --color-cream: #FAF1E0;
+    --color-cream-50: #FFFCF5;
+    --color-cream-200: #F2E6CF;
+    --color-cream-300: #E8D9BC;
+    --color-red: #C40042;
+    --color-red-600: #A80039;
+    --color-red-700: #8F0030;
+    --color-ink: #0A0A0A;
+    --color-grey-800: #242424;
+    --color-grey-600: #4F4F4F;
+    --color-grey-300: #B8B4AC;
+    --color-grey-200: #D3CDC2;
+    --color-white: #FFFFFF;
+
+    --font-display: var(--font-unbounded), "Arial Black", sans-serif;
+    --font-body: var(--font-instrument), "Helvetica Neue", Arial, sans-serif;
+    --font-tag: var(--font-space-grotesk), "Helvetica Neue", Arial, sans-serif;
+
+    --ease-micro: cubic-bezier(0, 0, 0.2, 1);
+    --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+    --ease-expressive: cubic-bezier(0.4, 0, 0.2, 1);
+    --ease-entrance: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    --breakpoint-wide: 90rem;
+}
+
+:root {
+    --page-margin: 20px;
+    --stage-inset: 8px;
+    --strip-height: 300px;
+}
+@media (min-width: 48rem) {
+    :root { --page-margin: 40px; --stage-inset: 12px; --strip-height: 340px; }
+}
+@media (min-width: 64rem) {
+    :root { --page-margin: 64px; --strip-height: 360px; }
+}
+@media (min-width: 90rem) {
+    :root { --page-margin: 80px; }
+}
+
+html {
+    background: var(--color-cream);
+    color: var(--color-ink);
+    -webkit-text-size-adjust: 100%;
+}
+body {
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+}
+
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+::selection { background: var(--color-red); color: var(--color-cream); }
+
+/* Keyboard focus: 2 px black ring, 4 px offset (direction doc 2.8). Cream on dark grounds. */
+:focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 4px;
+    border-radius: 4px;
+}
+.on-dark :focus-visible, .on-red :focus-visible { outline-color: var(--color-cream); }
+
+.wrap {
+    width: 100%;
+    max-width: calc(1280px + var(--page-margin) * 2);
+    margin-inline: auto;
+    padding-inline: var(--page-margin);
+}
+
+/* Type roles */
+.t-hero {
+    font-family: var(--font-display);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 0.98;
+}
+.t-section {
+    font-family: var(--font-display);
+    font-weight: 900;
+    letter-spacing: -0.01em;
+    line-height: 1.04;
+    font-size: clamp(2rem, 4.4vw, 3.5rem);
+}
+.t-project {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.15;
+    font-size: clamp(1.5rem, 2.4vw, 2rem);
+}
+.t-line {
+    font-size: clamp(1.125rem, 1.7vw, 1.5rem);
+    line-height: 1.4;
+}
+.t-tag {
+    font-family: var(--font-tag);
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 1.3;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+.t-figure {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+}
+.t-caption { font-size: 12px; line-height: 1.4; }
+
+/* Sticker surfaces from the brand book: black outline, hard shadow, no blur. */
+.sticker {
+    border: 2px solid var(--color-ink);
+    box-shadow: 0 4px 0 0 var(--color-ink);
+}
+
+/* Media strip */
+.strip {
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    cursor: grab;
+    touch-action: pan-y pan-x;
+}
+.strip::-webkit-scrollbar { display: none; }
+.strip.is-dragging { cursor: grabbing; }
+.strip.is-dragging img { pointer-events: none; }
+.strip-track { display: flex; gap: 12px; width: max-content; padding-inline: var(--page-margin); }
+.strip.is-snap { scroll-snap-type: x mandatory; scroll-padding-inline: var(--page-margin); }
+.strip.is-snap .tile { scroll-snap-align: start; }
+.tile {
+    position: relative;
+    flex: none;
+    height: var(--strip-height);
+    border-radius: 24px;
+    overflow: hidden;
+    background: var(--color-cream-200);
+}
+.tile img { display: block; height: 100%; width: auto; max-width: none; user-select: none; -webkit-user-drag: none; }
+
+/* Rooster sprites (phones, weak graphics). One sheet per clip, stepped with the Web Animations API. */
+.sprite {
+    background-repeat: no-repeat;
+    image-rendering: auto;
+    will-change: background-position;
+}
+
+@keyframes rooster-breathe {
+    0%, 100% { transform: translateY(0) scale(1, 1); }
+    50% { transform: translateY(0.4%) scale(1.006, 0.992); }
+}
+.rooster-breathe { animation: rooster-breathe 3s ease-in-out infinite; transform-origin: 50% 90%; }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+    }
+    .rooster-breathe { animation: none; }
+}
