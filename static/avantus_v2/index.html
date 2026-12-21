@@ -75,7 +75,7 @@
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
   </div>
   <div class="prof">
-    <div class="avatar"><img src="/avantus_v2/img9/wordmark.svg" alt="Avantus"></div>
+    <div class="avatar"><img src="/avantus_v2/img10/wordmark.svg" alt="Avantus"></div>
     <div>
       <div class="name">AVANTUS</div>
       <div class="stats"><div><b>9</b><span>posts</span></div><div><b>–</b><span>followers</span></div><div><b>–</b><span>following</span></div></div>
@@ -103,17 +103,17 @@
 <script>
 // Newest first, as the profile shows them. n = posting order.
 const POSTS = [
-  { n: '09', cap: 'Every rupee tied to revenue. A 4-week discovery sprint, a 90-day pipeline commitment, a 12-month KPI tree and weekly reporting. Swipe for how Avantus works.' },
-  { n: '08', cap: 'In pharma, trust comes before the deal. Trade press, webinars, events and a sponsor portal took Kemwell Biopharma to 12x inbound RFPs from US and EU sponsors.' },
-  { n: '07', cap: 'Selling a building before it exists. The Avantus Off-Plan Digital OS: one sales platform, built once, deployable for any project and any developer.' },
-  { n: '06', cap: 'Search brings volume. Social keeps costs down. How weekly channel balancing gave The Tamarind Tree 100+ enquiries a week.' },
-  { n: '05', cap: 'Celebrity reach, licensed by AI. Licensed AI-generated celebrity films, placed city by city on Meta and YouTube.' },
-  { n: '04', cap: 'Fix the funnel before you buy more ads. Finding and redesigning the one step where users dropped off lifted eBullion’s onboarding completion 3.4x.' },
-  { n: '03', cap: 'Your next customer will ask AI first. How Avantus builds brands that ChatGPT, Gemini, Perplexity and Google AI Overviews cite.' },
-  { n: '02', cap: 'Pick 180 companies. Win them. Account-based selling with Clay enrichment and AI-written openers.' },
-  { n: '01', cap: 'The meeting that books itself. When a prospect doesn’t reply, Avantus AI Calling picks up the phone.' }
+  { n: '09', cap: 'We don’t run campaigns. Every rupee is tied to revenue. A 4-week discovery sprint, a 90-day pipeline commitment, a 12-month KPI tree and weekly reporting. Swipe for how Avantus works.' },
+  { n: '08', cap: 'Win the pharma buyer before the first call. Trade press, webinars, events and a sponsor portal took Kemwell Biopharma to 12x inbound RFPs from US and EU sponsors.' },
+  { n: '07', cap: 'Selling a tower that’s still a drawing. The Avantus Off-Plan Digital OS: one sales platform, built once, deployable for any project and any developer.' },
+  { n: '06', cap: 'Google brings volume. Meta brings it cheaper. How weekly channel balancing gave The Tamarind Tree 100+ enquiries a week.' },
+  { n: '05', cap: 'A star in every city. No celebrity shoot. Licensed AI celebrity films for eBullion, placed city by city on Meta and YouTube.' },
+  { n: '04', cap: 'Your users don’t quit. They trip on one step. Finding and redesigning that one step lifted eBullion’s onboarding completion 3.4x.' },
+  { n: '03', cap: 'Ask ChatGPT about your industry. Are you the answer? How Avantus makes brands the answer that ChatGPT, Gemini, Perplexity and Google AI Overviews give.' },
+  { n: '02', cap: 'Stop marketing to everyone. Pick 180. Account-based marketing for Mind IT Systems, with Clay enrichment and AI-written openers.' },
+  { n: '01', cap: 'Your leads went quiet. Our AI called them. When a prospect doesn’t reply, Avantus AI Calling picks up the phone and books the meeting.' }
 ];
-const src = (n, s) => `/avantus_v2/img9/p${n}-${s}.webp`;
+const src = (n, s) => `/avantus_v2/img10/p${n}-${s}.webp`;
 const multi = '<svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M8 2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm-4 4v14a2 2 0 0 0 2 2h14v-2H6V6Z"/></svg>';
 const ic = d => `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
 const heart = ic('<path d="M12 20s-7-4.4-9-8.6C1.6 8.2 3.6 5 6.8 5c2 0 3.3 1.1 5.2 3 1.9-1.9 3.2-3 5.2-3 3.2 0 5.2 3.2 3.8 6.4C19 15.6 12 20 12 20Z"/>');
@@ -128,7 +128,7 @@ grid.innerHTML = POSTS.map((p, i) => `<button class="tile" data-i="${i}" aria-la
 const postsEl = document.getElementById('posts');
 postsEl.innerHTML = POSTS.map((p, i) => `
   <article class="post" id="post-${i}">
-    <div class="ph"><span class="mini"><img src="/avantus_v2/img9/wordmark.svg" alt=""></span><b>avantus.global</b></div>
+    <div class="ph"><span class="mini"><img src="/avantus_v2/img10/wordmark.svg" alt=""></span><b>avantus.global</b></div>
     <div class="car">
       <div class="track">${[1,2,3,4,5,6].map(s => `<img src="${src(p.n, s)}" alt="Slide ${s} of 6" loading="lazy">`).join('')}</div>
       <span class="count">1/6</span>
