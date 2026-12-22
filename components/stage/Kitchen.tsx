@@ -10,6 +10,7 @@ import { palette, setColours } from '@/lib/brand-book'
 // Everything is matte and takes its colour from the brand book. Nothing here
 // is downloaded except the studio mark on the wall sign.
 
+import { stage } from '@/lib/stage'
 import { TABLE } from './brain'
 
 type V3 = [number, number, number]
@@ -40,6 +41,7 @@ function useMaterials() {
             chutney: m(palette.chutney),
             tandoor: m(palette.tandoor),
             lassi: m(palette.lassi),
+            steam: new THREE.MeshStandardMaterial({ color: palette.cream50, emissive: palette.cream50, emissiveIntensity: 0.18, roughness: 1 }),
             ember: new THREE.MeshStandardMaterial({ color: palette.tandoor, emissive: palette.tandoor, emissiveIntensity: 1.4, roughness: 1 }),
             bulb: new THREE.MeshStandardMaterial({ color: palette.ghee, emissive: palette.ghee, emissiveIntensity: 0.9, roughness: 1 }),
         }
@@ -279,6 +281,8 @@ function Stove({ p, m }: { p: V3; m: Mats }) {
             {/* Kadhai on the left burner */}
             <Bowl r={0.15} h={0.09} p={[-0.16, 0.08, 0]} mat={m.ink} fill={m.ghee} />
             <Kettle p={[0.16, 0.078, 0]} m={m} />
+            <Steam p={[0.33, 0.24, 0]} m={m} size={0.032} rise={0.26} every={2} lean={0.05} />
+            <Steam p={[-0.16, 0.18, 0]} m={m} size={0.045} rise={0.34} every={3} lean={0.08} />
         </group>
     )
 }
@@ -318,6 +322,29 @@ function Radio({ p, m }: { p: V3; m: Mats }) {
 }
 
 /** Wall clock that shows the time in Delhi. */
+/** Toy steam: a few solid puffs that rise, swell and shrink away. `every` divides 12 s so the phone loop closes. */
+function Steam({ p, m, size = 0.05, rise = 0.5, every = 3, lean = 0.06 }: { p: V3; m: Mats; size?: number; rise?: number; every?: number; lean?: number }) {
+    const N = 4
+    const group = useRef<THREE.Group>(null)
+    useFrame(() => {
+        group.current?.children.forEach((puff, i) => {
+            const u = (stage.time / every + i / N) % 1
+            const swell = Math.sin(Math.min(1, u * 1.12) * Math.PI)
+            puff.position.set(Math.sin(u * 5 + i * 1.7) * lean * u, u * rise, Math.cos(u * 4 + i) * lean * 0.5 * u)
+            puff.scale.setScalar(Math.max(0.001, swell * size * (0.75 + (i % 2) * 0.3)))
+        })
+    })
+    return (
+        <group ref={group} position={p}>
+            {Array.from({ length: N }).map((_, i) => (
+                <mesh key={i} material={m.steam}>
+                    <sphereGeometry args={[1, 16, 12]} />
+                </mesh>
+            ))}
+        </group>
+    )
+}
+
 function DelhiClock({ p, m, frozen }: { p: V3; m: Mats; frozen: boolean }) {
     const hour = useRef<THREE.Group>(null)
     const minute = useRef<THREE.Group>(null)
@@ -369,6 +396,11 @@ const TOP = 0.52 // counter height
 export function Kitchen({ frozen = false }: { frozen?: boolean }) {
     const m = useMaterials()
     const s = useSurfaces()
+    // Coals breathe. Both periods divide 12 s, like the steam.
+    useFrame(() => {
+        const t = stage.time * Math.PI * 2
+        m.ember.emissiveIntensity = 1.35 + 0.35 * Math.sin(t / 2) + 0.2 * Math.sin(t / 0.75)
+    })
     const floorMat = useMemo(() => new THREE.MeshStandardMaterial({ map: s.floor, roughness: 0.95 }), [s])
     const tileMat = useMemo(() => new THREE.MeshStandardMaterial({ map: s.tiles, roughness: 0.8 }), [s])
     const sideTileMat = useMemo(() => new THREE.MeshStandardMaterial({ map: s.sideTiles, roughness: 0.8 }), [s])

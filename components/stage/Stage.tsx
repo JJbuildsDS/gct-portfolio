@@ -91,7 +91,7 @@ function Scene({ variant, frozen }: { variant: StageVariant; frozen: boolean }) 
         cam.updateMatrixWorld()
         gl.setClearColor(0x000000, 0)
         if (typeof window !== 'undefined') {
-            ;(window as unknown as { __gct: unknown }).__gct = { advance, brain, rig, stage }
+            ;(window as unknown as { __gct: unknown }).__gct = { advance, brain, rig, stage, gl }
         }
         return () => {
             stage.live = false
@@ -105,6 +105,8 @@ function Scene({ variant, frozen }: { variant: StageVariant; frozen: boolean }) 
         const vw = size.width
         const vh = size.height
         const r = run.current
+
+        stage.time += dt
 
         // Scroll: the stage drives smooth scrolling so page and canvas share one clock.
         let scrollY = 0

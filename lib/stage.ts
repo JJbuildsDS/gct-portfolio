@@ -2,6 +2,8 @@
 // triggers React renders: both sides read and write it inside their own loops.
 
 export const stage = {
+    /** Seconds the kitchen has been cooking. Drives the steam. */
+    time: 0,
     scrollY: 0,
     /** Smoothed scroll speed in px per second. Positive is down the page. */
     velocity: 0,

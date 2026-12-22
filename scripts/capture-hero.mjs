@@ -28,15 +28,15 @@ async function open(variant, width, height) {
     return { browser, page }
 }
 const save = (file, url) => writeFileSync(file, Buffer.from(url.split(',')[1], 'base64'))
-/** Moves the scene on without drawing. */
-const skip = (page, seconds) =>
-    page.evaluate((s) => {
-        const g = window.__gct
-        for (let t = 0; t < s; t += 0.025) {
-            g.brain.update(0.025, innerWidth, innerHeight)
-            g.rig.mixer.update(0.025)
-        }
-    }, seconds)
+/** Plays the scene forward, frame for frame, without drawing. */
+const skip = (page, frames, dt) =>
+    page.evaluate(([n, dt]) => {
+        const { gl, advance } = window.__gct
+        const draw = gl.render
+        gl.render = () => {}
+        for (let i = 0; i < n; i++) advance((window.__clk += dt))
+        gl.render = draw
+    }, [frames, dt])
 const settle = (page) =>
     page.evaluate(() => {
         window.__clk = 1
@@ -64,7 +64,7 @@ if (what === 'loop') {
             const to = Math.floor((frames * (j + 1)) / JOBS)
             const { browser, page } = await open('poster', W, H)
             await settle(page)
-            await skip(page, from / FPS)
+            await skip(page, from, 1 / FPS)
             for (let f = from; f < to; f++) {
                 const url = await page.evaluate((dt) => {
                     window.__gct.advance((window.__clk += dt))
