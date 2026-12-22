@@ -21,7 +21,7 @@ export type HeroSceneProps = {
 }
 
 const TARGET = new THREE.Vector3(0.1, 0.5, 0.1)
-const EYE = new THREE.Vector3(3.3, 3.1, 7.2)
+const EYE = new THREE.Vector3(2.75, 2.7, 6.1)
 
 /** Keeps the whole set in frame at any window shape. */
 function Rig({ capture }: { capture: boolean }) {
@@ -32,14 +32,14 @@ function Rig({ capture }: { capture: boolean }) {
         const cam = camera as THREE.PerspectiveCamera
         // Wide screens: the set sits low and right, leaving the top left for
         // the headline. Tall screens: pull back so the table still fits.
-        const pull = Math.max(1, 1.55 / aspect)
+        const pull = Math.max(1, 1.5 / aspect)
         const k = capture ? 1 : 1 - Math.exp(-4 * Math.min(dt, 0.1))
         offset.current.x += ((capture ? 0 : stage.pointerX * 0.18) - offset.current.x) * k
         offset.current.y += ((capture ? 0 : -stage.pointerY * 0.1) - offset.current.y) * k
         cam.position.set(EYE.x * pull + offset.current.x, EYE.y * pull + offset.current.y, EYE.z * pull)
         cam.lookAt(TARGET)
-        const shiftX = aspect > 1.2 ? -0.13 : 0
-        const shiftY = aspect > 1.2 ? 0.2 : 0.12
+        const shiftX = aspect > 1.2 ? -0.1 : 0
+        const shiftY = aspect > 1.2 ? 0.17 : 0.1
         cam.setViewOffset(size.width, size.height, size.width * shiftX, -size.height * shiftY, size.width, size.height)
     })
     return null
@@ -63,10 +63,10 @@ function Rug() {
 function Lights() {
     return (
         <>
-            <hemisphereLight args={[brand.white, brand.cream300, 1.15]} />
+            <hemisphereLight args={[brand.white, brand.cream300, 0.62]} />
             <directionalLight
                 position={[-3.5, 7, 5.5]}
-                intensity={1.9}
+                intensity={1.35}
                 castShadow
                 shadow-mapSize={[2048, 2048]}
                 shadow-camera-left={-5}
@@ -80,8 +80,8 @@ function Lights() {
                 shadow-radius={7}
                 shadow-blurSamples={16}
             />
-            <directionalLight position={[5, 3, 2]} intensity={0.45} />
-            <Environment resolution={64} frames={1}>
+            <directionalLight position={[5, 3, 2]} intensity={0.22} />
+            <Environment resolution={64} frames={1} environmentIntensity={0.45}>
                 <color attach="background" args={[brand.cream]} />
                 <Lightformer form="rect" intensity={2.2} position={[0, 6, 2]} rotation-x={Math.PI / 2} scale={[10, 6, 1]} color={brand.white} />
                 <Lightformer form="rect" intensity={1.2} position={[-6, 2, 3]} rotation-y={Math.PI / 2} scale={[6, 4, 1]} color={brand.cream50} />
