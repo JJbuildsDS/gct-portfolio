@@ -143,6 +143,16 @@
   .form .go:disabled { opacity: .45; cursor: default; }
   .form label.at { display: flex; align-items: center; gap: 8px; min-height: 36px; font-size: 13px; color: #444; }
   .form label.at input { width: 18px; height: 18px; accent-color: #D92568; }
+  .form .ln p { flex: 1; min-width: 0; align-self: center; font-size: 13px; color: #444; overflow-wrap: anywhere; }
+  .form .ln p button { text-decoration: underline; padding: 10px 6px; }
+  .who { position: fixed; inset: 0; z-index: 90; background: rgba(0,0,0,.7); display: none; align-items: center; justify-content: center; padding: 20px; }
+  .who.open { display: flex; }
+  .who form { width: 100%; max-width: 360px; background: #fff; border-radius: 16px; padding: 24px 20px 20px; }
+  .who img { width: 64px; height: 64px; border-radius: 50%; display: block; margin-bottom: 14px; }
+  .who h2 { font-size: 20px; line-height: 1.25; } .who p { color: #555; margin: 6px 0 16px; }
+  .who input { width: 100%; font: inherit; font-size: 16px; color: inherit; border: 1px solid #b5b5b5; border-radius: 8px; padding: 12px; }
+  .who button { width: 100%; min-height: 48px; margin-top: 10px; border-radius: 8px; background: #D92568; color: #fff; font-size: 16px; font-weight: 600; text-align: center; }
+  .who button:disabled { opacity: .45; cursor: default; }
   .msg { font-size: 13px; color: #C01E5A; padding-top: 8px; } .msg:empty { display: none; }
   button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 </style>
@@ -210,10 +220,18 @@
   <form class="form" id="form">
     <textarea id="ftext" maxlength="2000" aria-label="Your feedback"></textarea>
     <label class="at" id="fatl"><input type="checkbox" id="fat"><span id="fatt"></span></label>
-    <div class="ln"><input id="fname" maxlength="40" placeholder="Your name" aria-label="Your name" autocomplete="given-name"><button class="go" id="fgo">Send</button></div>
+    <div class="ln"><p>Posting as <b id="fwho"></b><button type="button" id="fchg">Change</button></p><button class="go" id="fgo">Send</button></div>
     <p class="msg" id="fmsg" role="status"></p>
   </form>
 </div></div>
+
+<div class="who" id="who" role="dialog" aria-modal="true" aria-labelledby="whot"><form id="whof">
+  <img src="/ppmnt_IG_jan_v1/avatar.webp" alt="">
+  <h2 id="whot">What is your name?</h2>
+  <p>It is shown with the date and time on every note you leave.</p>
+  <input id="whon" maxlength="40" aria-label="Your name" autocomplete="name">
+  <button id="whog">Continue</button>
+</form></div>
 
 <script>
 // Updated items. Add an entry per new version: '0105_post_slide3': [{ v: 2, d: '23 Dec', note: 'What changed', f: '0105_post_slide3_v2' }]
@@ -357,6 +375,7 @@ document.getElementById('sx').addEventListener('click', closeS);
 document.getElementById('ava').addEventListener('click', () => openS(0));
 document.querySelectorAll('[data-story]').forEach(b => b.addEventListener('click', () => openS(+b.dataset.story)));
 document.addEventListener('keydown', e => {
+  if ($('who').classList.contains('open')) { if (e.key === 'Escape' && me) { $('who').classList.remove('open'); if (!target) document.body.style.overflow = ''; } return; }
   if (sheet.classList.contains('open')) { if (e.key === 'Escape') closeF(); return; }
   const s = sEl.classList.contains('open');
   if (e.key === 'Escape') s ? closeS() : close();
@@ -373,7 +392,7 @@ TABS.forEach(([t]) => document.getElementById(t).addEventListener('click', () =>
 // Feedback. One thread per slide, story and caption; a round is the version the note was left on.
 const BOARD = 'ppmnt_IG_jan_v1', $ = id => document.getElementById(id), sheet = $('sheet');
 let NOTES = [], online = null, target = null, atTime = null, wasPlaying = null, filter = 'open';
-const drafts = {};
+const drafts = {}; let me = '';
 const ls = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
 const mine = (() => { try { return JSON.parse(ls.get('gct_fb_mine')) || {}; } catch { return {}; } })();
 const capKey = p => p.st.replace('_story', '_caption');
@@ -411,7 +430,7 @@ function paint() {
   const list = NOTES.filter(n => isOpen(n) === (filter === 'open')).sort((a, b) => PLAN.indexOf(planOf(a.key)) - PLAN.indexOf(planOf(b.key)) || a.t - b.t);
   $('frows').innerHTML = list.length ? list.map(n => {
     const p = planOf(n.key); if (!p) return '';
-    return `<button class="row" data-note="${esc(n.key)}"><img src="${pic(n.key.endsWith('_caption') ? p.s[0] : n.key)}" alt="" loading="lazy"><span class="w"><b>${fDay(when(p.t))}</b>${label(n.key)}</span><span class="ti">${esc(n.text)}<span>${esc(n.name)}, round ${n.v}</span></span></button>`;
+    return `<button class="row" data-note="${esc(n.key)}"><img src="${pic(n.key.endsWith('_caption') ? p.s[0] : n.key)}" alt="" loading="lazy"><span class="w"><b>${fDay(when(p.t))}</b>${label(n.key)}</span><span class="ti">${esc(n.text)}<span>${esc(n.name)}, ${fWhen(n.t)}, round ${n.v}</span></span></button>`;
   }).join('') : `<p class="empty">${online === false ? 'Feedback could not be loaded. Refresh the page to try again.' : filter === 'open' ? 'No open notes.' : 'Nothing has been updated yet.'}</p>`;
   if (target) paintSheet();
 }
@@ -442,7 +461,6 @@ function openF(k, v) {
   wasPlaying = v && !v.paused ? v : null;
   atTime = v && v.duration ? { k, s: v.currentTime % v.duration } : null;
   if (v) v.pause();
-  $('fname').value = $('fname').value || ls.get('gct_fb_name') || '';
   sheet.classList.add('open'); document.body.style.overflow = 'hidden'; pick(k); refresh();
 }
 function closeF() {
@@ -451,7 +469,7 @@ function closeF() {
   if (!feed.classList.contains('open') && !sEl.classList.contains('open')) document.body.style.overflow = '';
 }
 let sending = false;
-const ready = () => { $('fgo').disabled = sending || !$('ftext').value.trim() || !$('fname').value.trim(); };
+const ready = () => { $('fgo').disabled = sending || !$('ftext').value.trim() || !me; };
 async function api(method, body) {
   const r = await fetch(`/api/feedback${method === 'GET' ? `?board=${BOARD}` : ''}`, method === 'GET' ? { cache: 'no-store' } : { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ board: BOARD, ...body }) });
   const j = await r.json().catch(() => ({}));
@@ -465,19 +483,27 @@ async function refresh() {
 }
 $('form').addEventListener('submit', async e => {
   e.preventDefault(); if ($('fgo').disabled) return;
-  const k = target, text = $('ftext').value.trim(), name = $('fname').value.trim();
+  const k = target, text = $('ftext').value.trim(), name = me;
   const secret = Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join('');
   sending = true; ready(); $('fgo').textContent = 'Sending'; $('fmsg').textContent = '';
   try {
     const { note } = await api('POST', { key: k, v: ver(k), name, text, secret, at: atTime && atTime.k === k && $('fat').checked ? atTime.s : null });
-    mine[note.id] = secret; ls.set('gct_fb_mine', JSON.stringify(mine)); ls.set('gct_fb_name', name);
+    mine[note.id] = secret; ls.set('gct_fb_mine', JSON.stringify(mine));
     NOTES.push(note); online = true; drafts[k] = '';
     if (target === k) { $('ftext').value = ''; $('fat').checked = false; }
     paint(); $('thread').scrollTop = 1e6;
   } catch (err) { $('fmsg').textContent = why(err); }
   sending = false; $('fgo').textContent = 'Send'; ready();
 });
-['ftext', 'fname'].forEach(i => $(i).addEventListener('input', ready));
+$('ftext').addEventListener('input', ready);
+function askName() { $('whon').value = me; $('whog').disabled = !me; $('who').classList.add('open'); document.body.style.overflow = 'hidden'; $('whon').focus(); }
+$('whon').addEventListener('input', () => { $('whog').disabled = !$('whon').value.trim(); });
+$('whof').addEventListener('submit', e => {
+  e.preventDefault(); const n = $('whon').value.trim(); if (!n) return;
+  me = n; ls.set('gct_fb_name', n); $('fwho').textContent = n; $('who').classList.remove('open'); ready();
+  if (target) $('ftext').focus(); else if (!feed.classList.contains('open') && !sEl.classList.contains('open')) document.body.style.overflow = '';
+});
+$('fchg').addEventListener('click', askName);
 $('shc').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) pick(b.dataset.k); });
 $('thread').addEventListener('click', async e => {
   const id = e.target.dataset.del; if (!id) return;
@@ -502,6 +528,7 @@ $('sfb').addEventListener('click', () => openF(PLAN[si].st, sv));
 $('shx').addEventListener('click', closeF);
 sheet.addEventListener('click', e => { if (e.target === sheet) closeF(); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+me = (ls.get('gct_fb_name') || '').trim(); $('fwho').textContent = me; if (!me) askName();
 paint(); refresh();
 </script>
 </body>
