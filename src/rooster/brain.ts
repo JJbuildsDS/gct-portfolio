@@ -141,6 +141,9 @@ export class RoosterBrain
         if(this.place === 'stage')
         {
             const base = this.stageHeight()
+            const back = this.depth > 0.5 ? 'back' : 'front'
+            if(this.panel.dataset.rooster !== back)
+                this.panel.dataset.rooster = back
             p.height = base * (1 - this.depth * 0.3)
             p.x = this.stage.left + this.sx
             p.y = this.stage.top + this.stage.height - this.floor() - this.depth * base * 0.34
@@ -258,18 +261,17 @@ export class RoosterBrain
         }
     }
 
-    /** Once around the whole set: across the front, behind the props, and back. */
+    /** Once around the whole set: out past the props, back across behind them, and in again. */
     private *lap(direction: Side): Script
     {
-        const w = this.stage.width
-        const inset = Math.min(this.stageHeight() * 0.5, w * 0.24)
-        const near = direction === 1 ? w - inset : inset
-        const far = direction === 1 ? inset : w - inset
+        const out = this.stageHeight() * 0.6
+        const near = direction === 1 ? this.stage.width + out : -out
+        const far = direction === 1 ? -out : this.stage.width + out
         yield* this.stageRun(near, 0)
-        yield* this.stageRun(lerp(near, far, 0.12), 1)
-        yield* this.stageRun(lerp(near, far, 0.88), 1)
-        yield* this.stageRun(far, 0)
-        yield* this.stageRun(w * 0.5, 0)
+        this.depth = 1 // out of sight, so the props can swap to the front
+        yield* this.stageRun(far, 1, 0.9)
+        this.depth = 0
+        yield* this.stageRun(this.stage.width * 0.5, 0)
     }
 
     /** Runs under a word of the headline, jumps, and knocks it. */
@@ -321,7 +323,7 @@ export class RoosterBrain
         this.leaving = true
         const size = this.stageHeight()
         const right = this.sx >= this.stage.width / 2
-        yield* this.stageRun(right ? this.stage.width + size : -size, 0, 2.6)
+        yield* this.stageRun(right ? this.stage.width + size : -size, this.depth, 2.6)
         this.side = 1
         this.place = 'page'
         this.leaving = false

@@ -9,23 +9,21 @@ import type { Anim, Pose } from './types'
 /** Advances the brain before the rig reads its pose, and reports a slow machine. */
 function Driver({ brain, onSlow }: { brain: RoosterBrain; onSlow?: () => void })
 {
-    const watch = useRef({ frames: 0, seconds: 0, done: false })
+    // Skip the first second, which includes shader compilation, then judge three seconds.
+    const watch = useRef({ seconds: 0, frames: 0, done: false })
     useFrame((_, delta) =>
     {
         brain.update(Math.min(delta, 0.05))
         const w = watch.current
         if(w.done || !onSlow || delta > 1)
             return
-        w.frames++
         w.seconds += delta
-        // Skip the first second, which includes shader compilation, then judge three seconds.
-        if(w.seconds > 1 && w.frames > 0 && !('from' in w))
-            Object.assign(w, { from: w.frames, at: w.seconds })
-        const from = w as typeof w & { from?: number; at?: number }
-        if(from.from !== undefined && w.seconds - from.at! > 3)
+        if(w.seconds > 1)
+            w.frames++
+        if(w.seconds > 4)
         {
             w.done = true
-            if((w.frames - from.from) / (w.seconds - from.at!) < 28)
+            if(w.frames / 3 < 28)
                 onSlow()
         }
     }, -1)

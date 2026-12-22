@@ -1,9 +1,10 @@
 'use client'
 
 import { useEffect, useMemo, useRef } from 'react'
-import { useFrame, useThree } from '@react-three/fiber'
-import { useGLTF } from '@react-three/drei'
+import { useFrame, useLoader, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
+import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js'
 import { brand } from '@/lib/brand'
 import type { Anim, ClipName, Pose } from './types'
 
@@ -29,7 +30,7 @@ function makeShadowTexture()
 
 export function RoosterRig({ pose, onReady }: { pose: React.RefObject<Pose>; onReady?: (anim: Anim) => void })
 {
-    const gltf = useGLTF(ROOSTER_URL, false, true)
+    const gltf = useLoader(GLTFLoader, ROOSTER_URL, (loader) => { loader.setMeshoptDecoder(MeshoptDecoder) })
     const size = useThree((state) => state.size)
     const root = useRef<THREE.Group>(null)
     const lift = useRef<THREE.Group>(null)

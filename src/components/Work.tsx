@@ -15,7 +15,7 @@ function Tags({ tags, dark }: { tags: string[]; dark?: boolean })
 function ProjectBlock({ project, dark }: { project: Project; dark?: boolean })
 {
     const body = dark ? 'text-grey-300' : 'text-grey-600'
-    const hasMedia = project.tiles.length > 0 || project.pending
+    const hasMedia = project.tiles.length > 0
     return (
         <article id={project.id} className={`border-t py-12 md:py-16 ${dark ? 'border-grey-800' : 'border-grey-200'}`} aria-labelledby={`${project.id}-title`}>
             <div className="wrap" data-rooster-avoid>
@@ -43,18 +43,18 @@ function ProjectBlock({ project, dark }: { project: Project; dark?: boolean })
 
             {hasMedia && (
                 <div className="mt-8 md:mt-10">
-                    <MediaStrip tiles={project.tiles} pending={project.pending} label={`${project.name} media`} dark={dark} />
+                    <MediaStrip tiles={project.tiles} label={`${project.name} media`} dark={dark} />
                 </div>
             )}
 
             {(project.results || project.resultsNote) && (
                 <div className="wrap mt-8 md:mt-10" data-rooster-avoid>
                     {project.results && (
-                        <dl className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">
+                        <dl className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
                             {project.results.map((result) => (
                                 <div key={result.figure + result.label} className={`flex flex-col rounded-[24px] p-5 ${dark ? 'bg-grey-800' : 'bg-white'}`}>
                                     <dt className="order-2 mt-2 text-[14px] leading-snug">{result.label}</dt>
-                                    <dd className="t-figure order-1 text-red">{result.figure}</dd>
+                                    <dd className="t-figure order-1 text-red xl:text-[26px]">{result.figure}</dd>
                                     {result.when && <dd className={`t-tag order-3 mt-auto pt-4 ${body}`} style={{ fontSize: 11 }}>{result.when}</dd>}
                                 </div>
                             ))}

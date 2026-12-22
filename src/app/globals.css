@@ -152,13 +152,30 @@ html.lenis, html.lenis body { height: auto; }
 .tile img { display: block; height: 100%; width: auto; max-width: none; user-select: none; -webkit-user-drag: none; }
 
 /* Hero headline: three rows on phones, two on wide screens. */
-.hero-line { font-size: min(12.4vw, 9.6svh); }
+.hero-line { font-size: min(11.5vw, 9.6svh); }
 .hero-row { display: flex; flex-wrap: wrap; column-gap: 0.26em; }
 .hero-note { margin-top: 14px; max-width: 30ch; font-size: 16px; line-height: 1.4; }
 @media (min-width: 48rem) {
     .hero-line { font-size: min(7.6vw, 15svh, 148px); }
     .hero-row { flex-wrap: nowrap; }
     .hero-note { position: absolute; right: 0; top: 0.5em; margin: 0; max-width: 21ch; font-size: clamp(16px, 1.5vw, 22px); }
+}
+
+/* Hero props. One unit is the rooster's height, so the set keeps its proportions. */
+[data-hero-panel] {
+    --unit: clamp(120px, calc((100svh - 2 * var(--stage-inset) - 108px - 300px) * 0.88), 80vw);
+}
+.hero-set { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+[data-hero-panel][data-rooster="back"] .hero-set { z-index: 20; }
+.hero-prop { position: absolute; bottom: 96px; width: calc(var(--unit) * 0.95); height: auto; max-width: none; animation: prop-in 600ms var(--ease-entrance) both; }
+.hero-prop.is-kitchen { left: calc(var(--unit) * -0.26); }
+.hero-prop.is-studio { right: calc(var(--unit) * -0.28); animation-delay: 80ms; }
+@keyframes prop-in { from { opacity: 0; transform: translateY(36px) scale(0.94); } }
+@media (min-width: 48rem) {
+    [data-hero-panel] { --unit: clamp(120px, calc((100svh - 2 * var(--stage-inset) - 104px - 116px - 2 * min(7.6vw, 15svh, 148px)) * 0.88), 620px); }
+    .hero-prop { width: calc(var(--unit) * 1.22); bottom: 92px; }
+    .hero-prop.is-kitchen { left: calc(var(--page-margin) - var(--stage-inset) - var(--unit) * 0.22); }
+    .hero-prop.is-studio { right: calc(var(--page-margin) - var(--stage-inset) - var(--unit) * 0.22); }
 }
 
 /* The still rooster is for reduced motion and for browsers without scripts. */

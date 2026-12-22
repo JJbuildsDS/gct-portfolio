@@ -34,7 +34,7 @@ function TileFigure({ tile, dark, hidden }: { tile: Tile; dark?: boolean; hidden
     )
 }
 
-export function MediaStrip({ tiles, pending, label, dark }: { tiles: Tile[]; pending?: string; label: string; dark?: boolean })
+export function MediaStrip({ tiles, label, dark }: { tiles: Tile[]; label: string; dark?: boolean })
 {
     const scroller = useRef<HTMLDivElement>(null)
     const track = useRef<HTMLDivElement>(null)
@@ -203,14 +203,6 @@ export function MediaStrip({ tiles, pending, label, dark }: { tiles: Tile[]; pen
         el.scrollBy({ left: direction * Math.min(el.clientWidth * 0.6, 520), behavior: reduced ? 'auto' : 'smooth' })
     }
 
-    const pendingTile = pending && (
-        <figure className="flex-none">
-            <div className={`tile flex w-[240px] items-end p-5 md:w-[280px] ${dark ? '!bg-grey-800 text-grey-300' : 'text-grey-600'}`}>
-                <p className="text-[15px] leading-snug">{pending}</p>
-            </div>
-        </figure>
-    )
-
     const button = `sticker flex h-11 w-11 items-center justify-center rounded-full bg-cream-50 text-ink transition-transform duration-[120ms] hover:-translate-y-px active:translate-y-0.5 active:shadow-none ${dark ? '!border-cream !shadow-[0_4px_0_0_var(--color-cream)] !bg-ink !text-cream' : ''}`
 
     return (
@@ -219,12 +211,10 @@ export function MediaStrip({ tiles, pending, label, dark }: { tiles: Tile[]; pen
                 <div ref={track} className="strip-track" style={loop ? { paddingInline: 0 } : undefined}>
                     <div className={`flex gap-3 ${loop ? 'pr-3' : ''}`}>
                         {tiles.map((tile) => <TileFigure key={tile.src} tile={tile} dark={dark} />)}
-                        {pendingTile}
                     </div>
                     {loop && (
                         <div className="flex gap-3 pr-3">
                             {tiles.map((tile) => <TileFigure key={tile.src} tile={tile} dark={dark} hidden />)}
-                            {pending && <div aria-hidden="true">{pendingTile}</div>}
                         </div>
                     )}
                 </div>

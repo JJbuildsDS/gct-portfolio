@@ -7,6 +7,11 @@ import { WorkSection } from '@/components/Work'
 import { work } from '@/content/work'
 import { Rooster } from '@/rooster/Rooster'
 
+// Projects with nothing supplied yet stay in the data file and off the page.
+const sections = work
+    .map((section) => ({ ...section, projects: section.projects.filter((project) => project.tiles.length > 0) }))
+    .filter((section) => section.projects.length > 0)
+
 export default function Home()
 {
     return (
@@ -16,7 +21,7 @@ export default function Home()
             <main>
                 <Hero />
                 <div id="work">
-                    {work.map((section) => <WorkSection key={section.id} section={section} />)}
+                    {sections.map((section) => <WorkSection key={section.id} section={section} />)}
                 </div>
                 <About />
             </main>

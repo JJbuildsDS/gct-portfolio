@@ -28,7 +28,7 @@ export type Project = {
     context?: string
     approach?: string
     tiles: Tile[]
-    /** Shown as a quiet tile at the end of the strip when media is still missing. */
+    /** What is still missing. For the team, never shown on the page. See GAPS.md. */
     pending?: string
     results?: Result[]
     resultsNote?: string

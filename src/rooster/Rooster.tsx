@@ -75,6 +75,9 @@ export function Rooster()
     if(!state || !brain)
         return null
     if(state.mode === 'live')
-        return <Live brain={brain} onSlow={() => setState({ mode: 'sprite', brain })} />
+    {
+        const forced = new URLSearchParams(window.location.search).has('rooster')
+        return <Live brain={brain} onSlow={forced ? undefined : () => setState({ mode: 'sprite', brain })} />
+    }
     return <SpriteRooster brain={brain} />
 }
