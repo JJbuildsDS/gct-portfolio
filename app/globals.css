@@ -138,3 +138,67 @@ html.lenis body {
         scroll-behavior: auto !important;
     }
 }
+
+/* Media strip */
+.strip {
+    --strip: 300px;
+    --gutter: 20px;
+    scrollbar-width: none;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    touch-action: pan-x pan-y;
+}
+.strip::-webkit-scrollbar {
+    display: none;
+}
+.strip-tile {
+    scroll-snap-align: start;
+}
+.strip-low {
+    --strip: 190px;
+}
+@media (min-width: 768px) {
+    .strip {
+        --strip: 380px;
+        --gutter: 40px;
+    }
+    .strip-low {
+        --strip: 260px;
+    }
+}
+@media (min-width: 1024px) {
+    .strip {
+        --gutter: 64px;
+    }
+}
+@media (min-width: 1440px) {
+    .strip {
+        --gutter: max(80px, calc((100vw - 1440px) / 2 + 80px));
+    }
+}
+
+/* Where the rooster may stand on a strip: the empty column between the title
+   and the two text columns on wide screens, the clear band above it on phones. */
+.perch-strip {
+    position: absolute;
+    top: 0;
+    right: 20px;
+    width: 45%;
+    height: 0;
+}
+@media (min-width: 1024px) {
+    .perch-strip {
+        right: auto;
+        left: 36%;
+        width: 11%;
+    }
+}
+
+.hero-title {
+    font-size: clamp(40px, 12vw, 84px);
+}
+@media (min-width: 1024px) {
+    .hero-title {
+        font-size: min(7.4vw, 13vh, 124px);
+    }
+}

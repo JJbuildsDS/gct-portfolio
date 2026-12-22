@@ -18,6 +18,8 @@ export type HeroSceneProps = {
     /** Capture mode: no settle, no pointer, frames stepped by hand. */
     capture?: boolean
     onReady?: () => void
+    /** Called once if the scene cannot hold a usable frame rate. */
+    onSlow?: () => void
 }
 
 const TARGET = new THREE.Vector3(0.1, 0.5, 0.1)
@@ -91,6 +93,24 @@ function Lights() {
     )
 }
 
+/** Watches the first seconds after load and gives up on machines that struggle. */
+function Watchdog({ onSlow }: { onSlow?: () => void }) {
+    const s = useRef({ t: 0, n: 0, done: false })
+    useFrame((_, dt) => {
+        const w = s.current
+        if (w.done || !onSlow || dt > 1) return
+        w.t += dt
+        if (w.t < 2) return // loading and the settle
+        w.n++
+        if (w.t > 5) {
+            w.done = true
+            const forced = new URLSearchParams(window.location.search).get('hero') === 'live'
+            if (w.n / 3 < 24 && !forced) onSlow()
+        }
+    })
+    return null
+}
+
 function Ready({ onReady }: { onReady?: () => void }) {
     const fired = useRef(false)
     const frames = useRef(0)
@@ -119,7 +139,7 @@ function CaptureBridge() {
     return null
 }
 
-export default function HeroScene({ active, capture = false, onReady }: HeroSceneProps) {
+export default function HeroScene({ active, capture = false, onReady, onSlow }: HeroSceneProps) {
     return (
         <Canvas
             shadows="variance"
@@ -138,6 +158,7 @@ export default function HeroScene({ active, capture = false, onReady }: HeroScen
                 <Set settle={!capture} />
                 <RoosterActor still={capture} />
                 <Ready onReady={onReady} />
+                {!capture && <Watchdog onSlow={onSlow} />}
             </Suspense>
             {capture && <CaptureBridge />}
         </Canvas>

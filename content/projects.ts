@@ -9,13 +9,24 @@
 //   because the project media folder has not been supplied yet. See GAPS.md.
 // - To add a project, add an entry here. Layout code does not change.
 
-export type Tile = {
+export type ImageTile = {
+    kind: 'image'
     src: string
     w: number
     h: number
     alt: string
     caption?: string
+    /** Small source images sit on a colour mat near their real size. */
+    mat?: string
 }
+
+/** Facts from the deck set as type, for projects with no images yet. */
+export type CardTile =
+    | { kind: 'list'; title: string; items: { name: string; detail?: string }[] }
+    | { kind: 'mix'; title: string; parts: { n: number; name: string }[] }
+    | { kind: 'month'; title: string; days: number; startsOn: number; reels: number[]; carousels: number[] }
+
+export type Tile = ImageTile | CardTile
 
 export type Result = {
     figure: string
@@ -33,6 +44,8 @@ export type Project = {
     approach: string
     tiles: Tile[]
     results?: Result[]
+    /** Landscape stills get a lower strip, so they are not blown up. */
+    landscape?: boolean
     link?: { href: string; label: string }
 }
 
@@ -44,13 +57,18 @@ export type Discipline = {
     projects: Project[]
 }
 
-const t = (project: string, name: string, w: number, h: number, alt: string, caption?: string): Tile => ({
+const t = (project: string, name: string, w: number, h: number, alt: string, caption?: string, mat?: string): Tile => ({
+    kind: 'image',
     src: `/work/${project}/${name}.webp`,
     w,
     h,
     alt,
     caption,
+    mat,
 })
+
+// Client palettes from the deck, used only as mats behind that client's work.
+const mats = { heritage: '#5C4133', parchment: '#DCD2C3', yummave: '#C392C2', arcadeBlue: '#54C8E8', arcadePink: '#D92568', arcadeBlack: '#1A1A1D', film: '#000000', brewGreen: '#30432F', brewBlue: '#D6E8FE' }
 
 const hotel = 'Hotel Tushar Elegant, Kavi Nagar, Ghaziabad'
 const summer = '23 Jun to 20 Sep 2026'
@@ -73,18 +91,17 @@ export const disciplines: Discipline[] = [
                 approach:
                     'One story across the feed, the menu and print: a 23-page brand playbook, a 15-page menu and a two-page pamphlet, designed and typeset in-house, with the food shot in-house. The August 2026 calendar ran 4 reels, 8 carousels and 19 statics.',
                 tiles: [
-                    t('pepper-pods', 'dal', 433, 562, 'A bowl of dal with a swirl of cream, seen from above', 'Shot in-house'),
-                    t('pepper-pods', 'post-starters', 229, 286, 'Instagram post: a hand holds a long plate of kebabs on brown'),
-                    t('pepper-pods', 'type-display', 434, 628, 'Pepper Pods display typeface specimen with the line A Legacy, Served Fresh.'),
+                    t('pepper-pods', 'dal', 411, 560, 'A bowl of dal with a swirl of cream, seen from above', 'Shot in-house'),
+                    t('pepper-pods', 'post-starters', 229, 286, 'Instagram post: a hand holds a long plate of kebabs on brown', 'Instagram post', mats.yummave),
+                    t('pepper-pods', 'type-display', 412, 546, 'Pepper Pods display typeface specimen with the line A Legacy, Served Fresh.'),
                     t('pepper-pods', 'menu-cover', 400, 518, 'Pepper Pods menu cover with line drawings of spices and vegetables', 'Menu, 15 pages'),
                     t('pepper-pods', 'pamphlet-1', 378, 472, 'Pamphlet page with bowls of curry and breads on brown', 'Pamphlet'),
-                    t('pepper-pods', 'post-reserve', 229, 286, 'Instagram post: the dining room with the line Reserve before you regret'),
-                    t('pepper-pods', 'palette', 886, 304, 'Pepper Pods palette: Heritage Brown, Parchment and Yummave'),
+                    t('pepper-pods', 'palette', 864, 282, 'Pepper Pods palette: Heritage Brown, Parchment and Yummave'),
+                    t('pepper-pods', 'reel-frame', 412, 544, 'A steel pan over a flame in the kitchen', 'Reel: Makkhan ki Nazaakat'),
                     t('pepper-pods', 'menu-pages', 400, 518, 'Four inside pages of the Pepper Pods menu'),
-                    t('pepper-pods', 'reel-frame', 434, 562, 'A steel pan over a flame in the kitchen', 'Reel: Makkhan ki Nazaakat'),
+                    t('pepper-pods', 'post-reserve', 229, 286, 'Instagram post: the dining room with the line Reserve before you regret', 'Instagram post', mats.heritage),
+                    t('pepper-pods', 'logo', 354, 228, 'Pepper Pods logo inside its safe zone', undefined, mats.parchment),
                     t('pepper-pods', 'pamphlet-2', 377, 472, 'Pamphlet page with an offer, a guest at a table and a plate of starters'),
-                    t('pepper-pods', 'logo', 433, 304, 'Pepper Pods logo inside its safe zone'),
-                    t('pepper-pods', 'post-evening', 229, 286, 'Instagram post for a music evening at the restaurant'),
                 ],
                 results: [
                     { figure: '+460', unit: '%', label: 'Instagram follower growth, 250 to 1,400' },
@@ -106,14 +123,16 @@ export const disciplines: Discipline[] = [
                 approach:
                     'A 21-page brand guideline and a brand voice built on one line, “Press play on joy.” On Instagram, designed in-house: a birthday campaign and the series Pick your zone.',
                 tiles: [
-                    t('pepper-mint', 'post-zone', 229, 285, 'Instagram post: Pick your zone, with arcade machines'),
-                    t('pepper-mint', 'palette', 886, 304, 'Pepper Mint palette of six colours'),
-                    t('pepper-mint', 'reel-frame', 434, 562, 'A child in a VR headset plays at an arcade cabinet', 'Reel: Birthdays'),
-                    t('pepper-mint', 'logo', 433, 304, 'Pepper Mint logo inside its clear space'),
-                    t('pepper-mint', 'series-zones', 887, 304, 'Four posts from the series Pick your zone: VR gaming, soft play, arcade, bowling'),
-                    t('pepper-mint', 'type-text', 433, 628, 'Pepper Mint text typeface specimen with the line Where fun never hits pause'),
-                    t('pepper-mint', 'post-walk-in', 229, 285, 'Instagram post: You walk in Pepper Mint, where are you going?'),
-                    t('pepper-mint', 'logo-grounds', 433, 304, 'Pepper Mint logo on four colour grounds'),
+                    t('pepper-mint', 'reel-frame', 412, 568, 'A child in a VR headset plays at an arcade cabinet', 'Reel: Birthdays'),
+                    t('pepper-mint', 'logo', 305, 220, 'Pepper Mint logo inside its clear space', undefined, mats.arcadeBlack),
+                    t('pepper-mint', 'post-zone', 218, 274, 'Instagram post: Pick your zone, with arcade machines', 'Instagram post', mats.arcadeBlue),
+                    t('pepper-mint', 'palette', 864, 282, 'Pepper Mint palette of six colours'),
+                    t('pepper-mint', 'zone-vr', 158, 201, 'Series post: VR gaming', 'Series: Pick your zone', mats.arcadePink),
+                    t('pepper-mint', 'zone-softplay', 157, 201, 'Series post: soft play', 'Series: Pick your zone', mats.arcadeBlack),
+                    t('pepper-mint', 'zone-arcade', 155, 201, 'Series post: arcade', 'Series: Pick your zone', mats.arcadeBlue),
+                    t('pepper-mint', 'type-text', 411, 546, 'Pepper Mint text typeface specimen with the line Where fun never hits pause'),
+                    t('pepper-mint', 'logo-grounds', 411, 282, 'Pepper Mint logo on four colour grounds'),
+                    t('pepper-mint', 'post-walk-in', 202, 274, 'Instagram post: You walk in Pepper Mint, where are you going?', 'Instagram post', mats.arcadePink),
                 ],
             },
             {
@@ -127,12 +146,12 @@ export const disciplines: Discipline[] = [
                 approach:
                     'A primary logo that holds on four colour grounds, a four-colour palette and two typefaces: Sentient for display, General Sans for text. The calendar for 1 to 15 September 2026 was planned as 10 feed posts and 3 stories.',
                 tiles: [
-                    t('brew-pods', 'cup-mockup', 887, 629, 'Coffee pours into a pale blue paper cup that carries the Brew Pods mark', 'Mark on cup, mockup'),
-                    t('brew-pods', 'logo', 433, 304, 'Brew Pods primary logo on green'),
-                    t('brew-pods', 'palette', 886, 304, 'Brew Pods palette of four colours'),
-                    t('brew-pods', 'logo-grounds', 433, 304, 'Brew Pods logo on four colour grounds'),
-                    t('brew-pods', 'type-display', 434, 304, 'Display typeface: Sentient'),
-                    t('brew-pods', 'type-text', 433, 304, 'Text typeface: General Sans'),
+                    t('brew-pods', 'cup-mockup', 865, 565, 'Coffee pours into a pale blue paper cup that carries the Brew Pods mark', 'Mark on cup, mockup'),
+                    t('brew-pods', 'logo', 246, 228, 'Brew Pods primary logo on green', undefined, mats.brewGreen),
+                    t('brew-pods', 'palette', 864, 282, 'Brew Pods palette of four colours'),
+                    t('brew-pods', 'type-display', 412, 222, 'Display typeface: Sentient', undefined, mats.brewBlue),
+                    t('brew-pods', 'logo-grounds', 411, 282, 'Brew Pods logo on four colour grounds'),
+                    t('brew-pods', 'type-text', 411, 222, 'Text typeface: General Sans', undefined, mats.brewBlue),
                 ],
             },
             {
@@ -144,7 +163,7 @@ export const disciplines: Discipline[] = [
                 tags: ['Social media'],
                 context: 'A content calendar for Ekaya Decors on Instagram.',
                 approach: '15 posts and two profile mockups for the 16 Nov to 2 Dec 2026 calendar, and one reel, published on 18 Nov 2026.',
-                tiles: [{ src: '/work/ekaya/logo.webp', w: 834, h: 507, alt: 'Ekaya Decors logo, white on black' }],
+                tiles: [{ kind: 'image', src: '/work/ekaya/logo.webp', w: 834, h: 507, alt: 'Ekaya Decors logo, white on black' }],
             },
         ],
     },
@@ -165,11 +184,15 @@ export const disciplines: Discipline[] = [
                 approach:
                     'Five content pillars, drawn from the captions: launches, residences, milestones, partners, nation and events. For the 20-year series in January 2026: two anchor reels, four partner reels and one carousel from the evening.',
                 tiles: [
-                    t('omniyat', 'engagement-by-month', 886, 466, 'Bar chart of likes and comments per month, April 2025 to April 2026, peaking at 14,546 in October'),
-                    t('omniyat', 'reel-cover', 433, 467, 'Reel cover of a tower, with the figure 2.74M plays, top reel by engagement, October 2025'),
-                    t('omniyat', 'pillars', 887, 466, 'The five content pillars: Launches, Residences, Milestones, Partners, Nation and events'),
-                    t('omniyat', 'january-calendar', 433, 467, 'Calendar of January 2026 with 13 posts marked: 8 reels and 5 carousels'),
-                    t('omniyat', 'twenty-year-series', 887, 467, 'The 20-year series, January 2026: four partner reels and 1.82M plays on the anniversary reel'),
+                    t('omniyat', 'reel-cover', 343, 294, 'Cover frame of a reel: a tower with curved metal columns', 'Reel cover, Oct 2025'),
+                    { kind: 'list', title: 'Five content pillars', items: [{ name: 'Launches' }, { name: 'Residences' }, { name: 'Milestones' }, { name: 'Partners' }, { name: 'Nation and events' }] },
+                    { kind: 'mix', title: '123 posts by format', parts: [{ n: 79, name: 'carousels' }, { n: 43, name: 'reels' }, { n: 1, name: 'static' }] },
+                    { kind: 'month', title: 'January 2026, 13 posts', days: 31, startsOn: 3, reels: [5, 9, 12, 13, 14, 15, 16, 19], carousels: [7, 8, 17, 27, 29] },
+                    {
+                        kind: 'list',
+                        title: 'The 20-year series, partner reels',
+                        items: [{ name: 'Dorchester Collection' }, { name: 'Gilles & Boissier' }, { name: 'Foster + Partners' }, { name: 'Zaha Hadid Architects' }],
+                    },
                 ],
                 results: [
                     { figure: '123', label: 'posts published', period: year },
@@ -192,6 +215,7 @@ export const disciplines: Discipline[] = [
                 context: 'Avantus describes itself as a full-funnel growth stack, working across India and the UAE.',
                 approach: 'Nine carousels of six slides each. Every cover opens on a two-line hook and names the service or the client it is about.',
                 tiles: [1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => ({
+                    kind: 'image' as const,
                     src: `/work/avantus/cover-${n}.webp`,
                     w: 800,
                     h: 1000,
@@ -218,13 +242,14 @@ export const disciplines: Discipline[] = [
                 tags: ['Production credits', 'Music video'],
                 context: 'Our production arm is Bewafool, led by Shaurya Singh.',
                 approach: 'These are individual credits, released under other banners.',
+                landscape: true,
                 tiles: [
-                    t('music-videos', 'jhaag', 433, 244, 'Still from the music video Jhaag', 'Jhaag, Chaar Diwaari'),
-                    t('music-videos', 'farebi', 434, 244, 'Still from the music video Farebi', 'Farebi, Chaar Diwaari x Raftaar'),
-                    t('music-videos', 'shut-up', 433, 244, 'Still from the music video Shut Up', 'Shut Up, KR$NA'),
-                    t('music-videos', 'love-sex-dhokha', 433, 244, 'Still from the music video Love Sex Dhokha', 'Love Sex Dhokha, Chaar Diwaari'),
-                    t('music-videos', 'thehra', 434, 244, 'Still from the music video Thehra', 'Thehra, Chaar Diwaari'),
-                    t('music-videos', 'je-tu-hundi-naal', 433, 244, 'Still from the music video Je Tu Hundi Naal', 'Je Tu Hundi Naal, Burrah ft. Jizzy'),
+                    t('music-videos', 'jhaag', 429, 229, 'Still from the music video Jhaag', 'Jhaag, Chaar Diwaari'),
+                    t('music-videos', 'farebi', 430, 229, 'Still from the music video Farebi', 'Farebi, Chaar Diwaari x Raftaar'),
+                    t('music-videos', 'shut-up', 429, 168, 'Title frame from the music video Shut Up', 'Shut Up, KR$NA', mats.film),
+                    t('music-videos', 'love-sex-dhokha', 429, 229, 'Still from the music video Love Sex Dhokha', 'Love Sex Dhokha, Chaar Diwaari'),
+                    t('music-videos', 'thehra', 430, 229, 'Still from the music video Thehra', 'Thehra, Chaar Diwaari'),
+                    t('music-videos', 'je-tu-hundi-naal', 429, 229, 'Still from the music video Je Tu Hundi Naal', 'Je Tu Hundi Naal, Burrah ft. Jizzy'),
                 ],
             },
             {
@@ -236,8 +261,8 @@ export const disciplines: Discipline[] = [
                 context: 'A product campaign for the Hunter 350 collaboration, April 2025.',
                 approach: 'Our role: production and post-production.',
                 tiles: [
-                    t('gully-labs', 'campaign', 886, 953, 'A green and yellow sneaker floats over a city street, with the words Keep Hunting', 'Product campaign'),
-                    t('gully-labs', 'launch', 434, 628, 'A white and black sneaker floats over a street crossing', 'Launch creative'),
+                    t('gully-labs', 'campaign', 811, 893, 'A green and yellow sneaker floats over a city street, with the words Keep Hunting', 'Product campaign'),
+                    t('gully-labs', 'launch', 412, 552, 'A white and black sneaker floats over a street crossing', 'Launch creative'),
                 ],
             },
         ],

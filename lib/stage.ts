@@ -13,3 +13,14 @@ export const stage = {
     /** True on the still or pre-rendered hero, where no live rooster exists. */
     heroIsStill: false,
 }
+
+// The rooster's shove: it lands on a media strip and pushes it along.
+type Shove = (dir: 1 | -1) => void
+const shoves = new Map<string, Shove>()
+export function onShove(id: string, fn: Shove) {
+    shoves.set(id, fn)
+    return () => {
+        if (shoves.get(id) === fn) shoves.delete(id)
+    }
+}
+export const shove = (id: string, dir: 1 | -1) => shoves.get(id)?.(dir)

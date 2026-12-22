@@ -15,6 +15,7 @@ export const brand = {
     cream50: '#FFFCF5',
     cream200: '#F2E6CF',
     cream300: '#E8D9BC',
+    cream400: '#D9C7A6',
     grey200: '#D3CDC2',
     grey400: '#8E8A83',
     grey600: '#4F4F4F',
