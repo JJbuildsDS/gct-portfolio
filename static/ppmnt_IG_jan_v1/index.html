@@ -102,6 +102,48 @@
   .tap { position: absolute; top: 70px; bottom: 0; z-index: 2; width: 35%; left: 0; } .tap.n { left: 35%; width: 65%; }
   .sbar { display: flex; align-items: center; gap: 14px; height: 60px; padding: 0 12px; }
   .sbar span { flex: 1; border: 1px solid rgba(255,255,255,.5); border-radius: 22px; padding: 9px 16px; font-size: 14px; color: rgba(255,255,255,.85); }
+  /* feedback */
+  [hidden] { display: none !important; }
+  .fbar { display: flex; align-items: center; gap: 10px; width: calc(100% - 24px); min-height: 48px; margin: 10px 12px 2px; padding: 8px 14px; border-radius: 8px; background: #1A1A1D; color: #fff; font-size: 14px; font-weight: 600; }
+  .fbar .n { margin-left: auto; font-weight: 400; font-size: 13px; color: #C6F135; }
+  .nb { position: absolute; left: 6px; top: 6px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px; background: #D92568; color: #fff; font-size: 12px; font-weight: 600; line-height: 22px; text-align: center; }
+  .row .nb { position: static; margin-left: auto; flex: none; }
+  .tabs button { position: relative; }
+  .tabs .nb { position: absolute; left: calc(50% + 8px); top: 3px; min-width: 18px; height: 18px; line-height: 18px; font-size: 11px; padding: 0 5px; }
+  .chips { display: flex; gap: 8px; padding: 4px 16px 12px; overflow-x: auto; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chips button { flex: none; min-height: 36px; padding: 0 14px; border-radius: 18px; background: var(--btn); font-size: 13px; font-weight: 600; text-align: center; }
+  .chips .on { background: #1A1A1D; color: #fff; }
+  .chips em { font-style: normal; color: #D92568; margin-left: 5px; } .chips .on em { color: #C6F135; }
+  .empty { color: var(--muted); padding: 18px 16px; font-size: 14px; }
+  .sbar button { flex: 1; min-height: 44px; border: 1px solid rgba(255,255,255,.6); border-radius: 22px; padding: 0 16px; font-size: 14px; font-weight: 600; color: #fff; }
+  .sbar button i { font-style: normal; font-weight: 400; color: #C6F135; margin-left: 6px; }
+  .sheet { position: fixed; inset: 0; z-index: 80; background: rgba(0,0,0,.55); display: none; align-items: flex-end; justify-content: center; }
+  .sheet.open { display: flex; }
+  .sh { width: 100%; max-width: 470px; max-height: 88vh; max-height: 88dvh; background: #fff; color: var(--fg); border-radius: 16px 16px 0 0; display: flex; flex-direction: column; }
+  .shh { display: flex; align-items: center; gap: 12px; padding: 14px 8px 10px 16px; }
+  .shh img { width: 44px; height: 56px; object-fit: cover; border-radius: 4px; background: #eee; }
+  .shh b { display: block; font-size: 16px; } .shh small { color: var(--muted); font-size: 13px; }
+  .shh button { margin-left: auto; padding: 12px; }
+  .thread { flex: 1; min-height: 70px; overflow-y: auto; padding: 0 16px 12px; border-top: 1px solid var(--line); }
+  .rd { font-size: 13px; font-weight: 600; padding: 14px 0 6px; }
+  .rd span { font-weight: 400; color: var(--muted); }
+  .nt { padding: 8px 0; font-size: 14px; line-height: 1.45; }
+  .nt p { white-space: pre-line; overflow-wrap: anywhere; }
+  .nt small { color: var(--muted); font-size: 12px; }
+  .nt small button { color: #C01E5A; padding: 6px 8px; margin: -6px 0; }
+  .fix { margin: 4px 0; padding: 10px 12px; border-radius: 8px; background: #EEF9D2; font-size: 14px; line-height: 1.45; }
+  .fix b { display: block; }
+  .form { border-top: 1px solid var(--line); padding: 12px 16px calc(14px + env(safe-area-inset-bottom)); }
+  .form textarea, .form input { width: 100%; font: inherit; font-size: 16px; color: inherit; border: 1px solid #b5b5b5; border-radius: 8px; padding: 10px 12px; background: #fff; }
+  .form textarea { display: block; height: 84px; resize: none; }
+  .form .ln { display: flex; gap: 8px; margin-top: 8px; }
+  .form .ln input { flex: 1; min-width: 0; }
+  .form .go { flex: none; min-height: 44px; padding: 0 20px; border-radius: 8px; background: #D92568; color: #fff; font-weight: 600; text-align: center; }
+  .form .go:disabled { opacity: .45; cursor: default; }
+  .form label.at { display: flex; align-items: center; gap: 8px; min-height: 36px; font-size: 13px; color: #444; }
+  .form label.at input { width: 18px; height: 18px; accent-color: #D92568; }
+  .msg { font-size: 13px; color: #C01E5A; padding-top: 8px; } .msg:empty { display: none; }
   button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 </style>
 </head>
@@ -126,6 +168,7 @@
   <div class="tabs">
     <button class="on" id="tGrid" aria-label="Grid"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg></button>
     <button id="tList" aria-label="Planned dates"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M7 13h3M7 17h3M14 13h3"/></svg></button>
+    <button id="tFb" aria-label="All feedback"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 4h16v12H10l-5 4v-4H4z"/><path d="M8 8.5h8M8 12h5"/></svg><span class="nb" id="tabn" hidden></span></button>
   </div>
   <div class="gridwrap" id="gridwrap"><div class="grid" id="grid"></div></div>
   <div class="sched" id="sched">
@@ -133,7 +176,13 @@
     <p class="sub">One post and one matching story on each date. Tap a row to open the post. Rows marked Ad carry the big booking call to action.</p>
     <div id="rows"></div>
   </div>
-  <p class="foot">Tap the profile photo or a date circle to play the stories.<br>Tap any post to play it. Carousels swipe sideways.<br>The calendar icon lists every post with its date and time.<br>Captions are drafts.</p>
+  <div class="sched" id="fbl">
+    <h2>All feedback</h2>
+    <p class="sub">Tap a note to open that slide or story.</p>
+    <div class="chips" id="fchips"></div>
+    <div id="frows"></div>
+  </div>
+  <p class="foot">To leave a note, open any post or story and tap Give feedback.<br>Tap the profile photo or a date circle to play the stories.<br>Tap any post to play it. Carousels swipe sideways.<br>The calendar icon lists every post with its date and time.<br>Captions are drafts.</p>
 </div>
 
 <div class="feed" id="feed"><div class="col" id="col">
@@ -151,15 +200,33 @@
     <video id="sv" muted playsinline preload="auto"></video>
     <button class="tap" id="sp" aria-label="Previous story"></button><button class="tap n" id="sn" aria-label="Next story"></button>
   </div>
-  <div class="sbar"><span>Send message</span><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20s-7-4.4-9-8.6C1.6 8.2 3.6 5 6.8 5c2 0 3.3 1.1 5.2 3 1.9-1.9 3.2-3 5.2-3 3.2 0 5.2 3.2 3.8 6.4C19 15.6 12 20 12 20Z"/></svg><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg></div>
+  <div class="sbar"><button id="sfb"></button><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20s-7-4.4-9-8.6C1.6 8.2 3.6 5 6.8 5c2 0 3.3 1.1 5.2 3 1.9-1.9 3.2-3 5.2-3 3.2 0 5.2 3.2 3.8 6.4C19 15.6 12 20 12 20Z"/></svg><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg></div>
+</div></div>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Feedback"><div class="sh">
+  <div class="shh"><img id="shi" alt=""><div><b id="sht"></b><small id="shs"></small></div><button id="shx" aria-label="Close feedback"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+  <div class="chips" id="shc"></div>
+  <div class="thread" id="thread" aria-live="polite"></div>
+  <form class="form" id="form">
+    <textarea id="ftext" maxlength="2000" aria-label="Your feedback"></textarea>
+    <label class="at" id="fatl"><input type="checkbox" id="fat"><span id="fatt"></span></label>
+    <div class="ln"><input id="fname" maxlength="40" placeholder="Your name" aria-label="Your name" autocomplete="given-name"><button class="go" id="fgo">Send</button></div>
+    <p class="msg" id="fmsg" role="status"></p>
+  </form>
 </div></div>
 
 <script>
+// Updated items. Add an entry per new version: '0105_post_slide3': [{ v: 2, d: '23 Dec', note: 'What changed', f: '0105_post_slide3_v2' }]
+// f is the new file name in v/ and p/ (leave it out if only the caption changed). Notes left on older versions then show as updated.
+const REV = {};
 const PLAN = [{"t": "2026-12-24 12:30", "title": "Christmas Eve lights", "cap": "Kavi Nagar mein aaj sabse zyada lights kahan hain, ye bachchon se pooch lo, unko arcade ka raasta yaad hai. 🎄\nAap kis ke saath aa rahe ho?\n\nWhatsApp: 99105 95711\nPeppermint, Hotel Tushar Elegant, Kavi Nagar, Ghaziabad\n\n#Peppermint #Ghaziabad #ChristmasEve", "s": ["1224_post"], "st": "1224_story", "ad": false}, {"t": "2026-12-25 10:00", "title": "Player 2", "cap": "Merry Christmas! ❤️\nRace toh akele bhi jeet sakte ho, lekin chidhane ke liye saath wali seat pe koi chahiye na.\nApne Player 2 ko bhejo.\n\nWhatsApp: 99105 95711\nPeppermint, Hotel Tushar Elegant, Kavi Nagar, Ghaziabad\n\n#Peppermint #Ghaziabad #MerryChristmas", "s": ["1225_post"], "st": "1225_story", "ad": false}, {"t": "2026-12-26 11:30", "title": "Guess the game", "cap": "Pehla easy hai, doosra theek hai, aur teesre mein thoda zoom karke dekhna padega.\nBina last slide dekhe score comment karo: __/3\n\nWhatsApp: 99105 95711\nPeppermint, Hotel Tushar Elegant, Kavi Nagar, Ghaziabad\n\n#Peppermint #Ghaziabad #GuessTheGame", "s": ["1226_post_slide1", "1226_post_slide2", "1226_post_slide3", "1226_post_slide4"], "st": "1226_story", "ad": false}, {"t": "2026-12-27 11:30", "title": "Bade vs bachche", "cap": "Ghar mein toh bade hi jeette hain, kyunki rules bhi wahi banate hain. Bowling lane pe? 🎳\nApni team comment karo.\n\nWhatsApp: 99105 95711\nPeppermint, Hotel Tushar Elegant, Kavi Nagar, Ghaziabad\n\n#Peppermint #Ghaziabad #Bowling", "s": ["1227_post"], "st": "1227_story", "ad": false}, {"t": "2026-12-28 19:30", "title": "Iss birthday, game mode on!", "cap": "Bowling, arcade, VR aur soft play, bachche khelte rahenge aur party hum sambhal lenge. 🎮\nParty book karein.\n\nWhatsApp: 99105 95711\nPeppermint, Hotel Tushar Elegant, Kavi Nagar, Ghaziabad\n\n#Peppermint #Ghaziabad #BirthdayPartyGhaziabad", "s": ["1228_post"], "st": "1228_story", "ad": true}, {"t": "2026-12-29 19:30", "title": "Birthday in 4 steps", "cap": "Date pakki karo, dost bulao, khoob khelo, cake kaato. Bas.\nBirthday paas hai toh ye post save kar lo.\n\nWhatsApp: 99105 95711\nPeppermint, Hotel Tushar Elegant, Kavi Nagar, Ghaziabad\n\n#Peppermint #Ghaziabad #BirthdayPartyGhaziabad", "s": ["1229_post_slide1", "1229_post_slide2", "1229_post_slide3", "1229_post_slide4", "1229_post_slide5"], "st": "1229_story", "ad": true}, {"t": "2026-12-30 19:30", "title": "Chhota player", "cap": "Hammer se thoda hi bada hai, lekin machine ko chhodne ka koi mood nahi. 🔨\nAapke ghar ka sabse chhota player kaun hai?\n\nWhatsApp: 99105 95711\nPeppermint, Hotel Tushar Elegant, Kavi Nagar, Ghaziabad\n\n#Peppermint #Ghaziabad #ToddlerFun", "s": ["1230_post"], "st": "1230_story", "ad": false}, {"t": "2026-12-31 12:30", "title": "Same log, naya saal", "cap": "Naye saal mein sab kuch badalna zaroori nahi hai, kuch log har saal same hi chahiye. ❤️\nUnko ye bhej do.\n\nWhatsApp: 99105 95711\nPeppermint, Hotel Tushar Elegant, Kavi Nagar, Ghaziabad\n\n#Peppermint #Ghaziabad #NewYearsEve", "s": ["1231_post"], "st": "1231_story", "ad": false}, {"t": "2027-01-01 11:30", "title": "Naya level", "cap": "Happy New Year, Ghaziabad! 🎉\nResolution baad mein dekhenge, pehle ye batao ki 2027 ki pehli race kaun jeetega.\n\nWhatsApp: 99105 95711\nPeppermint, Hotel Tushar Elegant, Kavi Nagar, Ghaziabad\n\n#Peppermint #Ghaziabad #HappyNewYear2027", "s": ["0101_post"], "st": "0101_story", "ad": false}, {"t": "2027-01-02 11:30", "title": "Chhutti ka plan", "cap": "Winter chhutti ka woh din aa gaya jab bachche subah 9 baje se bore ho chuke hain?\nSoft play, arcade, bowling aur VR ek hi jagah hain. WhatsApp karo.\n\nWhatsApp: 99105 95711\nPeppermint, Hotel Tushar Elegant, Kavi Nagar, Ghaziabad\n\n#Peppermint #Ghaziabad #WinterBreak", "s": ["0102_post"], "st": "0102_story", "ad": true}, {"t": "2027-01-03 11:30", "title": "Rate the games", "cap": "Char games. Aapko bas number dena hai, 1 se 10.\nBachchon se poochoge toh sab ko 10 milega, isliye thoda soch ke.\n\nWhatsApp: 99105 95711\nPeppermint, Hotel Tushar Elegant, Kavi Nagar, Ghaziabad\n\n#Peppermint #Ghaziabad #ArcadeGames", "s": ["0103_post_slide1", "0103_post_slide2", "0103_post_slide3", "0103_post_slide4"], "st": "0103_story", "ad": false}, {"t": "2027-01-04 19:30", "title": "January birthday", "cap": "January mein birthday hai? Date aur guest count WhatsApp kar do, baaki baat wahin ho jayegi.\n\nWhatsApp: 99105 95711\nPeppermint, Hotel Tushar Elegant, Kavi Nagar, Ghaziabad\n\n#Peppermint #Ghaziabad #BirthdayPartyGhaziabad", "s": ["0104_post"], "st": "0104_story", "ad": true}, {"t": "2027-01-05 19:30", "title": "5 indoor plans", "cap": "Bahar dhund hai, park band jaisa hi hai, aur ghar mein sofa ab trampoline ban chuka hai. Ye rahe 5 indoor plans.\nWeekend ke liye save karo.\n\nWhatsApp: 99105 95711\nPeppermint, Hotel Tushar Elegant, Kavi Nagar, Ghaziabad\n\n#Peppermint #Ghaziabad #IndoorFun", "s": ["0105_post_slide1", "0105_post_slide2", "0105_post_slide3", "0105_post_slide4", "0105_post_slide5", "0105_post_slide6"], "st": "0105_story", "ad": false}, {"t": "2027-01-06 19:30", "title": "Bas ek last time", "cap": "\"Bas ek last time.\" 😄\nPichli baar ye line sunne ke baad kitni slides aur hui thi?\n\nWhatsApp: 99105 95711\nPeppermint, Hotel Tushar Elegant, Kavi Nagar, Ghaziabad\n\n#Peppermint #Ghaziabad #MomLife", "s": ["0106_post"], "st": "0106_story", "ad": false}, {"t": "2027-01-07 19:30", "title": "Cake baad mein", "cap": "Birthday pe cake sabse important hota hai, ye sirf bade sochte hain. Bachche seedha game pe jaate hain. 🎂\nParty book karein.\n\nWhatsApp: 99105 95711\nPeppermint, Hotel Tushar Elegant, Kavi Nagar, Ghaziabad\n\n#Peppermint #Ghaziabad #BirthdayPartyGhaziabad", "s": ["0107_post"], "st": "0107_story", "ad": true}, {"t": "2027-01-08 18:00", "title": "Mummy free", "cap": "Bachche ball pit mein hain, toh ye woh time hai jab aap dost ke saath poori baat, shuru se end tak, kar sakte ho.\nUs mummy ko bhejo jisko break chahiye.\n\nWhatsApp: 99105 95711\nPeppermint, Hotel Tushar Elegant, Kavi Nagar, Ghaziabad\n\n#Peppermint #Ghaziabad #MomLife", "s": ["0108_post"], "st": "0108_story", "ad": false}, {"t": "2027-01-09 11:30", "title": "Bubbles", "cap": "Charger ki zaroorat nahi, bas thodi si phoonk. 🫧\nIs weekend kis ke saath aa rahe ho?\n\nWhatsApp: 99105 95711\nPeppermint, Hotel Tushar Elegant, Kavi Nagar, Ghaziabad\n\n#Peppermint #Ghaziabad #ScreenFree", "s": ["0109_post"], "st": "0109_story", "ad": false}, {"t": "2027-01-10 11:30", "title": "Next birthday", "cap": "Ghar mein next birthday kiska hai? Jiska bhi hai, usko abhi se pata hai ki kaunsa game pehle khelna hai.\nDate humein WhatsApp karo.\n\nWhatsApp: 99105 95711\nPeppermint, Hotel Tushar Elegant, Kavi Nagar, Ghaziabad\n\n#Peppermint #Ghaziabad #BirthdayPartyGhaziabad", "s": ["0110_post"], "st": "0110_story", "ad": true}, {"t": "2027-01-11 19:30", "title": "Monday strike", "cap": "Monday ka koi ilaaj nahi hai, par pins girne ki awaaz se thoda farak padta hai. 🎳\nAapka best score?\n\nWhatsApp: 99105 95711\nPeppermint, Hotel Tushar Elegant, Kavi Nagar, Ghaziabad\n\n#Peppermint #Ghaziabad #MondayMood", "s": ["0111_post"], "st": "0111_story", "ad": false}, {"t": "2027-01-12 19:30", "title": "Lohri cousins", "cap": "Raat ko sab bonfire pe honge, toh din mein cousins ka hisaab yahan barabar kar lo.\nFamily group mein bhej do.\n\nWhatsApp: 99105 95711\nPeppermint, Hotel Tushar Elegant, Kavi Nagar, Ghaziabad\n\n#Peppermint #Ghaziabad #Lohri", "s": ["0112_post"], "st": "0112_story", "ad": false}, {"t": "2027-01-13 19:30", "title": "Happy Lohri", "cap": "Happy Lohri!\nHar family mein ek speedy, ek shaant, ek serious aur ek shararti cousin hota hai. Tum kaunse ho?\n\nWhatsApp: 99105 95711\nPeppermint, Hotel Tushar Elegant, Kavi Nagar, Ghaziabad\n\n#Peppermint #Ghaziabad #HappyLohri", "s": ["0113_post"], "st": "0113_story", "ad": false}, {"t": "2027-01-14 19:30", "title": "Games ready", "cap": "Bowling, arcade, VR, soft play, sab ready hai aur humein sirf ek cheez nahi pata. Birthday ki date.\nWhatsApp kar do.\n\nWhatsApp: 99105 95711\nPeppermint, Hotel Tushar Elegant, Kavi Nagar, Ghaziabad\n\n#Peppermint #Ghaziabad #BirthdayPartyGhaziabad", "s": ["0114_post"], "st": "0114_story", "ad": true}, {"t": "2027-01-15 18:00", "title": "Chhote ho ya bade", "cap": "Ek ko ball pit chahiye, ek ko VR, aur papa ko bas ek baar strike maarni hai. Sab ho jayega.\nNext visit ke liye save karo.\n\nWhatsApp: 99105 95711\nPeppermint, Hotel Tushar Elegant, Kavi Nagar, Ghaziabad\n\n#Peppermint #Ghaziabad #FamilyFun", "s": ["0115_post_slide1", "0115_post_slide2", "0115_post_slide3", "0115_post_slide4", "0115_post_slide5"], "st": "0115_story", "ad": false}, {"t": "2027-01-16 11:30", "title": "Kiski list", "cap": "Mummy ki list mein homework hai. Bachche ki list mein ek aur game, uske baad ek aur, aur phir pakka last wala. 😄\nIs weekend kiski chalegi?\n\nWhatsApp: 99105 95711\nPeppermint, Hotel Tushar Elegant, Kavi Nagar, Ghaziabad\n\n#Peppermint #Ghaziabad #WeekendFun", "s": ["0116_post"], "st": "0116_story", "ad": false}, {"t": "2027-01-17 11:30", "title": "Headset on", "cap": "Headset lagate hi aawaz dena band, kyunki ab woh Ghaziabad mein nahi hain. 🥽\nAap VR mein pehle kya try karoge?\n\nWhatsApp: 99105 95711\nPeppermint, Hotel Tushar Elegant, Kavi Nagar, Ghaziabad\n\n#Peppermint #Ghaziabad #VRGames", "s": ["0117_post"], "st": "0117_story", "ad": false}, {"t": "2027-01-18 19:30", "title": "Saare dost", "cap": "School wale, society wale, cousins. Sabko ek hi din bulao aur ghar ka sofa bacha lo. 😄\nGuest count WhatsApp karo.\n\nWhatsApp: 99105 95711\nPeppermint, Hotel Tushar Elegant, Kavi Nagar, Ghaziabad\n\n#Peppermint #Ghaziabad #BirthdayPartyGhaziabad", "s": ["0118_post"], "st": "0118_story", "ad": true}, {"t": "2027-01-19 19:30", "title": "Mummy bhi player", "cap": "Bachche ko lagta hai arcade uski duniya hai, lekin Pac-Man mummy ke zamaane ka hai. 🕹️\nMummy ko challenge bhejo.\n\nWhatsApp: 99105 95711\nPeppermint, Hotel Tushar Elegant, Kavi Nagar, Ghaziabad\n\n#Peppermint #Ghaziabad #MomAndSon", "s": ["0119_post"], "st": "0119_story", "ad": false}, {"t": "2027-01-20 19:30", "title": "Agli workshop", "cap": "Cupcakes ban chuke hain aur khaaye bhi ja chuke hain. 🧁\nAgli workshop mein bachche kya seekhein, comment mein batao.\n\nWhatsApp: 99105 95711\nPeppermint, Hotel Tushar Elegant, Kavi Nagar, Ghaziabad\n\n#Peppermint #Ghaziabad #KidsWorkshop", "s": ["0120_post"], "st": "0120_story", "ad": false}, {"t": "2027-01-21 19:30", "title": "Slide speed", "cap": "Upar jaane mein time lagta hai, neeche aane mein bas ek cheekh. 🛝\nAapka bachcha ek din mein kitni baar jaata hai?\n\nWhatsApp: 99105 95711\nPeppermint, Hotel Tushar Elegant, Kavi Nagar, Ghaziabad\n\n#Peppermint #Ghaziabad #SoftPlay", "s": ["0121_post"], "st": "0121_story", "ad": false}, {"t": "2027-01-22 18:00", "title": "Weekend aa gaya", "cap": "Friday shaam ka sabse mushkil sawaal hai ki weekend pe bachchon ko kahan le jaayein. Ho gaya solve.\nWhatsApp karo.\n\nWhatsApp: 99105 95711\nPeppermint, Hotel Tushar Elegant, Kavi Nagar, Ghaziabad\n\n#Peppermint #Ghaziabad #WeekendPlans", "s": ["0122_post"], "st": "0122_story", "ad": true}, {"t": "2027-01-23 11:30", "title": "Dost wahi", "cap": "Akele girne mein chot lagti hai, dost ke saath girne mein sirf hansi aati hai. ❤️\nApne wale ko bhejo.\n\nWhatsApp: 99105 95711\nPeppermint, Hotel Tushar Elegant, Kavi Nagar, Ghaziabad\n\n#Peppermint #Ghaziabad #BestFriends", "s": ["0123_post"], "st": "0123_story", "ad": false}, {"t": "2027-01-24 11:30", "title": "Aap chain mein", "cap": "Apne bachche ki party mein aakhri baar aap kab baithe the? Wahi toh.\nBachche game mein, aap doston ke saath. Party book karein.\n\nWhatsApp: 99105 95711\nPeppermint, Hotel Tushar Elegant, Kavi Nagar, Ghaziabad\n\n#Peppermint #Ghaziabad #BirthdayPartyGhaziabad", "s": ["0124_post"], "st": "0124_story", "ad": true}, {"t": "2027-01-25 19:30", "title": "Monday ka gussa", "cap": "Email ka jawab dene se pehle ek round. 🔨\nIs hafte kisko iski sabse zyada zaroorat hai?\n\nWhatsApp: 99105 95711\nPeppermint, Hotel Tushar Elegant, Kavi Nagar, Ghaziabad\n\n#Peppermint #Ghaziabad #MondayMood", "s": ["0125_post"], "st": "0125_story", "ad": false}, {"t": "2027-01-26 19:30", "title": "Republic Day", "cap": "Happy Republic Day! 🇮🇳\nParade dekh li, jalebi kha li, ab poori family ke paas poora din pada hai.\n\nWhatsApp: 99105 95711\nPeppermint, Hotel Tushar Elegant, Kavi Nagar, Ghaziabad\n\n#Peppermint #Ghaziabad #RepublicDay", "s": ["0126_post"], "st": "0126_story", "ad": false}, {"t": "2027-01-27 19:30", "title": "Balls gin lo", "cap": "Ginti shuru karo, par beech mein koi na koi ball phenk dega aur phir se shuru karna padega. 🟡\nAapka guess kya hai?\n\nWhatsApp: 99105 95711\nPeppermint, Hotel Tushar Elegant, Kavi Nagar, Ghaziabad\n\n#Peppermint #Ghaziabad #ToddlerFun", "s": ["0127_post"], "st": "0127_story", "ad": false}, {"t": "2027-01-28 19:30", "title": "February birthday", "cap": "February ka birthday January mein hi plan ho jaaye toh aap last week mein aaram se baith sakte ho.\nDate WhatsApp karo.\n\nWhatsApp: 99105 95711\nPeppermint, Hotel Tushar Elegant, Kavi Nagar, Ghaziabad\n\n#Peppermint #Ghaziabad #BirthdayPartyGhaziabad", "s": ["0128_post"], "st": "0128_story", "ad": true}, {"t": "2027-01-29 18:00", "title": "Golgappe challenge", "cap": "Rule simple hai: haarne wala golgappe khilayega, aur \"steering kharab tha\" nahi chalega. 🏎️\nKisko challenge kar rahe ho?\n\nWhatsApp: 99105 95711\nPeppermint, Hotel Tushar Elegant, Kavi Nagar, Ghaziabad\n\n#Peppermint #Ghaziabad #ArcadeGames", "s": ["0129_post"], "st": "0129_story", "ad": false}, {"t": "2027-01-30 11:30", "title": "Paanch minute", "cap": "\"Paanch minute aur\" ka matlab har ghar mein alag hota hai. 😄\nAapke yahan asli mein kitne minute hote hain?\n\nWhatsApp: 99105 95711\nPeppermint, Hotel Tushar Elegant, Kavi Nagar, Ghaziabad\n\n#Peppermint #Ghaziabad #MomLife", "s": ["0130_post"], "st": "0130_story", "ad": false}, {"t": "2027-01-31 11:30", "title": "Iss saal ki party", "cap": "Iss saal ghar mein jiska bhi birthday hai, uski party ka address pakka kar lete hain.\nMahina aur guest count WhatsApp karo.\n\nWhatsApp: 99105 95711\nPeppermint, Hotel Tushar Elegant, Kavi Nagar, Ghaziabad\n\n#Peppermint #Ghaziabad #BirthdayPartyGhaziabad", "s": ["0131_post"], "st": "0131_story", "ad": true}];
 // Instagram shows newest first.
 const POSTS = PLAN.slice().reverse();
 const base = '/ppmnt_IG_jan_v1';
-const vid = k => `${base}/v/${k}.mp4`, pic = k => `${base}/p/${k}.webp`;
+const revs = k => REV[k] || [];
+const ver = k => revs(k).reduce((m, x) => Math.max(m, x.v), 1);
+const file = k => revs(k).filter(x => x.f).sort((a, b) => b.v - a.v)[0]?.f || k;
+const vid = k => `${base}/v/${file(k)}.mp4`, pic = k => `${base}/p/${file(k)}.webp`;
 const when = t => new Date(t.replace(' ', 'T') + ':00+05:30');
 const fDay = d => d.toLocaleDateString('en-GB', { timeZone: 'Asia/Kolkata', weekday: 'short', day: 'numeric', month: 'short' });
 const fTime = d => d.toLocaleTimeString('en-GB', { timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit', hour12: true }).replace(' ', '\u00a0');
@@ -177,13 +244,13 @@ const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
 document.getElementById('grid').innerHTML = POSTS.map((p, i) => {
   const d = when(p.t);
-  return `<button class="tile" data-i="${i}" aria-label="Open ${esc(p.title)}"><img src="${pic(p.s[0])}" alt="" loading="${i < 9 ? 'eager' : 'lazy'}">${p.s.length > 1 ? multi : reel}</button>`;
+  return `<button class="tile" data-i="${i}" aria-label="Open ${esc(p.title)}"><img src="${pic(p.s[0])}" alt="" loading="${i < 9 ? 'eager' : 'lazy'}">${p.s.length > 1 ? multi : reel}<span class="nb" data-nb="${PLAN.indexOf(p)}" hidden></span></button>`;
 }).join('');
 
 document.getElementById('rows').innerHTML = PLAN.map(p => {
   const d = when(p.t), i = POSTS.indexOf(p);
   const kind = (p.s.length > 1 ? `Carousel, ${p.s.length} slides` : 'Motion post') + ' + story' + (p.ad ? ' · Ad' : '');
-  return `<button class="row" data-i="${i}"><img src="${pic(p.s[0])}" alt="" loading="lazy"><span class="w"><b>${fDay(d)}</b>${fTime(d)}</span><span class="ti">${esc(p.title)}<span>${kind}</span></span></button>`;
+  return `<button class="row" data-i="${i}"><img src="${pic(p.s[0])}" alt="" loading="lazy"><span class="w"><b>${fDay(d)}</b>${fTime(d)}</span><span class="ti">${esc(p.title)}<span>${kind}</span></span><span class="nb" data-nb="${PLAN.indexOf(p)}" hidden></span></button>`;
 }).join('');
 
 const postsEl = document.getElementById('posts');
@@ -201,6 +268,7 @@ postsEl.innerHTML = POSTS.map((p, i) => {
     <div class="acts">${heart}${chat}${send}<span class="sp"></span>${n > 1 ? `<div class="dots">${'<i></i>'.repeat(n)}</div>` : ''}${save}</div>
     <p class="cap"><b>peppermintghaziabad</b>${esc(p.cap)}</p>
     <p class="when">Planned for ${fDay(d)}, ${fTime(d)}</p>
+    <button class="fbar" data-fb="${i}"><span class="l"></span><span class="n"></span></button>
     <button class="pair" data-story="${PLAN.indexOf(p)}"><img src="${pic(p.st)}" alt="" loading="lazy"><span><b>Watch the matching story</b>${fDay(d)}</span></button>
   </article>`;
 }).join('');
@@ -235,7 +303,7 @@ postsEl.querySelectorAll('.post').forEach(post => {
   let ct; const flash = () => { count.classList.add('show'); clearTimeout(ct); ct = setTimeout(() => count.classList.remove('show'), 1400); };
   const update = () => {
     const w = track.clientWidth; const i = w ? Math.round(track.scrollLeft / w) : 0;
-    if (i !== cur(post)) { state.set(post, i); flash(); if (visible.has(post)) playIn(post, true); }
+    if (i !== cur(post)) { state.set(post, i); flash(); paintBar(post); if (visible.has(post)) playIn(post, true); }
     count.textContent = `${i + 1}/${n}`;
     dots.forEach((d, k) => d.classList.toggle('on', k === i));
     l.hidden = i === 0; r.hidden = i === n - 1;
@@ -269,7 +337,7 @@ function tick() { if (sv.duration) fill.style.width = `${100 * sv.currentTime / 
 function show(i) {
   if (i >= PLAN.length) return closeS();
   si = Math.max(0, i); const p = PLAN[si];
-  fill.style.width = '0';
+  fill.style.width = '0'; paintStory();
   document.getElementById('sday').textContent = `${fShort(when(p.t))} · ${si + 1} of ${PLAN.length}`;
   sv.poster = pic(p.st); sv.src = vid(p.st); const pr = sv.play(); if (pr) pr.catch(() => {});
 }
@@ -289,15 +357,152 @@ document.getElementById('sx').addEventListener('click', closeS);
 document.getElementById('ava').addEventListener('click', () => openS(0));
 document.querySelectorAll('[data-story]').forEach(b => b.addEventListener('click', () => openS(+b.dataset.story)));
 document.addEventListener('keydown', e => {
+  if (sheet.classList.contains('open')) { if (e.key === 'Escape') closeF(); return; }
   const s = sEl.classList.contains('open');
   if (e.key === 'Escape') s ? closeS() : close();
   if (s && e.key === 'ArrowRight') show(si + 1);
   if (s && e.key === 'ArrowLeft') show(si - 1);
 });
 
-const tG = document.getElementById('tGrid'), tL = document.getElementById('tList');
-tG.addEventListener('click', () => { tG.classList.add('on'); tL.classList.remove('on'); document.getElementById('gridwrap').classList.remove('off'); document.getElementById('sched').classList.remove('on'); });
-tL.addEventListener('click', () => { tL.classList.add('on'); tG.classList.remove('on'); document.getElementById('gridwrap').classList.add('off'); document.getElementById('sched').classList.add('on'); });
+const TABS = [['tGrid', 'gridwrap'], ['tList', 'sched'], ['tFb', 'fbl']];
+TABS.forEach(([t]) => document.getElementById(t).addEventListener('click', () => TABS.forEach(([b, w]) => {
+  document.getElementById(b).classList.toggle('on', b === t);
+  document.getElementById(w).classList.toggle(w === 'gridwrap' ? 'off' : 'on', w === 'gridwrap' ? b !== t : b === t);
+})));
+
+// Feedback. One thread per slide, story and caption; a round is the version the note was left on.
+const BOARD = 'ppmnt_IG_jan_v1', $ = id => document.getElementById(id), sheet = $('sheet');
+let NOTES = [], online = null, target = null, atTime = null, wasPlaying = null, filter = 'open';
+const drafts = {};
+const ls = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
+const mine = (() => { try { return JSON.parse(ls.get('gct_fb_mine')) || {}; } catch { return {}; } })();
+const capKey = p => p.st.replace('_story', '_caption');
+const keysOf = p => [...p.s, capKey(p), p.st];
+const planOf = k => PLAN.find(p => p.st.slice(0, 4) === k.slice(0, 4));
+const label = k => {
+  if (k.endsWith('_story')) return 'Story';
+  if (k.endsWith('_caption')) return 'Caption';
+  const m = k.match(/slide(\d+)$/); return m ? `Slide ${m[1]}` : 'Post';
+};
+const isOpen = n => n.v >= ver(n.key);
+const openOn = k => NOTES.filter(n => n.key === k && isOpen(n)).length;
+const notesTxt = n => n ? `${n} ${n === 1 ? 'note' : 'notes'}` : '';
+const clock = s => `0:${String(Math.floor(s)).padStart(2, '0')}`;
+const fWhen = t => { const d = new Date(t); return `${fShort(d)}, ${fTime(d)}`; };
+
+function paintBar(post) {
+  const p = POSTS[+post.dataset.i], k = p.s[cur(post)], b = post.querySelector('.fbar');
+  b.querySelector('.l').textContent = p.s.length > 1 ? `Give feedback on slide ${cur(post) + 1}` : 'Give feedback on this post';
+  b.querySelector('.n').textContent = notesTxt(openOn(k) + openOn(capKey(p)));
+}
+function paintStory() {
+  const c = notesTxt(openOn(PLAN[si].st));
+  $('sfb').innerHTML = `Give feedback on this story${c ? `<i>${c}</i>` : ''}`;
+}
+function paint() {
+  document.querySelectorAll('[data-nb]').forEach(el => {
+    const c = keysOf(PLAN[+el.dataset.nb]).reduce((s, k) => s + openOn(k), 0);
+    el.textContent = c; el.hidden = !c; el.setAttribute('aria-label', `${c} open notes`);
+  });
+  const open = NOTES.filter(isOpen).length;
+  $('tabn').textContent = open; $('tabn').hidden = !open;
+  postsEl.querySelectorAll('.post').forEach(paintBar); paintStory();
+  $('fchips').innerHTML = [['open', 'To do', open], ['done', 'Updated', NOTES.length - open]].map(([f, l, c]) => `<button data-f="${f}" class="${f === filter ? 'on' : ''}">${l}<em>${c}</em></button>`).join('');
+  const list = NOTES.filter(n => isOpen(n) === (filter === 'open')).sort((a, b) => PLAN.indexOf(planOf(a.key)) - PLAN.indexOf(planOf(b.key)) || a.t - b.t);
+  $('frows').innerHTML = list.length ? list.map(n => {
+    const p = planOf(n.key); if (!p) return '';
+    return `<button class="row" data-note="${esc(n.key)}"><img src="${pic(n.key.endsWith('_caption') ? p.s[0] : n.key)}" alt="" loading="lazy"><span class="w"><b>${fDay(when(p.t))}</b>${label(n.key)}</span><span class="ti">${esc(n.text)}<span>${esc(n.name)}, round ${n.v}</span></span></button>`;
+  }).join('') : `<p class="empty">${online === false ? 'Feedback could not be loaded. Refresh the page to try again.' : filter === 'open' ? 'No open notes.' : 'Nothing has been updated yet.'}</p>`;
+  if (target) paintSheet();
+}
+function paintSheet() {
+  const p = planOf(target), v = ver(target), story = target.endsWith('_story');
+  $('shi').src = pic(target.endsWith('_caption') ? p.s[0] : target);
+  $('sht').textContent = p.title;
+  $('shs').textContent = `${fDay(when(p.t))}, round ${v}`;
+  $('shc').innerHTML = keysOf(p).map(k => `<button type="button" data-k="${k}" class="${k === target ? 'on' : ''}" aria-pressed="${k === target}">${label(k)}${openOn(k) ? `<em>${openOn(k)}</em>` : ''}</button>`).join('');
+  let out = '';
+  for (let r = 1; r <= v; r++) {
+    const rev = revs(target).find(x => x.v === r), ns = NOTES.filter(n => n.key === target && Math.min(n.v, v) === r);
+    if (rev) out += `<div class="fix"><b>Updated ${esc(rev.d)}</b>${esc(rev.note)}</div>`;
+    if (ns.length || (v > 1)) out += `<p class="rd">Round ${r} <span>${r < v ? 'updated' : ns.length ? 'to do' : 'no notes yet'}</span></p>`;
+    out += ns.map(n => `<div class="nt"><p>${esc(n.text)}</p><small>${esc(n.name)}, ${fWhen(n.t)}${n.at != null ? `, at ${clock(n.at)} in the video` : ''}${mine[n.id] && r === v ? `<button type="button" data-del="${esc(n.id)}">Delete</button>` : ''}</small></div>`).join('');
+  }
+  $('thread').innerHTML = out || `<p class="empty" style="padding-left:0">No notes on this yet.</p>`;
+  $('ftext').placeholder = `What should change on ${{ Story: 'this story', Caption: 'the caption', Post: 'this post' }[label(target)] || label(target).toLowerCase()}?`;
+  $('fatl').hidden = atTime == null || atTime.k !== target;
+  if (atTime) $('fatt').textContent = `About this moment, ${clock(atTime.s)} in the video`;
+}
+function pick(k) {
+  if (target) drafts[target] = $('ftext').value;
+  target = k; $('ftext').value = drafts[k] || ''; $('fmsg').textContent = ''; $('fat').checked = false;
+  paintSheet(); $('thread').scrollTop = 1e6; ready();
+}
+function openF(k, v) {
+  wasPlaying = v && !v.paused ? v : null;
+  atTime = v && v.duration ? { k, s: v.currentTime % v.duration } : null;
+  if (v) v.pause();
+  $('fname').value = $('fname').value || ls.get('gct_fb_name') || '';
+  sheet.classList.add('open'); document.body.style.overflow = 'hidden'; pick(k); refresh();
+}
+function closeF() {
+  drafts[target] = $('ftext').value; target = null; sheet.classList.remove('open');
+  if (wasPlaying) { const pr = wasPlaying.play(); if (pr) pr.catch(() => {}); }
+  if (!feed.classList.contains('open') && !sEl.classList.contains('open')) document.body.style.overflow = '';
+}
+let sending = false;
+const ready = () => { $('fgo').disabled = sending || !$('ftext').value.trim() || !$('fname').value.trim(); };
+async function api(method, body) {
+  const r = await fetch(`/api/feedback${method === 'GET' ? `?board=${BOARD}` : ''}`, method === 'GET' ? { cache: 'no-store' } : { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ board: BOARD, ...body }) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || 'failed');
+  return j;
+}
+const why = e => ({ not_connected: 'Feedback storage is not connected yet, so this note was not saved.', too_many: 'Too many notes in one minute. Wait a moment and send again.' })[e.message] || 'Not saved. Check your connection and send again.';
+async function refresh() {
+  try { NOTES = (await api('GET')).notes.filter(n => planOf(n.key)); online = true; } catch { online = false; }
+  paint();
+}
+$('form').addEventListener('submit', async e => {
+  e.preventDefault(); if ($('fgo').disabled) return;
+  const k = target, text = $('ftext').value.trim(), name = $('fname').value.trim();
+  const secret = Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join('');
+  sending = true; ready(); $('fgo').textContent = 'Sending'; $('fmsg').textContent = '';
+  try {
+    const { note } = await api('POST', { key: k, v: ver(k), name, text, secret, at: atTime && atTime.k === k && $('fat').checked ? atTime.s : null });
+    mine[note.id] = secret; ls.set('gct_fb_mine', JSON.stringify(mine)); ls.set('gct_fb_name', name);
+    NOTES.push(note); online = true; drafts[k] = '';
+    if (target === k) { $('ftext').value = ''; $('fat').checked = false; }
+    paint(); $('thread').scrollTop = 1e6;
+  } catch (err) { $('fmsg').textContent = why(err); }
+  sending = false; $('fgo').textContent = 'Send'; ready();
+});
+['ftext', 'fname'].forEach(i => $(i).addEventListener('input', ready));
+$('shc').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) pick(b.dataset.k); });
+$('thread').addEventListener('click', async e => {
+  const id = e.target.dataset.del; if (!id) return;
+  e.target.disabled = true;
+  try { await api('DELETE', { id, secret: mine[id] }); NOTES = NOTES.filter(n => n.id !== id); paint(); }
+  catch { $('fmsg').textContent = 'Not deleted. Try again.'; e.target.disabled = false; }
+});
+$('fchips').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (b) { filter = b.dataset.f; paint(); } });
+$('frows').addEventListener('click', e => {
+  const b = e.target.closest('[data-note]'); if (!b) return;
+  const k = b.dataset.note, p = planOf(k);
+  if (k.endsWith('_story')) { openS(PLAN.indexOf(p)); return openF(k, sv); }
+  const i = POSTS.indexOf(p); open(i);
+  const post = $(`post-${i}`), s = Math.max(0, p.s.indexOf(k)), track = post.querySelector('.track');
+  track.scrollLeft = s * track.clientWidth; openF(k, null);
+});
+postsEl.addEventListener('click', e => {
+  const b = e.target.closest('[data-fb]'); if (!b) return;
+  const post = b.closest('.post'); openF(POSTS[+b.dataset.fb].s[cur(post)], vids(post)[cur(post)]);
+});
+$('sfb').addEventListener('click', () => openF(PLAN[si].st, sv));
+$('shx').addEventListener('click', closeF);
+sheet.addEventListener('click', e => { if (e.target === sheet) closeF(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+paint(); refresh();
 </script>
 </body>
 </html>
