@@ -136,11 +136,11 @@ export default function Home() {
                 </div>
             </main>
             <footer className="relative z-[2] bg-red pb-32 pt-12 text-cream lg:pb-28">
-                <div className="flex flex-col gap-10 px-[var(--margin)] lg:flex-row lg:items-end lg:justify-between">
+                <div className="flex flex-col gap-10 px-[var(--margin)] lg:flex-row lg:items-end lg:justify-between lg:pl-[calc(var(--lane)+48px)]">
                     <div>
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src="/site/brand/gct-mark-full-colour.png" alt="" width={88} height={88} loading="lazy" className="rounded-full" />
-                        <p className="mt-5 font-display text-2xl font-bold">{site.name}, {site.place}</p>
+                        <img src="/site/brand/gct-mark-full-colour.png" alt="" width={88} height={88} loading="lazy" className="footer-mark rounded-full" />
+                        <p className="font-display text-2xl font-bold">{site.name}, {site.place}</p>
                         <p className="mt-1 text-lg">{site.aboutLine}</p>
                     </div>
                     <ul className="flex flex-wrap gap-x-7 gap-y-3 text-[15px]">

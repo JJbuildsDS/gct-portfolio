@@ -136,6 +136,9 @@ html[data-stage='live'] .stage { opacity: 1; }
 .rule[data-chopped='1'] i:last-child { transform: rotate(-5deg) translateX(8px); }
 
 /* Phone and weak-machine rooster */
+/* On wide screens the rooster itself stands beside the footer, so the drawn mark steps aside. */
+.footer-mark { margin-bottom: 20px; }
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) { .footer-mark { display: none; } }
 .follower { position: fixed; z-index: 41; right: 8px; bottom: max(12px, env(safe-area-inset-bottom)); width: 92px; height: 92px; opacity: 0; transform: translate3d(0, 120%, 0); transition: transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1), opacity 200ms linear; pointer-events: none; will-change: transform; }
 .follower span { position: absolute; inset: 0; background-repeat: no-repeat; }
 /* On phones the rooster stands on the studio's red roundel. */
