@@ -17,7 +17,7 @@ import { createMaterials, fillMaterial, type SetMaterials } from './materials'
 import * as shapes from './geometry'
 
 const WALL_Z = -COUNTER.halfDepth - 0.14
-const WALL_HEIGHT = 2.9
+const WALL_HEIGHT = 2.75
 
 /** Seconds since the set started to appear. Infinity means "already settled". */
 export interface SettleClock
@@ -45,6 +45,28 @@ function Pop({ order, clock, children, ...props }: { order: number, clock: Settl
     )
 }
 
+/** A straight round bar between two points. */
+function Rod({ from, to, radius, material }: { from: [number, number, number], to: [number, number, number], radius: number, material: THREE.Material })
+{
+    const { position, quaternion, length } = useMemo(() =>
+    {
+        const a = new THREE.Vector3(...from)
+        const b = new THREE.Vector3(...to)
+        const direction = b.clone().sub(a)
+        return {
+            length: direction.length(),
+            position: a.clone().add(b).multiplyScalar(0.5),
+            quaternion: new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), direction.clone().normalize()),
+        }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [from.join(), to.join()])
+    return (
+        <mesh position={position} quaternion={quaternion} material={material} castShadow>
+            <cylinderGeometry args={[radius, radius, length, 12]} />
+        </mesh>
+    )
+}
+
 function Bowl({ spec, materials, bowl, mound }: { spec: BowlSpec, materials: SetMaterials, bowl: THREE.BufferGeometry, mound: THREE.BufferGeometry })
 {
     return (
@@ -66,8 +88,8 @@ function useTileTexture()
         const context = canvas.getContext('2d')!
         context.fillStyle = palette.cream200
         context.fillRect(0, 0, 512, 512)
-        context.strokeStyle = palette.cream300
-        context.lineWidth = 6
+        context.strokeStyle = palette.cream400
+        context.lineWidth = 5
         const step = 128
         for (let i = 0; i <= 512; i += step)
         {
@@ -237,22 +259,40 @@ export function SpiceSet({ clock, fixedTime = false }: SpiceSetProps)
     const wallMaterial = useMemo(() =>
     {
         const material = new THREE.MeshStandardMaterial({ map: tiles, roughness: 0.9, metalness: 0 })
-        tiles.repeat.set(7, 2)
+        tiles.repeat.set(0.5, 0.5)
         return material
     }, [tiles])
     const sideWallMaterial = useMemo(() =>
     {
         const map = tiles.clone()
-        map.repeat.set(2, 2)
+        map.repeat.set(0.5, 0.5)
         map.needsUpdate = true
         return new THREE.MeshStandardMaterial({ map, roughness: 0.9, metalness: 0 })
     }, [tiles])
+    const checkMaterial = useMemo(() =>
+    {
+        const canvas = document.createElement('canvas')
+        canvas.width = canvas.height = 64
+        const context = canvas.getContext('2d')!
+        context.fillStyle = palette.cream50
+        context.fillRect(0, 0, 64, 64)
+        context.fillStyle = palette.red
+        context.fillRect(0, 0, 32, 32)
+        context.fillRect(32, 32, 32, 32)
+        const map = new THREE.CanvasTexture(canvas)
+        map.colorSpace = THREE.SRGBColorSpace
+        map.wrapS = map.wrapT = THREE.RepeatWrapping
+        map.repeat.set(26, 1)
+        map.magFilter = THREE.LinearFilter
+        map.anisotropy = 8
+        return new THREE.MeshStandardMaterial({ map, roughness: 0.85 })
+    }, [])
     const posterMaterial = useMemo(() => new THREE.MeshStandardMaterial({ map: poster, roughness: 0.95 }), [poster])
 
     const tinBowls = useMemo(() =>
     {
-        const ring = 0.88
-        const radius = 0.37
+        const ring = 0.81
+        const radius = 0.35
         return TIN_FILLS.map((fill, i): BowlSpec =>
         {
             if (i === 0)
@@ -270,10 +310,10 @@ export function SpiceSet({ clock, fixedTime = false }: SpiceSetProps)
             <Pop order={0} clock={clock}>
                 <RoundedBox args={[halfWidth * 2, thickness, halfDepth * 2]} radius={0.12} smoothness={4} position={[0, -thickness / 2, 0]} material={materials.counterTop} receiveShadow castShadow />
                 <RoundedBox args={[halfWidth * 2 - 0.5, baseHeight, halfDepth * 2 - 0.5]} radius={0.1} smoothness={3} position={[0, -thickness - baseHeight / 2, -0.05]} material={materials.counterBase} receiveShadow castShadow />
-                {[-3.05, -1.02, 1.02, 3.05].map((x, i) => (
+                {[-3.09, -1.03, 1.03, 3.09].map((x, i) => (
                     <group key={i} position={[x, -thickness - baseHeight / 2, halfDepth - 0.28]}>
-                        <RoundedBox args={[1.84, baseHeight - 0.3, 0.08]} radius={0.035} smoothness={2} material={materials.drawer} receiveShadow />
-                        <mesh position={[0, 0.3, 0.09]} rotation={[0, 0, Math.PI / 2]} material={materials.steelSoft}>
+                        <RoundedBox args={[1.9, baseHeight - 0.26, 0.08]} radius={0.035} smoothness={2} material={materials.drawer} receiveShadow />
+                        <mesh position={[0, 0.2, 0.09]} rotation={[0, 0, Math.PI / 2]} material={materials.steelSoft}>
                             <capsuleGeometry args={[0.035, 0.42, 6, 12]} />
                         </mesh>
                     </group>
@@ -286,8 +326,15 @@ export function SpiceSet({ clock, fixedTime = false }: SpiceSetProps)
                 <RoundedBox args={[0.28, WALL_HEIGHT + thickness + baseHeight, 2.5]} radius={0.1} smoothness={3} position={[-halfWidth - 0.01, (WALL_HEIGHT - thickness - baseHeight) / 2, WALL_Z + 1.25]} material={sideWallMaterial} receiveShadow castShadow />
             </Pop>
 
+            {/* A checked row of tiles where the wall meets the counter */}
+            <Pop order={1} clock={clock} position={[0, 0.17, WALL_Z + 0.146]}>
+                <mesh material={checkMaterial} receiveShadow>
+                    <planeGeometry args={[halfWidth * 2 - 0.1, 0.34]} />
+                </mesh>
+            </Pop>
+
             {/* On the wall: shelf with jars, poster, notes, clock, utensil rail */}
-            <Pop order={3} clock={clock} position={[-0.55, 1.68, WALL_Z + 0.16]}>
+            <Pop order={3} clock={clock} position={[-0.55, 1.66, WALL_Z + 0.16]}>
                 <mesh material={posterMaterial} castShadow>
                     <boxGeometry args={[1.25, 1.56, 0.03]} />
                 </mesh>
@@ -306,7 +353,7 @@ export function SpiceSet({ clock, fixedTime = false }: SpiceSetProps)
                     <boxGeometry args={[0.36, 0.36, 0.012]} />
                 </mesh>
             </Pop>
-            <Pop order={6} clock={clock} position={[2.45, 1.5, WALL_Z + 0.42]}>
+            <Pop order={6} clock={clock} position={[2.75, 1.62, WALL_Z + 0.42]}>
                 <RoundedBox args={[1.7, 0.09, 0.55]} radius={0.035} smoothness={2} material={materials.wood} castShadow receiveShadow />
                 {[
                     { x: -0.52, fill: materials.ghee },
@@ -321,7 +368,7 @@ export function SpiceSet({ clock, fixedTime = false }: SpiceSetProps)
                     </group>
                 ))}
             </Pop>
-            <Pop order={7} clock={clock} position={[4.02, 1.72, WALL_Z + 0.24]}>
+            <Pop order={7} clock={clock} position={[-COUNTER.halfWidth + 0.24, 1.95, WALL_Z + 1.35]} rotation={[0, Math.PI / 2, 0]}>
                 <mesh rotation={[0, 0, Math.PI / 2]} material={materials.steelSoft} castShadow>
                     <capsuleGeometry args={[0.03, 1.0, 6, 12]} />
                 </mesh>
@@ -361,7 +408,7 @@ export function SpiceSet({ clock, fixedTime = false }: SpiceSetProps)
             </Pop>
 
             {/* The tin's lid, leaning on the back wall */}
-            <Pop order={4} clock={clock} position={[-3.1, 1.41, WALL_Z + 0.5]}>
+            <Pop order={4} clock={clock} position={[-2.75, 1.3, WALL_Z + 0.44]}>
                 <group rotation={[Math.PI / 2 - 0.2, 0, 0]}>
                     <mesh geometry={geometry.lid} material={materials.steel} castShadow receiveShadow />
                     <mesh geometry={geometry.knob} position={[0, 0.07, 0]} material={materials.black} castShadow />
@@ -382,7 +429,7 @@ export function SpiceSet({ clock, fixedTime = false }: SpiceSetProps)
             </Pop>
 
             {/* Rolling pin */}
-            <Pop order={7} clock={clock} position={[4.3, 0.13, 0.45]} rotation={[0, -0.1, 0]}>
+            <Pop order={7} clock={clock} position={[1.75, 0.1, 2.3]} rotation={[0, 1.45, 0]} scale={0.72}>
                 <mesh rotation={[Math.PI / 2, 0, 0]} material={materials.wood} castShadow receiveShadow>
                     <capsuleGeometry args={[0.13, 0.9, 8, 20]} />
                 </mesh>
@@ -404,10 +451,10 @@ export function SpiceSet({ clock, fixedTime = false }: SpiceSetProps)
 
             {/* Chillies */}
             <Pop order={9} clock={clock}>
-                <mesh geometry={geometry.chilli} position={[2.45, 0, 2.2]} rotation={[0, 0.5, 0]} material={materials.red} castShadow />
-                <mesh geometry={geometry.chilli} position={[2.75, 0, 2.3]} rotation={[0, -0.3, 0]} material={materials.redDeep} castShadow />
-                <mesh geometry={geometry.chilli} position={[-2.5, 0, 2.3]} rotation={[0, 2.6, 0]} material={materials.chutney} castShadow />
-                <mesh geometry={geometry.chilli} position={[0.1, 0, 0.95]} rotation={[0, 1.3, 0]} material={materials.red} castShadow />
+                <mesh geometry={geometry.chilli} position={[-3.35, 0, 2.0]} rotation={[0, 0.5, 0]} material={materials.red} castShadow />
+                <mesh geometry={geometry.chilli} position={[-3.05, 0, 2.2]} rotation={[0, -0.3, 0]} material={materials.redDeep} castShadow />
+                <mesh geometry={geometry.chilli} position={[3.95, 0, 1.15]} rotation={[0, 2.6, 0]} material={materials.chutney} castShadow />
+                <mesh geometry={geometry.chilli} position={[-0.95, 0, 2.5]} rotation={[0, 2.9, 0]} material={materials.red} castShadow />
             </Pop>
 
             {/* Steel plate with two skewers, a lemon wedge and onion rings */}
@@ -427,37 +474,46 @@ export function SpiceSet({ clock, fixedTime = false }: SpiceSetProps)
             </Pop>
 
             {/* Steel tumblers */}
-            <Pop order={11} clock={clock} position={[-4.2, 0, 0.35]}>
+            <Pop order={11} clock={clock} position={[-4.0, 0, 1.25]}>
                 <mesh geometry={geometry.tumbler} material={materials.steel} castShadow receiveShadow />
                 <mesh geometry={geometry.tumbler} position={[0.1, 0, 0.36]} material={materials.steel} castShadow receiveShadow />
             </Pop>
 
             {/* Phone on a tripod with a ring light, filming the tin */}
-            <Pop order={12} clock={clock} position={[TRIPOD.x, 0, TRIPOD.z]} rotation={[0, -1.25, 0]}>
-                {[0, 1, 2].map((leg) => (
-                    <mesh key={leg} position={[Math.cos((leg / 3) * Math.PI * 2) * 0.2, 0.42, Math.sin((leg / 3) * Math.PI * 2) * 0.2]} rotation={[Math.sin((leg / 3) * Math.PI * 2) * 0.44, 0, -Math.cos((leg / 3) * Math.PI * 2) * 0.44]} material={materials.black} castShadow>
-                        <capsuleGeometry args={[0.025, 0.86, 4, 8]} />
-                    </mesh>
+            <Pop order={12} clock={clock} position={[TRIPOD.x, 0, TRIPOD.z]} rotation={[0, -0.72, 0]}>
+                {[0.5, 2.6, 4.7].map((angle) => (
+                    <Rod key={angle} from={[Math.cos(angle) * 0.42, 0.02, Math.sin(angle) * 0.42]} to={[0, 0.82, 0]} radius={0.03} material={materials.black} />
                 ))}
-                <mesh position={[0, 1.25, 0]} material={materials.black} castShadow>
-                    <capsuleGeometry args={[0.03, 0.95, 4, 8]} />
-                </mesh>
-                <group position={[0, 1.95, 0.06]} rotation={[-0.32, 0, 0]}>
-                    <mesh material={materials.glow}>
-                        <torusGeometry args={[0.44, 0.05, 12, 48]} />
+                <Rod from={[0, 0.78, 0]} to={[0, 1.5, 0]} radius={0.036} material={materials.black} />
+                <group position={[0, 1.92, 0.02]} rotation={[0.16, 0, 0]}>
+                    <mesh material={materials.black} position={[0, 0, -0.035]} castShadow>
+                        <torusGeometry args={[0.48, 0.075, 14, 56]} />
                     </mesh>
-                    <mesh material={materials.black} position={[0, 0, -0.03]}>
-                        <torusGeometry args={[0.44, 0.058, 12, 48]} />
+                    <mesh material={materials.glow} position={[0, 0, 0.012]} scale={[1, 1, 0.55]}>
+                        <torusGeometry args={[0.48, 0.066, 14, 56]} />
                     </mesh>
-                    <RoundedBox args={[0.3, 0.6, 0.04]} radius={0.018} smoothness={3} position={[0, 0, 0.02]} material={materials.black} castShadow />
-                    <mesh position={[0, 0, -0.002]} rotation={[0, Math.PI, 0]} material={materials.red}>
-                        <planeGeometry args={[0.25, 0.54]} />
-                    </mesh>
+                    <RoundedBox args={[0.34, 0.66, 0.05]} radius={0.024} smoothness={3} position={[0, 0, 0.03]} material={materials.redDeep} castShadow />
+                    {[0.2, 0.08].map((y) => (
+                        <mesh key={y} position={[-0.08, y, 0.06]} rotation={[Math.PI / 2, 0, 0]} material={materials.black}>
+                            <cylinderGeometry args={[0.042, 0.042, 0.02, 20]} />
+                        </mesh>
+                    ))}
                 </group>
             </Pop>
 
+            {/* Lemon and chillies on a thread, hung from the shelf as Delhi shops do */}
+            <Pop order={14} clock={clock} position={[3.86, 1.56, WALL_Z + 0.46]}>
+                <Rod from={[0, 0, 0]} to={[0, -0.86, 0]} radius={0.009} material={materials.black} />
+                {[-0.16, -0.27, -0.38, -0.49].map((y, i) => (
+                    <mesh key={y} geometry={geometry.chilli} position={[0, y, 0]} rotation={[0, i * 2.2, 0.35]} scale={0.5} material={materials.chutney} castShadow />
+                ))}
+                <mesh position={[0, -0.7, 0]} scale={[1, 1.2, 1]} material={materials.ghee} castShadow>
+                    <sphereGeometry args={[0.12, 20, 16]} />
+                </mesh>
+            </Pop>
+
             {/* Clapperboard leaning on the back wall */}
-            <Pop order={13} clock={clock} position={[2.55, 0, WALL_Z + 0.42]} rotation={[-0.2, 0.1, 0]}>
+            <Pop order={13} clock={clock} position={[2.05, 0, WALL_Z + 0.42]} rotation={[-0.2, 0.1, 0]}>
                 <RoundedBox args={[1.1, 0.78, 0.06]} radius={0.02} smoothness={2} position={[0, 0.4, 0]} material={materials.black} castShadow />
                 <group position={[-0.55, 0.84, 0]} rotation={[0, 0, 0.2]}>
                     <RoundedBox args={[1.1, 0.15, 0.065]} radius={0.02} smoothness={2} position={[0.55, 0.06, 0]} material={materials.black} castShadow />

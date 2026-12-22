@@ -54,8 +54,9 @@ export function tinGeometry(radius: number, height: number)
 export function lidGeometry(radius: number)
 {
     return lathe([
-        v(0.001, 0.07), v(radius * 0.25, 0.075), v(radius * 0.9, 0.06), v(radius - 0.02, 0.04),
-        v(radius + 0.03, 0), v(radius + 0.03, -0.07), v(radius - 0.02, -0.07),
+        v(0.001, 0.09), v(radius * 0.3, 0.09), v(radius * 0.34, 0.06), v(radius * 0.38, 0.06), v(radius * 0.42, 0.085),
+        v(radius * 0.72, 0.075), v(radius * 0.76, 0.045), v(radius * 0.8, 0.045), v(radius * 0.84, 0.065),
+        v(radius - 0.05, 0.05), v(radius + 0.03, 0), v(radius + 0.03, -0.07), v(radius - 0.02, -0.07),
         v(radius - 0.02, 0), v(0.001, 0.01),
     ], 96)
 }

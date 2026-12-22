@@ -35,6 +35,8 @@ interface HeroSceneProps
     /** portrait framing for phones: closer in, centred on the tin */
     tight?: boolean
     capture?: boolean
+    /** pixels per CSS pixel while capturing */
+    captureScale?: number
     /** set false to stop drawing while the hero is off screen */
     active?: boolean
     onFirstFrame?: () => void
@@ -52,12 +54,12 @@ function CameraRig({ tight }: { tight: boolean })
     useLayoutEffect(() =>
     {
         const direction = new THREE.Vector3(CAMERA_DIRECTION.x, CAMERA_DIRECTION.y, CAMERA_DIRECTION.z).normalize()
-        const target = tight ? new THREE.Vector3(-0.5, 0.45, 0.1) : new THREE.Vector3(-0.1, 0.42, 0)
+        const target = tight ? new THREE.Vector3(0, 0.55, 0) : new THREE.Vector3(0, 0.36, 0)
         camera.position.copy(target).addScaledVector(direction, CAMERA_DISTANCE)
         camera.lookAt(target)
         // Fit the set: whichever of width and height is the tighter limit.
-        const halfWidth = tight ? 4.3 : 6.1
-        const halfHeight = tight ? 4.6 : 3.55
+        const halfWidth = tight ? 4.0 : 5.6
+        const halfHeight = tight ? 3.9 : 3.5
         const aspect = size.width / size.height
         camera.fov = THREE.MathUtils.radToDeg(2 * Math.atan(Math.max(halfWidth / aspect, halfHeight) / CAMERA_DISTANCE))
         camera.near = 8
@@ -71,10 +73,10 @@ function Lights()
 {
     return (
         <>
-            <hemisphereLight args={[palette.cream50, palette.cream400, 1.5]} />
+            <hemisphereLight args={[palette.cream50, palette.cream400, 0.95]} />
             <directionalLight
                 position={[-6, 12, 9]}
-                intensity={2.1}
+                intensity={1.6}
                 color={palette.cream50}
                 castShadow
                 shadow-mapSize={[2048, 2048]}
@@ -84,9 +86,9 @@ function Lights()
             >
                 <orthographicCamera attach="shadow-camera" args={[-8, 8, 7, -7, 1, 40]} />
             </directionalLight>
-            <directionalLight position={[8, 5, 6]} intensity={0.55} color={palette.cream} />
+            <directionalLight position={[8, 5, 6]} intensity={0.3} color={palette.cream} />
             {/* A studio of soft panels for the steel to reflect. Nothing is downloaded. */}
-            <Environment resolution={128} frames={1} environmentIntensity={0.55}>
+            <Environment resolution={128} frames={1} environmentIntensity={0.3}>
                 <color attach="background" args={[palette.cream300]} />
                 <Lightformer form="rect" intensity={2.2} color={palette.cream50} position={[0, 8, 0]} rotation={[Math.PI / 2, 0, 0]} scale={[16, 16, 1]} />
                 <Lightformer form="rect" intensity={1.4} color={palette.cream50} position={[-9, 3, 4]} rotation={[0, Math.PI / 2, 0]} scale={[10, 6, 1]} />
@@ -325,13 +327,13 @@ function Stage({ tight, capture, onFirstFrame, onCaptureReady }: Required<Pick<H
     )
 }
 
-export default function HeroScene({ tight = false, capture = false, active = true, onFirstFrame, onSlow, onCaptureReady }: HeroSceneProps)
+export default function HeroScene({ tight = false, capture = false, captureScale = 1, active = true, onFirstFrame, onSlow, onCaptureReady }: HeroSceneProps)
 {
     return (
         <Canvas
             flat
-            shadows="soft"
-            dpr={capture ? 1 : [1, 1.75]}
+            shadows="percentage"
+            dpr={capture ? captureScale : [1, 1.75]}
             frameloop={capture ? 'never' : active ? 'always' : 'never'}
             gl={{ antialias: true, alpha: true, powerPreference: 'high-performance', preserveDrawingBuffer: capture }}
             camera={{ fov: 16, position: [10, 11, 21] }}

@@ -1,14 +1,14 @@
 /**
- * Where everything sits on the counter. Units are metres at the rooster's
- * scale: the rooster is 0.5 tall, so a spice bowl a metre wide is "oversized".
+ * Where everything sits on the counter, in scene units. The rooster is the
+ * star, so it is drawn large and the props leave a clear lane around the tin.
  * x runs left to right, z runs from the back wall (negative) to the front
  * edge (positive), and the counter top is y = 0.
  */
 import type { SpiceKey } from '@/lib/brand'
 
-export const COUNTER = { halfWidth: 4.75, halfDepth: 2.55, thickness: 0.34, baseHeight: 1.45 }
+export const COUNTER = { halfWidth: 4.5, halfDepth: 2.75, thickness: 0.34, baseHeight: 1.05 }
 
-export const TIN = { x: -0.9, z: -0.45, radius: 1.4, height: 0.58 }
+export const TIN = { x: 0, z: -0.05, radius: 1.3, height: 0.5 }
 
 export interface BowlSpec
 {
@@ -21,44 +21,36 @@ export interface BowlSpec
 
 /** Loose bowls on the counter, the ones the rooster weaves between. */
 export const BOWLS: BowlSpec[] = [
-    { x: 1.75, z: 0.35, radius: 0.55, fill: 'ghee' },
-    { x: 3.5, z: -1.0, radius: 0.5, fill: 'tandoor' },
-    { x: 3.5, z: 1.6, radius: 0.5, fill: 'chutney' },
-    { x: 0.75, z: 1.2, radius: 0.36, fill: 'masala' },
-] = [
-    { x: 1.9, z: 0.6, radius: 0.55, fill: 'ghee' },
-    { x: 3.2, z: -0.9, radius: 0.5, fill: 'tandoor' },
-    { x: -3.3, z: 1.6, radius: 0.5, fill: 'chutney' },
-    { x: 0.4, z: 1.75, radius: 0.4, fill: 'masala' },
+    { x: 3.55, z: 0.15, radius: 0.6, fill: 'ghee' },
+    { x: 3.1, z: 1.75, radius: 0.48, fill: 'chutney' },
+    { x: -3.6, z: 0.35, radius: 0.5, fill: 'tandoor' },
 ]
 
 /** The seven small bowls inside the big tin: one in the middle, six around it. */
 export const TIN_FILLS: BowlSpec['fill'][] = ['red', 'ghee', 'tandoor', 'chutney', 'lassi', 'masala', 'cream']
 
-export const GARLIC = { x: -0.9, z: 2.2 }
-export const PLATE = { x: -3.5, z: 1.6, radius: 0.78 }
-export const MORTAR = { x: -3.75, z: -0.75, radius: 0.55 }
-export const TRIPOD = { x: 4.2, z: -1.7 }
+export const GARLIC = { x: -2.0, z: 2.4 }
+export const PLATE = { x: 0.15, z: 2.14, radius: 0.6 }
+export const MORTAR = { x: -3.55, z: -1.15, radius: 0.56 }
+export const TRIPOD = { x: 3.65, z: -1.75 }
 
 /**
- * The rooster's lap of the counter, as points on a closed curve. It runs
- * along the front, cuts between the loose bowls, goes behind the big tin
- * (where the tin hides it for a moment) and comes back down the left side.
+ * The rooster's lap of the counter, as points on a closed curve: along the
+ * front of the big tin, between the tin and the loose bowls, and round the
+ * back. It is taller than the tin, so it stays in view the whole way.
  */
 export const LAP: Array<[number, number]> = [
-    [-1.6, 1.75],
-    [-0.75, 1.55],
-    [0.15, 1.85],
-    [0.95, 2.1],
-    [1.8, 1.7],
-    [2.75, 0.75],
-    [2.45, -0.45],
-    [1.7, -1.45],
-    [0.4, -2.1],
-    [-1.3, -2.2],
-    [-2.55, -1.35],
-    [-2.75, 0.0],
-    [-2.3, 1.2],
+    [-1.75, 1.5],
+    [-0.5, 1.55],
+    [0.9, 1.45],
+    [2.05, 0.95],
+    [2.3, -0.2],
+    [1.75, -1.4],
+    [0.5, -1.92],
+    [-0.9, -1.92],
+    [-2.0, -1.35],
+    [-2.4, -0.1],
+    [-2.3, 0.9],
 ]
 
 export interface Stop
@@ -73,12 +65,12 @@ export interface Stop
 /** Stops on the lap, in the order they are reached. */
 export const STOPS: Stop[] = [
     { at: 0, clip: 'Karate_Chop', face: [GARLIC.x, GARLIC.z] },
-    { at: 5, clip: 'Wave', face: 'camera' },
-    { at: 11, clip: 'Peek', face: [TIN.x, TIN.z] },
+    { at: 3, clip: 'Wave', face: 'camera' },
+    { at: 7, clip: 'Peek', face: [TIN.x, TIN.z] },
 ]
 
 /** Direction from the set to the camera, on the ground plane (x, z). */
-export const CAMERA_DIRECTION = { x: 0.38, y: 0.42, z: 0.82 }
+export const CAMERA_DIRECTION = { x: 0.36, y: 0.38, z: 0.85 }
 
 /** The rooster model is 0.5 tall. In the hero it is drawn this many times larger. */
-export const ROOSTER_SCALE = 2.1
+export const ROOSTER_SCALE = 4

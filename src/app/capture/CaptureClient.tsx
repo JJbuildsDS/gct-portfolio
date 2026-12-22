@@ -3,6 +3,7 @@
 import dynamic from 'next/dynamic'
 import { useEffect, useState } from 'react'
 import type { HeroCaptureApi } from '@/components/hero/HeroScene'
+import type { RoosterCaptureApi } from '@/components/rooster/RoosterStage'
 
 const HeroScene = dynamic(() => import('@/components/hero/HeroScene'), { ssr: false })
 const RoosterStage = dynamic(() => import('@/components/rooster/RoosterStage'), { ssr: false })
@@ -12,7 +13,7 @@ declare global
     interface Window
     {
         __hero?: HeroCaptureApi
-        __rooster?: { frame: (clip: string, time: number, yaw: number) => void, durations: Record<string, number> }
+        __rooster?: RoosterCaptureApi
     }
 }
 
@@ -28,7 +29,7 @@ export default function CaptureClient()
     return (
         <div id="frame" style={{ width, height, background: what === 'hero' ? 'var(--gct-cream)' : 'transparent' }}>
             {what === 'hero' && (
-                <HeroScene capture tight={params.get('tight') === '1'} onCaptureReady={(api) => { window.__hero = api }} />
+                <HeroScene capture captureScale={Number(params.get('scale') ?? 1)} tight={params.get('tight') === '1'} onCaptureReady={(api) => { window.__hero = api }} />
             )}
             {what === 'rooster' && (
                 <RoosterStage capture onCaptureReady={(api) => { window.__rooster = api }} />

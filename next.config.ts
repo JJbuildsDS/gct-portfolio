@@ -15,6 +15,7 @@ const keptPages: Array<[string, string]> = [
 ]
 
 const nextConfig: NextConfig = {
+    devIndicators: false,
     reactStrictMode: true,
     poweredByHeader: false,
     async rewrites()
