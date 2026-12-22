@@ -66,7 +66,11 @@ export default function About() {
                 </div>
             </div>
 
-            <ol className="wrap mt-14 grid gap-x-6 gap-y-8 sm:grid-cols-2 md:mt-20 lg:grid-cols-4">
+            {/* The gap above the steps is the rooster's: it stands on their rule. */}
+            <div className="wrap mt-32 md:mt-44">
+                <div data-perch="rule" data-dir={-1} />
+            </div>
+            <ol className="wrap grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
                 {steps.map((s, i) => (
                     <li key={s.name} className="border-t-2 border-ink pt-4">
                         <h3 className="flex items-baseline gap-3 font-display text-xl font-bold leading-tight">

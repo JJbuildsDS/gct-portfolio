@@ -108,7 +108,7 @@ export default function Follower({ body }: { body: 'live' | 'sprite' | null }) {
             if (gone) {
                 for (const p of perches) {
                     const y = p.getBoundingClientRect().top
-                    if (y < size * (leans(p) ? big : 1) + 12 || y > vh - 24) continue
+                    if (y < size * (leans(p) ? big : 1) + 12 || y > vh + (leans(p) ? size * 0.7 : -24)) continue
                     const d = Math.abs(y - vh * 0.6) - (p === s.perch ? vh * 0.16 : 0) - (leans(p) ? vh * 0.2 : 0)
                     if (d < score) {
                         score = d
