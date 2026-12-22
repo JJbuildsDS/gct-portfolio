@@ -33,8 +33,9 @@ Tested, all in headless Chromium with software graphics:
 - Looked at from top to bottom at 1440 x 900 (live, light and still), 390 x 844 and 768 x 1024. First screens and some sections at 1920 x 1080, 1024 x 768, 360 x 640 and 844 x 390. No sideways overflow and no page errors at any of them.
 - The run across the path was stepped at 60 steps a second at all three crossings, down and up.
 - Keyboard: every control is reached in order with a visible focus ring. All images have alt attributes. Headings are in order.
-- `/legacy`, `/avantus`, `/avantus_v2`, `/avantus_v3`, `/pdf`, `/peppermint_insta_dec26` and `/pepperpods_insta_dec26` opened in the browser. `/avantus_v4mult`, `/ppds_IG_jan_sample`, `/ppmint_ads_v1` and `/ppmnt_IG_jan_v1` answered 200 but were not looked at.
-- First load: about 1.0 MB on a phone, about 1.5 MB on desktop with the live scene. The rooster model is 127 KB sent; the stall is code. Largest Contentful Paint 1.3 s on a simulated phone (1.6 Mbps, 150 ms delay, processor slowed four times) from a local server, layout shift 0.
+- `/legacy`, `/pdf`, the four `/avantus` pages, the two December Instagram pages, `/ppds_IG_jan_sample`, `/ppmint_ads_v1` and `/ppmnt_IG_jan_v1` were each opened in the browser and looked at. Only the first screen of each; `/legacy` was watched through its loading intro, not played.
+- Vercel: previews failed until `vercel.json` named `.next` as the output folder. The preview for commit fa86c8f then completed. vercel.app is blocked from the build environment, so the deployed page itself was not opened.
+- First load: about 1.1 MB on a phone, about 1.5 MB on desktop with the live scene. The rooster model is 127 KB sent; the stall is code. Largest Contentful Paint 1.3 to 1.5 s on a simulated phone (1.6 Mbps, 150 ms delay, processor slowed four times) from a local server, layout shift 0.
 - The live hero draws in 86 calls and about 223,000 triangles a frame, shadows included.
 
 Not tested: real frame rates (software graphics cannot give one), any real phone, tablet or laptop, Safari, Firefox, a screen reader.
