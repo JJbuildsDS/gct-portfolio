@@ -38,8 +38,10 @@ export default function About() {
     return (
         <section id="about" aria-labelledby="about-title" className="pt-28 pb-28 md:pt-40 md:pb-40">
             <div className="wrap grid items-end gap-10 lg:grid-cols-12 lg:gap-6">
-                <h2 id="about-title" className="display text-[44px] text-red md:text-[84px] lg:col-span-7 xl:text-[104px]">
-                    {site.aboutLine}
+                <h2 id="about-title" className="display text-[44px] whitespace-nowrap text-red md:text-[84px] lg:col-span-7 lg:text-[76px] xl:text-[96px] 2xl:text-[104px]">
+                    {/* Always breaks after the comma. */}
+                    {site.aboutLine.split(', ')[0]}, <br />
+                    {site.aboutLine.split(', ')[1]}
                 </h2>
                 <ul className="grid gap-5 lg:col-span-4 lg:col-start-9">
                     {promises.map((p) => (
