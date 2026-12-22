@@ -146,3 +146,35 @@ body {
         scroll-behavior: auto !important;
     }
 }
+
+/*
+ * The hero stage: one fixed shape per layout. Wide is 16:10 and sits low and
+ * to the right, clear of the headline. Tall is 4:5 and fills the phone width.
+ */
+.hero-stage {
+    aspect-ratio: 4 / 5;
+    width: min(100vw, 76svh);
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+}
+
+@media (min-width: 768px) {
+    .hero-stage {
+        aspect-ratio: 16 / 10;
+        width: min(82vw, 136svh);
+        left: auto;
+        right: max(-2vw, calc((100vw - 1500px) / 2));
+        transform: none;
+    }
+}
+
+.hero-stage[data-capture="hero"] {
+    position: fixed;
+    inset: 0 auto auto 0;
+    transform: none;
+    width: var(--capture-w, 1600px);
+    height: var(--capture-h, 1000px);
+    aspect-ratio: auto;
+    z-index: 100;
+}
