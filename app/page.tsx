@@ -12,13 +12,13 @@ export default function Home() {
                 Skip to the work
             </a>
             <SmoothScroll />
+            <Nav />
             <main>
                 <Hero />
                 <Work />
                 <About />
             </main>
             <Contact />
-            <Nav />
         </div>
     )
 }

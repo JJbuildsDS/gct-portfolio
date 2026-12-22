@@ -107,7 +107,7 @@ export default function Hero() {
                         your brand <br className="lg:hidden" />
                         needs.
                     </h1>
-                    <p className="mt-4 max-w-[34ch] text-base leading-snug md:mt-5 md:text-xl lg:max-w-[24ch]">{site.heroSupport}</p>
+                    <p className="mt-4 max-w-[34ch] text-base leading-snug md:mt-5 md:text-xl lg:max-w-[21ch]">{site.heroSupport}</p>
                 </div>
             </section>
             <Follower body={mode === 'pending' ? null : mode === 'live' ? 'live' : mode === 'loop' ? 'sprite' : null} />

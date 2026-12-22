@@ -202,3 +202,10 @@ html.lenis body {
         font-size: min(6.7vw, 11.4vh, 116px);
     }
 }
+
+/* Phones held sideways: leave the scene its room. */
+@media (max-height: 520px) and (max-width: 1023px) {
+    .hero-title {
+        font-size: 38px;
+    }
+}
