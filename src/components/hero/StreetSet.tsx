@@ -90,10 +90,10 @@ function Walls({ fixedTime }: { fixedTime: boolean }) {
             g.fillStyle = brand.cream
             g.textBaseline = 'middle'
             g.textAlign = 'center'
-            g.font = `900 124px ${family}`
+            g.font = `900 126px ${family}`
             g.fillText(studio.name.toUpperCase(), w / 2, h / 2 + 6)
         },
-        1024,
+        1240,
         256,
         'sign',
     )
@@ -169,7 +169,7 @@ function Walls({ fixedTime }: { fixedTime: boolean }) {
                     <meshStandardMaterial map={roundel} roughness={0.9} transparent />
                 </mesh>
             </group>
-            <group position={[-1.72, 1.76, -1.48]} rotation={[0, 0, -0.03]}>
+            <group position={[-1.94, 1.74, -1.48]} rotation={[0, 0, -0.03]}>
                 <Block size={[0.78, 0.8, 0.05]} radius={0.02} color={c.woodDark} />
                 <Board texture={menu} size={[0.7, 0.72]} fallback={brand.black} position={[0, 0, 0.03]} />
             </group>

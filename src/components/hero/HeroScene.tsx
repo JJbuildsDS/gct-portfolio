@@ -16,7 +16,7 @@ const CAMERA: Record<HeroLayout, { fov: number; target: [number, number, number]
     tall: { fov: 25, target: [0.02, 1.2, 0], azimuth: 0.36, elevation: 0.27, distance: 13.4 },
 }
 
-const ROOSTER_SCALE = 2.7
+const ROOSTER_SCALE = 3.35
 const HOME: [number, number] = [-0.72, 1.2]
 const TAU = Math.PI * 2
 
@@ -76,7 +76,7 @@ const ROUTINE: Step[] = [
     { kind: 'walk', to: HOME },
     { kind: 'idle', seconds: 2.8, face: 'camera' },
     { kind: 'walk', to: [0.2, 1.42] },
-    { kind: 'walk', to: [0.95, 1.3] },
+    { kind: 'walk', to: [1.15, 1.28] },
     { kind: 'clip', clip: 'Peek', face: 'camera' },
     { kind: 'clip', clip: 'karate', face: 'camera' },
     { kind: 'idle', seconds: 1.2, face: 'camera' },
@@ -171,8 +171,8 @@ function HeroRooster({ layout, scripted }: { layout: HeroLayout; scripted: boole
             // Sprint to the front edge of the pavement and jump off it, down into the page.
             const targetX = 0.6
             const heading = Math.atan2(targetX - state.x, 3.4 - state.z)
-            state.yaw = turnToward(state.yaw, heading, 1 - Math.exp(-delta * 16))
-            const speed = 5.2
+            if (state.z < 1.95) state.yaw = turnToward(state.yaw, heading, 1 - Math.exp(-delta * 16))
+            const speed = 5.6
             state.x += Math.sin(state.yaw) * speed * delta
             state.z += Math.cos(state.yaw) * speed * delta
             if (state.z > 1.95) {
@@ -303,8 +303,8 @@ function GroundShadow() {
     }, [])
     useEffect(() => () => texture.dispose(), [texture])
     return (
-        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.32, 0.25]} renderOrder={-2}>
-            <planeGeometry args={[8.4, 6]} />
+        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.32, 0.02]} renderOrder={-2}>
+            <planeGeometry args={[7.9, 5.3]} />
             <meshBasicMaterial map={texture} transparent depthWrite={false} />
         </mesh>
     )

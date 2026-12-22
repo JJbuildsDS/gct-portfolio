@@ -15,6 +15,8 @@ const BOX_H = 300
 const BOX_W = Math.round((BOX_H * SPRITE.cellW) / SPRITE.cellH)
 /** How much of the box the rooster fills on the path, and at the end of the page. */
 const SMALL = 0.74
+/** In a narrower margin he gets smaller, so he stays clear of the text. */
+const fit = (margin: number) => Math.min(SMALL, margin * 0.0061)
 const PLAYS: RoosterClip[] = ['Karate_Punch', 'Wave', 'Karate_Chop', 'Karate_Bow']
 
 /**
@@ -34,6 +36,7 @@ export function Follower() {
     const marks = useRef<SVGGElement>(null)
     const path = useRef<Path | null>(null)
     const printsRef = useRef<Print[]>([])
+    const small = useRef(SMALL)
     const puppet = useRef<Puppet>({ clip: 'Idle', turn: 0, speed: 1, yaw: 0, lookX: 0, lookY: 0, scale: SMALL, visible: false })
 
     const enabled = wide && !reduced && mode !== 'pending' && !stage.capture
@@ -64,6 +67,7 @@ export function Follower() {
             const endRect = end.getBoundingClientRect()
             const width = page.clientWidth
             const gutter = parseFloat(getComputedStyle(page).getPropertyValue('--lane-x')) || 60
+            small.current = fit(gutter * 2)
             const hero = document.getElementById('top')?.offsetHeight ?? 0
             const built = buildPath({
                 lanes,
@@ -242,7 +246,7 @@ export function Follower() {
             }
 
             s.clipTime += dt * (p.clip === 'Run' ? p.speed : 1)
-            p.scale = SMALL + (1 - SMALL) * now.end
+            p.scale = small.current + (1 - small.current) * now.end
             const visible = s.focus > route.min && (stage.mode !== 'live' || stage.heroRooster === 'away')
             s.shown += ((visible ? 1 : 0) - s.shown) * (1 - Math.exp(-dt * 12))
             el.style.opacity = s.shown.toFixed(3)

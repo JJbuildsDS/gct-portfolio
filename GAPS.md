@@ -128,6 +128,21 @@ Checks for Jasraaj, on his own laptop and phone. The full steps are the seven it
 | G10 | The rooster's four karate clips (chop, kick, punch, bow) are new and not yet placed in any scene. Where they play (hero, pop-ins) is not decided | Decide in Phase 3 or 4 |
 | G11 | Round 2 raised the four models from 1,715 KB to 2,474 KB, still under the 5 MB hero budget before the table and props | Check the full hero payload in Phase 3 |
 
+## H. Rooster site, Delhi street version (22 Dec 2026)
+
+| # | Gap | Input needed |
+| --- | --- | --- |
+| H1 | Project media: every tile on the page is a small crop of a deck slide, except the Avantus covers. Some are soft at full size. Same as D1 | Upload the `6-project-media` folder and the videos zip |
+| H2 | Ekaya Decors shows a logo and a short text only. D11 is part closed: on 21 Dec 2026 Jasraaj said yes to showing Avantus and Ekaya for now. AHS stays off | Ekaya posts and the reel |
+| H3 | German Embassy carnival is not on the page (D2). Quratr and live events are not either (D10) | Files, and in or out |
+| H4 | Music video view counts are left off (D5). One supplied thumbnail had a view count printed on it, so the tile is cropped above it. The credit is written as Burrah (D6) | The correct total and credit line |
+| H5 | The Pepper Pods client quote is left off (D7) | Name, role and a yes |
+| H6 | Gully Labs and Royal Enfield names and artwork are shown as supplied in the deck | Confirm both are fine to show |
+| H7 | The Avantus covers use placeholder stock photos, and the page says so | Say if Avantus should wait for final images |
+| H8 | `CLAUDE.md` and `PRD.md` still forbid Next.js and React (B1). They were left as they are; Jasraaj's project instructions were followed on this branch | A yes to update them if this version is chosen |
+| H9 | `/legacy` still spells out the full name behind GCT (A14). The new site does not link to it | Whether the rule covers /legacy |
+| H10 | No frame rate was measured, and no real phone, laptop, Safari or Firefox was used. This environment has software graphics and Chromium only | Jasraaj opens the preview on a laptop and a phone |
+
 ## Recommended next step
 
 Jasraaj's check of the from-scratch founder 1 (G12). Earlier: Jasraaj's approval of the round 2 founders and the rooster's karate clips (G2), or a yes to the Figma Weave test (G1). E5, E6, E8 and E9 can be answered at the same time. A9 (sticker set), D1 (media upload) and B1 (the `CLAUDE.md` conflict) are still needed before Phases 3 and 4.
