@@ -19,6 +19,8 @@ const CAMERA: Record<HeroLayout, { fov: number; target: [number, number, number]
 const ROOSTER_SCALE = 3.35
 const HOME: [number, number] = [-0.72, 1.2]
 const TAU = Math.PI * 2
+/** How far under the pavement the page is, for the jump at the start of the scroll. */
+const LANDING = -1
 
 function cameraPosition(layout: HeroLayout, push = 0): [number, number, number] {
     const { target, azimuth, elevation, distance } = CAMERA[layout]
@@ -30,8 +32,18 @@ function cameraPosition(layout: HeroLayout, push = 0): [number, number, number] 
     ]
 }
 
-function Rig({ layout }: { layout: HeroLayout }) {
-    const camera = useThree((s) => s.camera)
+function Rig({ layout, below }: { layout: HeroLayout; below: number }) {
+    const camera = useThree((s) => s.camera) as THREE.PerspectiveCamera
+    const size = useThree((s) => s.size)
+    useEffect(() => {
+        // The canvas reaches `below` pixels under the hero, so the jump off the kerb is not cut.
+        // The view offset keeps the framing of the hero itself the same as the poster.
+        const full = Math.max(1, size.height - below)
+        camera.aspect = size.width / full
+        if (below > 0) camera.setViewOffset(size.width, full, 0, 0, size.width, size.height)
+        else camera.clearViewOffset()
+        camera.updateProjectionMatrix()
+    }, [camera, size.width, size.height, below])
     const pointer = useRef({ x: 0, y: 0, nx: 0, ny: 0 })
     useEffect(() => {
         const move = (event: PointerEvent) => {
@@ -104,6 +116,8 @@ function HeroRooster({ layout, scripted }: { layout: HeroLayout; scripted: boole
     const body = useRef<THREE.Group>(null)
     const rooster = useRef<RoosterHandle>(null)
     const camera = useThree((s) => s.camera)
+    const gl = useThree((s) => s.gl)
+    const touchdown = useMemo(() => new THREE.Vector3(), [])
     const steps = scripted ? LOOP_SCRIPT : ROUTINE
     const s = useRef({
         index: 0,
@@ -168,20 +182,28 @@ function HeroRooster({ layout, scripted }: { layout: HeroLayout; scripted: boole
         }
 
         if (state.mode === 'leaving') {
-            // Sprint to the front edge of the pavement and jump off it, down into the page.
+            // Sprint to the front edge of the pavement, jump off it and land on the page.
+            // The rooster that follows the reader takes over on that spot.
             const targetX = 0.6
             const heading = Math.atan2(targetX - state.x, 3.4 - state.z)
             if (state.z < 1.95) state.yaw = turnToward(state.yaw, heading, 1 - Math.exp(-delta * 16))
             const speed = 5.6
             state.x += Math.sin(state.yaw) * speed * delta
-            state.z += Math.cos(state.yaw) * speed * delta
+            state.z += Math.cos(state.yaw) * speed * delta * (state.z > 1.95 ? 0.45 : 1)
             if (state.z > 1.95) {
                 if (state.vy === 0 && state.y === 0) state.vy = 2.6
                 state.vy -= 15 * delta
                 state.y += state.vy * delta
             }
-            if (state.y < -3.2) {
+            if (state.y < LANDING) {
                 state.mode = 'away'
+                const rect = gl.domElement.getBoundingClientRect()
+                const page = document.getElementById('page')?.getBoundingClientRect()
+                const spot = touchdown.set(state.x, LANDING, state.z).project(camera)
+                stage.landing = {
+                    x: rect.left + ((spot.x + 1) / 2) * rect.width - (page?.left ?? 0),
+                    y: rect.top + ((1 - spot.y) / 2) * rect.height - (page?.top ?? 0),
+                }
                 setStage({ heroRooster: 'away' })
             }
         }
@@ -352,13 +374,15 @@ function Lights() {
 
 type Props = {
     layout: HeroLayout
+    /** Pixels the canvas reaches below the hero. */
+    below: number
     /** 'never' pauses drawing while the hero is off screen. */
     active: boolean
     onReady: () => void
     onWeak: () => void
 }
 
-export default function HeroScene({ layout, active, onReady, onWeak }: Props) {
+export default function HeroScene({ layout, below, active, onReady, onWeak }: Props) {
     const capture = stage.capture === 'hero'
 
     useEffect(() => {
@@ -379,11 +403,11 @@ export default function HeroScene({ layout, active, onReady, onWeak }: Props) {
             dpr={capture ? 1 : [1, 1.75]}
             frameloop={capture ? 'never' : active ? 'always' : 'never'}
             gl={{ antialias: true, alpha: true, powerPreference: 'high-performance', preserveDrawingBuffer: capture }}
-            camera={{ fov: CAMERA[layout].fov, near: 0.5, far: 60, position: cameraPosition(layout) }}
+            camera={{ manual: true, fov: CAMERA[layout].fov, near: 0.5, far: 60, position: cameraPosition(layout) }}
             style={{ width: '100%', height: '100%' }}
             aria-hidden="true"
         >
-            <Rig layout={layout} />
+            <Rig layout={layout} below={below} />
             <Lights />
             <Suspense fallback={null}>
                 <StreetSet fixedTime={capture} />

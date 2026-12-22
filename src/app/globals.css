@@ -149,7 +149,7 @@ body {
 
 /* ------------------------------------------------------------------ hero */
 
-.hero { height: 100svh; min-height: 690px; }
+.hero { height: 100svh; min-height: 690px; overflow-x: clip; }
 @media (min-width: 768px) { .hero { min-height: 620px; } }
 /* Upright tablets: no taller than the headline and the scene need. */
 @media (min-width: 768px) and (max-aspect-ratio: 1/1) { .hero { height: min(100svh, calc(58.5vw + 190px)); } }

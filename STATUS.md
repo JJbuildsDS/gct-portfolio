@@ -2,6 +2,22 @@
 
 Studio GCT portfolio website. Read this, `CREDITS.md` and `GAPS.md` at the start of every phase.
 
+## Rooster site, Delhi street version (21 and 22 Dec 2026)
+
+On 21 Dec 2026 Jasraaj changed the plan: leave the founders out for now, make the website with only the rooster as the hero element, moving around, and following the reader down the page. Five versions are built side by side on their own branches. This is one of them, on branch `claude/project-thread-xykjl1`. The phase table below is unchanged and still describes the earlier plan.
+
+What is built:
+- A Next.js site in `src/` (App Router, React Three Fiber, drei, GSAP ScrollTrigger, Lenis, Tailwind). Content lives in `src/content/` as typed data, with the source of every fact listed per project.
+- Hero: a small Delhi street food corner in 3D, made in code (`src/components/hero/`). The rooster walks along the kerb, waves, peeks and does karate moves. On the first scroll he runs off the pavement; at the top again he hops back.
+- Follower: from 1024 px wide he runs down the page margins on a trail of footprints, crosses between projects, kicks the media strips along, and waits at the contact section. Below 1024 px he runs along the top of the nav bar and ducks behind it when the reader stops.
+- Work: Brands (Pepper Pods, Pepper Mint, Brew Pods, Ekaya Decors), Social (OMNIYAT, Avantus), Film (Gully Labs x Royal Enfield, music videos as production credits). Then About and Contact.
+- Phones, tablets, weak graphics and data saver get a pre-rendered poster and a 9.2 second loop of the same scene. Reduced motion gets the poster only and no follower.
+- The earlier site is built into `public/legacy` by `npm run build:legacy` and served at `/legacy`. `/avantus`, `/pdf` and every other old address are rewritten to it in `next.config.mjs`. Nothing was deleted.
+
+How to run it: `npm install`, `npm run build`, `npm run start`. For testing, add `?hero=live` or `?hero=lite` to the address to force a hero. `node tools/site/render_hero.mjs poster|loop|sprites` makes the pre-rendered files again after a change to the scene. `python3 tools/site/crop_media.py <slides folder>` cuts the media tiles from the deck.
+
+TESTED_BLOCK
+
 ## Where things stand
 
 | Phase | State |

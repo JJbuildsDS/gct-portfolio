@@ -16,7 +16,7 @@ const BOX_W = Math.round((BOX_H * SPRITE.cellW) / SPRITE.cellH)
 /** How much of the box the rooster fills on the path, and at the end of the page. */
 const SMALL = 0.74
 /** In a narrower margin he gets smaller, so he stays clear of the text. */
-const fit = (margin: number) => Math.min(SMALL, margin * 0.0061)
+const fit = (margin: number) => Math.min(SMALL, margin * 0.0056)
 const PLAYS: RoosterClip[] = ['Karate_Punch', 'Wave', 'Karate_Chop', 'Karate_Bow']
 
 /**
@@ -74,7 +74,7 @@ export function Follower() {
                 end: { x: endRect.left + endRect.width / 2, y: endRect.bottom - top - 26 },
                 left: gutter,
                 right: width - gutter,
-                startX: width * 0.42,
+                startX: width * 0.5,
                 window: Math.min(190, window.innerHeight * 0.22),
                 maxFocus: page.offsetHeight - window.innerHeight * 0.4,
             })
@@ -122,6 +122,9 @@ export function Follower() {
             shown: 0,
             near: false,
             nudged: '',
+            offX: 0,
+            offY: 0,
+            boost: 0,
         }
         let frame = 0
         let last = performance.now()
@@ -156,6 +159,23 @@ export function Follower() {
             s.focus = Math.min(goal + vh * 0.55, Math.max(goal - vh * 0.55, s.focus))
             spotAt(route, s.focus, now)
             spotAt(route, goal, target)
+
+            // Take over from the hero rooster where he touched down, then ease onto the path.
+            if (stage.landing) {
+                s.offX = stage.landing.x - now.x
+                s.offY = stage.landing.y - now.y
+                s.boost = 1
+                s.shown = 1
+                s.x = stage.landing.x
+                s.y = stage.landing.y
+                stage.landing = null
+            }
+            const ease = Math.exp(-dt * 4)
+            s.offX *= ease
+            s.offY *= ease
+            s.boost *= ease
+            now.x += s.offX
+            now.y += s.offY
 
             const dx = now.x - s.x
             const dy = now.y - s.y
@@ -246,10 +266,11 @@ export function Follower() {
             }
 
             s.clipTime += dt * (p.clip === 'Run' ? p.speed : 1)
-            p.scale = small.current + (1 - small.current) * now.end
-            const visible = s.focus > route.min && (stage.mode !== 'live' || stage.heroRooster === 'away')
+            p.scale = small.current + (1 - small.current) * Math.max(now.end, s.boost * 0.9)
+            const visible = stage.mode === 'live' ? stage.heroRooster === 'away' : s.focus > route.min
             s.shown += ((visible ? 1 : 0) - s.shown) * (1 - Math.exp(-dt * 12))
-            el.style.opacity = s.shown.toFixed(3)
+            // Never fully 0, so the browser keeps the canvas ready for the moment he appears.
+            el.style.opacity = Math.max(0.004, s.shown).toFixed(3)
             el.style.transform = `translate3d(${(s.x - BOX_W / 2).toFixed(2)}px, ${(s.y - BOX_H * SPRITE.feetY).toFixed(2)}px, 0)`
 
             const art = sprite.current

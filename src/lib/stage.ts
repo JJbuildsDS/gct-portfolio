@@ -23,6 +23,8 @@ export const stage = {
     reducedMotion: false,
     capture: '' as '' | 'hero' | 'sprite',
     heroRooster: 'home' as HeroRooster,
+    /** Where the hero rooster touched down, in page pixels. The follower starts from this spot. */
+    landing: null as null | { x: number; y: number },
     strips: new Map<string, StripHandle>(),
 }
 

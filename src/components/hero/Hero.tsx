@@ -9,6 +9,9 @@ import type { HeroLayout } from './HeroScene'
 
 const HeroScene = dynamic(() => import('./HeroScene'), { ssr: false })
 
+/** The live canvas reaches this far into the empty lane under the hero (see .lane in globals.css). */
+const BELOW = 230
+
 /**
  * The hero. A poster of the street scene paints first. On a capable desktop
  * the live 3D scene fades in over it. Phones, tablets, weak graphics and
@@ -82,7 +85,7 @@ export function Hero() {
     const capture = stage.capture === 'hero'
 
     return (
-        <section ref={section} id="top" className="hero relative flex flex-col overflow-hidden bg-cream" data-hero-mode={mode}>
+        <section ref={section} id="top" className="hero relative z-[2] flex flex-col bg-cream" data-hero-mode={mode}>
             <div className="wrap relative z-10 flex items-start justify-between pt-6 md:pt-8">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="/gct/brand/gct-lockup-horizontal.png" alt="Studio GCT" width={937} height={160} className="h-7 w-auto md:h-8" />
@@ -129,8 +132,11 @@ export function Hero() {
                     </video>
                 )}
                 {mode === 'live' && (
-                    <div className="absolute inset-0 transition-opacity duration-500" style={{ opacity: liveReady ? 1 : 0, background: capture ? undefined : 'var(--color-cream)' }}>
-                        <HeroScene layout={layout} active={inView} onReady={onReady} onWeak={onWeak} />
+                    <div className="absolute inset-0 transition-opacity duration-500" style={{ opacity: liveReady ? 1 : 0 }}>
+                        {!capture && <div className="absolute inset-0 bg-cream" />}
+                        <div className="absolute inset-x-0 top-0" style={{ bottom: capture ? 0 : -BELOW }}>
+                        <HeroScene layout={layout} below={capture ? 0 : BELOW} active={inView} onReady={onReady} onWeak={onWeak} />
+                        </div>
                     </div>
                 )}
             </div>

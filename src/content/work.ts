@@ -113,7 +113,7 @@ export const work: Discipline[] = [
                     'One reel from the calendar was published on 18 November 2026.',
                 ],
                 tiles: [
-                    t('ekaya-decors/logo', 834, 507, 'Ekaya Decors logo, white on black'),
+                    t('ekaya-decors/logo', 824, 497, 'Ekaya Decors logo, white on black'),
                 ],
                 note: 'The posts and the reel will be added here once the files arrive.',
                 sources: ['7-CONTENT-NOTES.txt, project media and videos sections', 'ekaya.png'],
