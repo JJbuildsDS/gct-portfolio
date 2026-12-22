@@ -44,7 +44,7 @@ export default function Nav() {
                     </a>
                 ))}
             </div>
-            <a href="#contact" className="pointer-events-auto flex h-12 items-center rounded-full bg-red px-5 text-[15px] font-semibold text-cream ring-1 ring-cream/25 transition-colors duration-200 hover:bg-red-600">
+            <a href="#contact" className="pointer-events-auto flex h-12 items-center rounded-full bg-red px-5 text-[15px] font-semibold text-cream ring-2 ring-cream transition-colors duration-200 hover:bg-red-600">
                 Contact
             </a>
         </nav>

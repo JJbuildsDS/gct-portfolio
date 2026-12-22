@@ -199,6 +199,6 @@ html.lenis body {
 }
 @media (min-width: 1024px) {
     .hero-title {
-        font-size: min(7.4vw, 13vh, 124px);
+        font-size: min(6.7vw, 11.4vh, 116px);
     }
 }

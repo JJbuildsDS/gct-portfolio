@@ -32,18 +32,18 @@ const hop = (from: THREE.Vector3, to: THREE.Vector3, height: number, dur: number
 const act = (pos: THREE.Vector3, yaw: number, clip: Clip, dur: number): Act => ({ kind: 'act', pos, yaw, clip, dur })
 
 const T = TABLE_Y
-const plate = v(-0.3, T, 0.35)
-const peek = v(1.12, 0, -1.2)
-export const WAVE_POINT = v(1.1, 0, 1.5)
+const plate = v(-0.3, T, 0.38)
+const peek = v(1.5, 0, -1.15)
+export const WAVE_POINT = v(1.2, 0, 1.45)
 
 const segments: Segment[] = [
     act(plate, FACE_CAMERA, 'Idle', 1.8),
     act(plate, 1.2, 'Karate_Chop', 1.73),
-    run([plate, v(-0.8, T, 0.38), v(-1.38, T, 0.36)], 1.4),
-    hop(v(-1.38, T, 0.36), v(-2.3, 0, 0.7), 0.3, 0.5),
-    run([v(-2.3, 0, 0.7), v(-2.65, 0, 0), v(-2.3, 0, -1.0), v(-1.2, 0, -1.45), v(0.2, 0, -1.45), peek], 2.0),
+    run([plate, v(-0.8, T, 0.38), v(-1.38, T, 0.38)], 1.4),
+    hop(v(-1.38, T, 0.38), v(-2.3, 0, 0.7), 0.3, 0.5),
+    run([v(-2.3, 0, 0.7), v(-2.65, 0, 0), v(-2.55, 0, -0.9), v(-2.2, 0, -1.75), v(-1.0, 0, -1.7), v(0.4, 0, -1.6), peek], 2.9),
     act(peek, FACE_CAMERA, 'Peek', 1.3),
-    run([peek, v(2.1, 0, -0.9), v(2.6, 0, 0.2), v(2.1, 0, 1.2), WAVE_POINT], 2.0),
+    run([peek, v(1.95, 0, -0.6), v(2.4, 0, 0.3), v(2.1, 0, 1.2), WAVE_POINT], 2.0),
     act(WAVE_POINT, FACE_CAMERA, 'Wave', 1.5),
     run([WAVE_POINT, v(1.9, 0, 1.3), v(2.3, 0, 0.6)], 1.8),
     hop(v(2.3, 0, 0.6), v(1.42, T, 0.36), 0.45, 0.55),

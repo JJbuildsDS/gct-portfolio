@@ -345,34 +345,34 @@ function Headphones() {
 /** A freestanding board behind the table, pinned with brand graphics. */
 function Pinboard({ rooster, shadesRed, shadesCream, curtain }: { rooster: THREE.Texture; shadesRed: THREE.Texture; shadesCream: THREE.Texture; curtain: THREE.Texture }) {
     const notes: [number, number, number, string][] = [
-        [-0.12, 0.42, 0.1, brand.ghee],
-        [0.03, 0.34, -0.08, brand.red100],
-        [-0.1, 0.24, -0.05, brand.cream50],
-        [0.84, -0.42, 0.06, brand.ghee],
-        [-0.92, -0.44, -0.1, brand.cream50],
+        [-0.32, 0.36, 0.1, brand.ghee],
+        [-0.31, 0.19, -0.08, brand.red100],
+        [0.7, 0.36, -0.06, brand.cream50],
+        [0.71, 0.2, 0.08, brand.ghee],
+        [-0.33, 0.02, 0.05, brand.cream50],
     ]
     return (
         <group>
-            <Box size={[2.2, 1.34, 0.05]} position={[0, 1.3, 0]} color={brand.black} radius={0.03} />
-            <Box size={[2.1, 1.24, 0.02]} position={[0, 1.3, 0.02]} color={brand.cream200} radius={0.012} />
+            <Box size={[2.5, 1.18, 0.05]} position={[0, 1.24, 0]} color={brand.black} radius={0.03} />
+            <Box size={[2.4, 1.08, 0.02]} position={[0, 1.24, 0.02]} color={brand.cream200} radius={0.012} />
             <Box size={[0.08, 0.66, 0.08]} position={[-0.9, 0.33, 0]} color={brand.black} radius={0.03} />
             <Box size={[0.08, 0.66, 0.08]} position={[0.9, 0.33, 0]} color={brand.black} radius={0.03} />
             <Box size={[0.1, 0.06, 0.6]} position={[-0.9, 0.03, 0]} color={brand.black} />
             <Box size={[0.1, 0.06, 0.6]} position={[0.9, 0.03, 0]} color={brand.black} />
-            <group position={[0, 1.3, 0.032]}>
-                <group position={[-0.62, 0.05, 0]} rotation={[0, 0, 0.035]}>
+            <group position={[0, 1.24, 0.032]}>
+                <group position={[-0.78, 0.06, 0]} rotation={[0, 0, 0.035]}>
                     <Flat size={[0.6, 0.8]} color={brand.red} />
                     <Flat size={[0.56, 0.56]} position={[0, -0.02, 0.002]} map={rooster} />
                 </group>
-                <Flat size={[0.42, 0.56]} position={[0.42, 0.22, 0]} rotation={[0, 0, -0.05]} map={shadesCream} />
-                <Flat size={[0.36, 0.48]} position={[0.84, 0.12, 0.001]} rotation={[0, 0, 0.06]} map={curtain} />
-                <Flat size={[0.36, 0.48]} position={[0.36, -0.3, 0.002]} rotation={[0, 0, 0.04]} map={shadesRed} />
+                <Flat size={[0.42, 0.56]} position={[0.44, 0.16, 0]} rotation={[0, 0, -0.05]} map={shadesCream} />
+                <Flat size={[0.36, 0.48]} position={[0.93, 0.16, 0.001]} rotation={[0, 0, 0.06]} map={curtain} />
+                <Flat size={[0.36, 0.48]} position={[0.0, 0.16, 0.002]} rotation={[0, 0, 0.04]} map={shadesRed} />
                 {notes.map(([x, y, r, color], i) => (
                     <Flat key={i} size={[0.13, 0.13]} position={[x, y, 0.003]} rotation={[0, 0, r]} color={color} />
                 ))}
                 {[
-                    [-0.2, -0.3],
-                    [-0.02, -0.34],
+                    [-0.36, -0.2],
+                    [0.28, -0.27],
                 ].map(([x, y], i) => (
                     <group key={i} position={[x, y, 0.003]} rotation={[0, 0, i ? -0.08 : 0.1]}>
                         <Flat size={[0.17, 0.2]} color={brand.cream50} />
@@ -418,8 +418,8 @@ function Softbox() {
                 const a = (i / 3) * Math.PI * 2
                 return <Cyl key={i} r={0.016} h={0.5} position={[Math.cos(a) * 0.2, 0.12, Math.sin(a) * 0.2]} rotation={[Math.sin(a) * 1.0, 0, -Math.cos(a) * 1.0]} color={brand.black} seg={10} />
             })}
-            <Cyl r={0.02} h={1.55} position={[0, 0.95, 0]} color={brand.black} seg={12} />
-            <group position={[0, 1.8, 0.05]} rotation={[0.25, 0.5, 0]}>
+            <Cyl r={0.02} h={1.2} position={[0, 0.78, 0]} color={brand.black} seg={12} />
+            <group position={[0, 1.45, 0.05]} rotation={[0.15, 0.55, 0]}>
                 <Box size={[0.62, 0.62, 0.16]} color={brand.black} radius={0.05} />
                 <Flat size={[0.54, 0.54]} position={[0, 0, 0.082]} color={brand.cream50} />
             </group>
@@ -436,14 +436,60 @@ function RingLight() {
                 return <Cyl key={i} r={0.015} h={0.44} position={[Math.cos(a) * 0.17, 0.11, Math.sin(a) * 0.17]} rotation={[Math.sin(a) * 1.0, 0, -Math.cos(a) * 1.0]} color={brand.black} seg={10} />
             })}
             <Cyl r={0.018} h={1.0} position={[0, 0.68, 0]} color={brand.black} seg={12} />
-            <group position={[0, 1.42, 0]} rotation={[0, -0.9, 0]}>
-                <mesh castShadow>
+            <group position={[0, 1.42, 0]} rotation={[0, 0.1, 0]}>
+                <mesh castShadow material={matte(brand.black)}>
+                    <torusGeometry args={[0.24, 0.045, 12, 40]} />
+                </mesh>
+                <mesh position={[0, 0, 0.022]}>
                     <torusGeometry args={[0.24, 0.032, 12, 40]} />
                     <meshBasicMaterial color={brand.cream50} toneMapped={false} />
                 </mesh>
                 <Box size={[0.1, 0.19, 0.016]} color={brand.black} radius={0.006} />
                 <Flat size={[0.085, 0.17]} position={[0, 0, 0.009]} color={brand.red} />
             </group>
+        </group>
+    )
+}
+
+/** A stacked steel lunchbox. */
+function Tiffin() {
+    return (
+        <group>
+            {[0, 1, 2].map((i) => (
+                <group key={i} position={[0, i * 0.075, 0]}>
+                    <Cyl r={0.08} h={0.07} position={[0, 0.035, 0]} material={steel()} />
+                    <Cyl r={0.084} h={0.01} position={[0, 0.07, 0]} color={brand.red} />
+                </group>
+            ))}
+            <Cyl r={0.07} h={0.02} position={[0, 0.24, 0]} material={steel()} />
+            <mesh position={[0, 0.24, 0]} castShadow material={matte(brand.black)}>
+                <torusGeometry args={[0.075, 0.011, 10, 24, Math.PI]} />
+            </mesh>
+        </group>
+    )
+}
+
+/** A toy auto rickshaw in Delhi's green and yellow. */
+function Auto() {
+    const wheel = (p: V3) => (
+        <group position={p} rotation={[Math.PI / 2, 0, 0]}>
+            <Cyl r={0.085} h={0.055} color={brand.black} />
+            <Cyl r={0.04} h={0.06} color={brand.cream300} />
+        </group>
+    )
+    return (
+        <group>
+            <Box size={[0.62, 0.2, 0.34]} position={[-0.02, 0.2, 0]} color={scene.leaf} radius={0.07} />
+            <Box size={[0.2, 0.17, 0.26]} position={[0.29, 0.19, 0]} color={scene.leaf} radius={0.07} />
+            <Box size={[0.1, 0.22, 0.32]} position={[-0.27, 0.4, 0]} color={brand.ghee} radius={0.03} />
+            <Box size={[0.56, 0.08, 0.36]} position={[-0.05, 0.53, 0]} color={brand.ghee} radius={0.038} />
+            <Box size={[0.03, 0.26, 0.03]} position={[0.2, 0.4, 0.15]} rotation={[0, 0, 0.12]} color={brand.black} radius={0.01} />
+            <Box size={[0.03, 0.26, 0.03]} position={[0.2, 0.4, -0.15]} rotation={[0, 0, 0.12]} color={brand.black} radius={0.01} />
+            <Box size={[0.2, 0.09, 0.27]} position={[-0.16, 0.33, 0]} color={brand.black} radius={0.03} />
+            <Ball r={0.032} position={[0.39, 0.23, 0]} color={brand.cream50} />
+            {wheel([0.29, 0.085, 0])}
+            {wheel([-0.2, 0.085, 0.15])}
+            {wheel([-0.2, 0.085, -0.15])}
         </group>
     )
 }
@@ -480,11 +526,17 @@ export default function Set({ settle }: { settle: boolean }) {
             <Drop i={d()} settle={settle} position={[-0.25, 0, -1.0]}>
                 <Pinboard rooster={rooster} shadesRed={tex.shadesRed} shadesCream={tex.shadesCream} curtain={tex.curtain} />
             </Drop>
-            <Drop i={d()} settle={settle} position={[-1.47, T, -0.44]} rotation={[0, 0.25, 0]}>
+            <Drop i={d()} settle={settle} position={[-1.47, T, -0.44]} rotation={[0, -0.75, 0]}>
                 <Lamp />
             </Drop>
-            <Drop i={d()} settle={settle} position={[-1.34, T, -0.05]}>
+            <Drop i={d()} settle={settle} position={[-1.36, T, -0.16]}>
                 <PencilPot />
+            </Drop>
+            <Drop i={d()} settle={settle} position={[-1.52, T, 0.02]}>
+                <Tiffin />
+            </Drop>
+            <Drop i={d()} settle={settle} position={[-1.95, 0, 1.3]} rotation={[0, 0.25, 0]}>
+                <Auto />
             </Drop>
             <Drop i={d()} settle={settle} position={[-0.98, T, -0.2]} rotation={[0, 0.3, 0]}>
                 <Laptop mark={mark} />
@@ -537,13 +589,13 @@ export default function Set({ settle }: { settle: boolean }) {
             <Drop i={d()} settle={settle} position={[-0.95, 0, 1.2]}>
                 <Stool />
             </Drop>
-            <Drop i={d()} settle={settle} position={[-1.85, 0, 1.55]} rotation={[0, 0.5, 0]}>
+            <Drop i={d()} settle={settle} position={[0.45, 0, -0.05]} rotation={[0, 0.3, 0]}>
                 <Carton />
             </Drop>
-            <Drop i={d()} settle={settle} position={[-2.95, 0, -1.55]} rotation={[0, 0.4, 0]}>
+            <Drop i={d()} settle={settle} position={[-2.15, 0, -1.35]} rotation={[0, 0.2, 0]}>
                 <Softbox />
             </Drop>
-            <Drop i={d()} settle={settle} position={[3.05, 0, 1.2]}>
+            <Drop i={d()} settle={settle} position={[2.1, 0, -1.55]}>
                 <RingLight />
             </Drop>
         </group>

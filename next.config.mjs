@@ -6,6 +6,7 @@ const staticRoutes = ['avantus', 'avantus_v2', 'avantus_v3', 'peppermint_insta_d
 /** @type {import('next').NextConfig} */
 const nextConfig = {
     reactStrictMode: true,
+    devIndicators: false,
     poweredByHeader: false,
     agentRules: false,
     async rewrites() {

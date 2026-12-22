@@ -129,7 +129,7 @@ export default function RoosterActor({ still }: { still: boolean }) {
     })
 
     return (
-        <group ref={root}>
+        <group ref={root} scale={1.4}>
             <primitive object={rig.scene} />
         </group>
     )

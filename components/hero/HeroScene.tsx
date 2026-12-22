@@ -8,6 +8,7 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { Suspense, useEffect, useRef } from 'react'
 import * as THREE from 'three'
 import { brand } from '@/lib/brandbook'
+import { ROAM_LENGTH } from '@/lib/roam'
 import { stage } from '@/lib/stage'
 import RoosterActor from './RoosterActor'
 import Set from './Set'
@@ -34,14 +35,14 @@ function Rig({ capture }: { capture: boolean }) {
         const cam = camera as THREE.PerspectiveCamera
         // Wide screens: the set sits low and right, leaving the top left for
         // the headline. Tall screens: pull back so the table still fits.
-        const pull = Math.max(1, 1.5 / aspect)
+        const pull = aspect > 1.2 ? Math.max(1, 1.5 / aspect) : 1.6
         const k = capture ? 1 : 1 - Math.exp(-4 * Math.min(dt, 0.1))
         offset.current.x += ((capture ? 0 : stage.pointerX * 0.18) - offset.current.x) * k
         offset.current.y += ((capture ? 0 : -stage.pointerY * 0.1) - offset.current.y) * k
         cam.position.set(EYE.x * pull + offset.current.x, EYE.y * pull + offset.current.y, EYE.z * pull)
         cam.lookAt(TARGET)
-        const shiftX = aspect > 1.2 ? -0.1 : 0
-        const shiftY = aspect > 1.2 ? 0.17 : 0.1
+        const shiftX = aspect > 1.2 ? -0.025 : 0
+        const shiftY = aspect > 1.2 ? 0.225 : 0.04
         cam.setViewOffset(size.width, size.height, size.width * shiftX, -size.height * shiftY, size.width, size.height)
     })
     return null
@@ -130,6 +131,7 @@ function CaptureBridge() {
     useEffect(() => {
         let now = 0
         ;(window as unknown as { __gctHero: unknown }).__gctHero = {
+            length: ROAM_LENGTH,
             step(dt: number) {
                 now += dt
                 advance(now, true)
