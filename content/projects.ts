@@ -9,6 +9,8 @@
 //   because the project media folder has not been supplied yet. See GAPS.md.
 // - To add a project, add an entry here. Layout code does not change.
 
+import { clientColours as mats } from '@/lib/brandbook'
+
 export type ImageTile = {
     kind: 'image'
     src: string
@@ -66,9 +68,6 @@ const t = (project: string, name: string, w: number, h: number, alt: string, cap
     caption,
     mat,
 })
-
-// Client palettes from the deck, used only as mats behind that client's work.
-const mats = { heritage: '#5C4133', parchment: '#DCD2C3', yummave: '#C392C2', arcadeBlue: '#54C8E8', arcadePink: '#D92568', arcadeBlack: '#1A1A1D', film: '#000000', brewGreen: '#30432F', brewBlue: '#D6E8FE' }
 
 const hotel = 'Hotel Tushar Elegant, Kavi Nagar, Ghaziabad'
 const summer = '23 Jun to 20 Sep 2026'

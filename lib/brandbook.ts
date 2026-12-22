@@ -42,6 +42,9 @@ export const scene = {
     shadow: '#5A001E',
 } as const
 
+/** Clients' own palettes, read off their brand pages in the deck. Used behind small images. */
+export const clientColours = { heritage: '#5C4133', parchment: '#DCD2C3', yummave: '#C392C2', arcadeBlue: '#54C8E8', arcadePink: '#D92568', arcadeBlack: '#1A1A1D', film: '#000000', brewGreen: '#30432F', brewBlue: '#D6E8FE' } as const
+
 export const cssVariables = `:root{${Object.entries(brand)
     .map(([name, value]) => `--gct-${name}:${value}`)
     .join(';')}}`

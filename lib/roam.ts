@@ -11,7 +11,8 @@ export type Clip = 'Idle' | 'Run' | 'Peek' | 'Wave' | 'Karate_Chop' | 'Karate_Ki
 type Run = { kind: 'run'; curve: THREE.CatmullRomCurve3; speed: number; dur: number }
 type Hop = { kind: 'hop'; from: THREE.Vector3; to: THREE.Vector3; height: number; dur: number }
 type Act = { kind: 'act'; pos: THREE.Vector3; yaw: number; clip: Clip; dur: number }
-type Segment = Run | Hop | Act
+type Pop = { kind: 'pop'; pos: THREE.Vector3; height: number; dur: number }
+type Segment = Run | Hop | Act | Pop
 
 export type RoamSample = {
     pos: THREE.Vector3
@@ -31,9 +32,14 @@ const run = (points: THREE.Vector3[], speed: number): Run => {
 const hop = (from: THREE.Vector3, to: THREE.Vector3, height: number, dur: number): Hop => ({ kind: 'hop', from, to, height, dur })
 const act = (pos: THREE.Vector3, yaw: number, clip: Clip, dur: number): Act => ({ kind: 'act', pos, yaw, clip, dur })
 
+/** Straight up from behind something, a look over the top, and down again. */
+const pop = (pos: THREE.Vector3, height: number, dur: number): Pop => ({ kind: 'pop', pos, height, dur })
+const easeOutBack = (p: number) => 1 + 2.2 * Math.pow(p - 1, 3) + 1.2 * Math.pow(p - 1, 2)
+
 const T = TABLE_Y
 const plate = v(-0.3, T, 0.38)
 const peek = v(1.5, 0, -1.15)
+const behind = v(-0.2, 0, -1.4) // the middle of the board
 
 export type Lap = {
     segments: Segment[]
@@ -49,7 +55,9 @@ const opening = (): Segment[] => [
     act(plate, 1.2, 'Karate_Chop', 1.73),
     run([plate, v(-0.8, T, 0.38), v(-1.38, T, 0.38)], 1.4),
     hop(v(-1.38, T, 0.38), v(-2.3, 0, 0.7), 0.3, 0.5),
-    run([v(-2.3, 0, 0.7), v(-2.65, 0, 0), v(-2.55, 0, -0.9), v(-2.2, 0, -1.75), v(-1.0, 0, -1.7), v(0.4, 0, -1.6), peek], 2.9),
+    run([v(-2.3, 0, 0.7), v(-2.65, 0, 0), v(-2.55, 0, -0.9), v(-2.2, 0, -1.7), v(-1.0, 0, -1.5), behind], 3.2),
+    pop(behind, 1.44, 1.5),
+    run([behind, v(0.7, 0, -1.5), peek], 3.2),
     act(peek, FACE_CAMERA, 'Peek', 1.3),
 ]
 const land = v(1.42, T, 0.36)
@@ -76,7 +84,7 @@ const tall = lap(
         hop(side, land, 0.45, 0.55),
         run([land, v(0.6, T, 0.38), plate], 1.4),
     ],
-    7,
+    9,
     front,
 )
 
@@ -90,7 +98,7 @@ const wide = lap(
         run([land, v(0.6, T, 0.38), plate], 1.4),
         act(plate, FACE_CAMERA, 'Wave', 1.5),
     ],
-    7,
+    9,
     corner,
 )
 
@@ -122,6 +130,15 @@ export function sampleRoam({ segments, starts, length }: Lap, time: number, out:
         out.clip = 'Run'
         out.clipTime = null
         out.runRate = seg.speed / 1.8
+    } else if (seg.kind === 'pop') {
+        const up = easeOutBack(Math.min(1, local / 0.32))
+        const down = Math.max(0, (local - (seg.dur - 0.26)) / 0.26)
+        out.pos.copy(seg.pos)
+        out.pos.y += seg.height * up * (1 - down * down)
+        out.yaw = FACE_CAMERA
+        out.clip = 'Idle'
+        out.clipTime = null
+        out.runRate = 1
     } else {
         out.pos.lerpVectors(seg.from, seg.to, s)
         out.pos.y += 4 * seg.height * s * (1 - s)
