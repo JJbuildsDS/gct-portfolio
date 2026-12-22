@@ -8,6 +8,8 @@ export type StageMode = 'live' | 'lite' | 'still'
 
 let decided: StageMode | null = null
 let pending: Promise<void> | null = null
+/** True when the address asks for a mode, so the speed check leaves it alone. */
+export let forcedMode = false
 const listeners = new Set<(m: StageMode) => void>()
 
 function set(m: StageMode) {
@@ -21,11 +23,21 @@ export function setMode(m: StageMode) {
 
 async function decide() {
     const forced = new URLSearchParams(location.search).get('stage')
-    if (forced === 'live' || forced === 'lite' || forced === 'still') return set(forced)
+    if (forced === 'live' || forced === 'lite' || forced === 'still') {
+        forcedMode = true
+        return set(forced)
+    }
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return set('still')
     if (innerWidth < 1024 || matchMedia('(pointer: coarse)').matches) return set('lite')
     const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
     if (saveData) return set('lite')
+    // The browser itself says when 3D would run without a graphics card.
+    const probe = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true })
+    if (!probe) return set('lite')
+    const card = probe.getExtension('WEBGL_debug_renderer_info')
+    const software = card && /swiftshader|llvmpipe|softpipe|basic render|software/i.test(String(probe.getParameter(card.UNMASKED_RENDERER_WEBGL)))
+    if (software) return set('lite')
+    probe.getExtension('WEBGL_lose_context')?.loseContext()
     try {
         const { getGPUTier } = await import('detect-gpu')
         const gpu = await getGPUTier({ benchmarksURL: '/site/gpu' })

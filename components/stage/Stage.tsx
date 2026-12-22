@@ -7,6 +7,7 @@ import * as THREE from 'three'
 import { Kitchen } from './Kitchen'
 import { RoosterBrain, type Clip } from './brain'
 import { setColours } from '@/lib/brand-book'
+import { forcedMode, setMode } from '@/lib/mode'
 import { camPitchDeg, camYawDeg, roosterSize, stage, stallFrame } from '@/lib/stage'
 
 export type StageVariant = 'site' | 'poster' | 'sprite'
@@ -19,6 +20,39 @@ const MODEL = '/site/models/rooster.glb'
 /** The rooster model is 0.5 m tall. In the stall it is the star, so it is drawn larger. */
 const BIG = 2.2
 const LOOPING: Clip[] = ['Idle', 'Run']
+
+/**
+ * Watches the real frame rate. Under about 42 fps it draws fewer pixels, in two
+ * steps. If that is still under about 26 fps the page moves to the pre-rendered
+ * hero, so a slow machine is never left with a slow page.
+ */
+function useSpeedGuard(on: boolean) {
+    const setDpr = useThree((s) => s.setDpr)
+    const g = useRef({ warm: 0, time: 0, frames: 0, step: 0, long: 0 })
+    useFrame((_, delta) => {
+        const w = g.current
+        if (!on || forcedMode) return
+        // One long frame is a tab coming back. Several in a row is a slow machine.
+        w.long = delta > 0.4 ? w.long + 1 : 0
+        if (w.long === 1) return
+        if (w.warm < 1.5) {
+            w.warm += delta
+            return
+        }
+        w.time += delta
+        w.frames++
+        if (w.time < 2) return
+        const fps = w.frames / w.time
+        w.time = w.frames = 0
+        if (fps > 42) return
+        if (fps < 12) setMode('lite')
+        else if (w.step < 2) {
+            w.step++
+            w.warm = 1
+            setDpr(Math.min(devicePixelRatio, w.step === 1 ? 1.25 : 1))
+        } else if (fps < 26) setMode('lite')
+    })
+}
 
 function cameraPosition() {
     const yaw = (camYawDeg * Math.PI) / 180
@@ -99,6 +133,8 @@ function Scene({ variant, frozen }: { variant: StageVariant; frozen: boolean }) 
     }, [cam, gl, brain, rig])
 
     const tmp = useMemo(() => new THREE.Vector3(), [])
+
+    useSpeedGuard(variant === 'site')
 
     useFrame((state, delta) => {
         const dt = Math.min(delta, 0.05)

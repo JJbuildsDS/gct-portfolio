@@ -1,9 +1,10 @@
 'use client'
 
-import { useMemo, useRef } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { RoundedBox, useTexture } from '@react-three/drei'
 import * as THREE from 'three'
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import { palette, setColours } from '@/lib/brand-book'
 
 // The stall: a small Delhi kitchen counter built from plain rounded shapes.
@@ -322,6 +323,57 @@ function Radio({ p, m }: { p: V3; m: Mats }) {
 }
 
 /** Wall clock that shows the time in Delhi. */
+/**
+ * Draws everything in the stall that never moves as one mesh per material, so the
+ * graphics card gets a few dozen draw calls and not several hundred. Groups
+ * marked `userData.live` (clock hands, steam) are left alone.
+ */
+function useMerged(root: React.RefObject<THREE.Group | null>) {
+    useEffect(() => {
+        const group = root.current
+        if (!group) return
+        group.updateWorldMatrix(true, true)
+        const toRoot = group.matrixWorld.clone().invert()
+        const sets = new Map<string, { from: THREE.Mesh; parts: THREE.BufferGeometry[]; meshes: THREE.Mesh[] }>()
+        const walk = (o: THREE.Object3D) => {
+            if (o.userData.live || !o.visible) return
+            const mesh = o as THREE.Mesh
+            if (mesh.isMesh && !(mesh as THREE.InstancedMesh).isInstancedMesh) {
+                const g = mesh.geometry
+                const key = [(mesh.material as THREE.Material).uuid, mesh.castShadow, mesh.receiveShadow, !!g.index, Object.keys(g.attributes).sort()].join()
+                const set = sets.get(key) ?? { from: mesh, parts: [], meshes: [] }
+                set.parts.push(g.clone().applyMatrix4(toRoot.clone().multiply(mesh.matrixWorld)))
+                set.meshes.push(mesh)
+                sets.set(key, set)
+            }
+            o.children.forEach(walk)
+        }
+        group.children.forEach(walk)
+        const made: THREE.Mesh[] = []
+        const hidden: THREE.Mesh[] = []
+        for (const { from, parts, meshes } of sets.values()) {
+            const geometry = parts.length > 1 ? mergeGeometries(parts) : null
+            parts.forEach((g) => g.dispose())
+            if (!geometry) continue
+            const mesh = new THREE.Mesh(geometry, from.material)
+            mesh.castShadow = from.castShadow
+            mesh.receiveShadow = from.receiveShadow
+            made.push(mesh)
+            hidden.push(...meshes)
+        }
+        // Layers, not `visible`: hiding a mesh would hide the live parts inside it.
+        hidden.forEach((m) => m.layers.disableAll())
+        made.forEach((m) => group.add(m))
+        return () => {
+            hidden.forEach((m) => m.layers.enable(0))
+            made.forEach((m) => {
+                group.remove(m)
+                m.geometry.dispose()
+            })
+        }
+    }, [root])
+}
+
 /** Toy steam: a few solid puffs that rise, swell and shrink away. `every` divides 12 s so the phone loop closes. */
 function Steam({ p, m, size = 0.05, rise = 0.5, every = 3, lean = 0.06 }: { p: V3; m: Mats; size?: number; rise?: number; every?: number; lean?: number }) {
     const N = 4
@@ -335,7 +387,7 @@ function Steam({ p, m, size = 0.05, rise = 0.5, every = 3, lean = 0.06 }: { p: V
         })
     })
     return (
-        <group ref={group} position={p}>
+        <group ref={group} position={p} userData={{ live: true }}>
             {Array.from({ length: N }).map((_, i) => (
                 <mesh key={i} material={m.steam}>
                     <sphereGeometry args={[1, 16, 12]} />
@@ -367,10 +419,10 @@ function DelhiClock({ p, m, frozen }: { p: V3; m: Mats; frozen: boolean }) {
             {[0, 1, 2, 3].map((i) => (
                 <Ball key={i} r={0.009} p={[Math.sin((i * Math.PI) / 2) * 0.115, Math.cos((i * Math.PI) / 2) * 0.115, 0.02]} mat={m.ink} />
             ))}
-            <group ref={hour} position={[0, 0, 0.022]}>
+            <group ref={hour} position={[0, 0, 0.022]} userData={{ live: true }}>
                 <Block size={[0.02, 0.075, 0.008]} p={[0, 0.03, 0]} mat={m.ink} radius={0.004} shadow={false} />
             </group>
-            <group ref={minute} position={[0, 0, 0.03]}>
+            <group ref={minute} position={[0, 0, 0.03]} userData={{ live: true }}>
                 <Block size={[0.013, 0.11, 0.008]} p={[0, 0.048, 0]} mat={m.ink} radius={0.004} shadow={false} />
             </group>
             <Ball r={0.013} p={[0, 0, 0.036]} mat={m.red} />
@@ -415,8 +467,11 @@ export function Kitchen({ frozen = false }: { frozen?: boolean }) {
     )
     const valance = useMemo(() => Array.from({ length: 12 }).map((_, i) => -1.58 + i * (3.26 / 11)), [])
 
+    const root = useRef<THREE.Group>(null)
+    useMerged(root)
+
     return (
-        <group>
+        <group ref={root}>
             {/* Floor */}
             <Block size={[3.86, 0.16, 2.96]} p={[0, -0.08, 0.26]} mat={m.red700} radius={0.075} />
             <mesh position={[0.04, 0.002, 0.33]} rotation={[-Math.PI / 2, 0, 0]} material={floorMat} receiveShadow>

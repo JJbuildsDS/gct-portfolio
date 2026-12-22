@@ -13,6 +13,36 @@ Studio GCT portfolio website. Read this, `CREDITS.md` and `GAPS.md` at the start
 | 4. Portfolio | Not started |
 | 5. Mobile and launch | Not started |
 
+## Rooster-only site, kitchen run version (22 Dec 2026)
+
+On 21 Dec 2026 Jasraaj paused the founders and asked for a site with only the rooster as the hero character: it runs around the hero, then follows the visitor down the page. Five versions were built side by side. This branch, `claude/project-thread-ws1qdj`, is the kitchen run. It is not merged and not in production.
+
+What is built:
+- Next.js 16 (App Router), React Three Fiber, GSAP, Lenis and Tailwind. The home page is `app/page.tsx`; copy and media lists are in `content/`; colours are in `lib/brand-book.ts` and the matching variables in `app/globals.css`.
+- Hero: a kitchen stall modelled in code (`components/stage/Kitchen.tsx`) with the rooster from Phase 2B lapping the table. The wall clock shows Delhi time. On scroll the rooster hops off and lands on a red path that runs down the page and changes sides between sections; it runs across with it (`components/stage/brain.ts`).
+- Small plays, each short and never over text: chops the rule above a project, kicks a carousel along, bows, waves. Clicking the rooster also gets a move.
+- Work in three groups (Brands, Social, Film on black behind red curtains), then About, Contact and footer.
+- Phones, tablets and weak graphics get a 12 second loop filmed from the same scene and a sprite rooster beside the nav. Reduced motion gets one still picture and no rooster on the page. `?stage=live`, `?stage=lite` and `?stage=still` force each one for checking.
+- A speed check on desktop: if the page runs slowly it first draws fewer pixels, then moves to the loop.
+- The earlier site is at `/legacy`, built from the untouched `sources/` and `static/` by `scripts/build-legacy.mjs`. Every folder in `static/` with its own `index.html`, and `pdf.html`, keeps its address at the root. New ones added to `static/` are picked up by themselves. Main was merged on 22 Dec, so the January sample pages are included.
+
+To re-film the phone hero after changing the scene: `GCT_CAPTURE=1 npx next build`, `npx next start -p 3100`, then `node scripts/capture-hero.mjs poster`, `loop` (with `LOOP_SECONDS=12`) and `sprites`. The posters and the sprite sheet are written as PNG to `/tmp/gct-capture` and saved as WebP by hand.
+
+Tested, all in headless Chromium with software graphics:
+- `npm run build` passes, TypeScript included.
+- Looked at from top to bottom at 1440 x 900 (live, light and still), 390 x 844 and 768 x 1024. First screens and some sections at 1920 x 1080, 1024 x 768, 360 x 640 and 844 x 390. No sideways overflow and no page errors at any of them.
+- The run across the path was stepped at 60 steps a second at all three crossings, down and up.
+- Keyboard: every control is reached in order with a visible focus ring. All images have alt attributes. Headings are in order.
+- `/legacy`, `/avantus`, `/avantus_v2`, `/avantus_v3`, `/pdf`, `/peppermint_insta_dec26` and `/pepperpods_insta_dec26` opened in the browser. `/avantus_v4mult`, `/ppds_IG_jan_sample`, `/ppmint_ads_v1` and `/ppmnt_IG_jan_v1` answered 200 but were not looked at.
+- First load: about 1.0 MB on a phone, about 1.5 MB on desktop with the live scene. The rooster model is 127 KB sent; the stall is code. Largest Contentful Paint 1.3 s on a simulated phone (1.6 Mbps, 150 ms delay, processor slowed four times) from a local server, layout shift 0.
+- The live hero draws in 86 calls and about 223,000 triangles a frame, shadows included.
+
+Not tested: real frame rates (software graphics cannot give one), any real phone, tablet or laptop, Safari, Firefox, a screen reader.
+
+Not built: the play that briefly holds the scroll. Project blocks for the German Embassy, Quratr, live events and AHS.
+
+`CLAUDE.md` and `PRD.md` were left as they are. They describe the earlier Vite site and forbid Next.js; the current brief was followed on this branch.
+
 ## Phase 1 outputs
 
 In this repo, on branch `claude/project-thread-qxazqk`:

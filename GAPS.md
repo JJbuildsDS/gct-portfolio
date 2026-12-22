@@ -128,6 +128,19 @@ Checks for Jasraaj, on his own laptop and phone. The full steps are the seven it
 | G10 | The rooster's four karate clips (chop, kick, punch, bow) are new and not yet placed in any scene. Where they play (hero, pop-ins) is not decided | Decide in Phase 3 or 4 |
 | G11 | Round 2 raised the four models from 1,715 KB to 2,474 KB, still under the 5 MB hero budget before the table and props | Check the full hero payload in Phase 3 |
 
+## H. Rooster-only site, kitchen run version (22 Dec 2026)
+
+| # | Gap | Input needed |
+| --- | --- | --- |
+| H1 | Almost all project media is cropped from the deck's slides (about 430 to 890 px wide), so it looks soft on large screens. OMNIYAT has one image, Ekaya has a logo only, and there is no video | The `6-project-media` folder and the videos zip (D1, D3, D4) |
+| H2 | The December and January Instagram previews in `static/` hold sharper Pepper Pods and Pepper Mint work. They are not used in the portfolio because some posts were still scheduled | A yes to show them, and which ones |
+| H3 | Music video view counts are left off, because the deck's numbers do not add up (D5) | The correct counts |
+| H4 | The Pepper Pods client quote is left off (D7). The Pepper Mint sign and wall images are left off (D9) | See D7 and D9 |
+| H5 | No blocks for the German Embassy, Quratr, live events or AHS (D2, D10, D11) | Files and a yes for each |
+| H6 | `/legacy` still spells out the full name behind GCT in its own pages | Say if it should be changed there |
+| H7 | No real frame rate, phone, Safari or Firefox check exists | Jasraaj opens the preview on his laptop and phone |
+| H8 | `CLAUDE.md` and `PRD.md` still describe the earlier site (B1) | A yes to update them once a version is chosen |
+
 ## Recommended next step
 
 Jasraaj's check of the from-scratch founder 1 (G12). Earlier: Jasraaj's approval of the round 2 founders and the rooster's karate clips (G2), or a yes to the Figma Weave test (G1). E5, E6, E8 and E9 can be answered at the same time. A9 (sticker set), D1 (media upload) and B1 (the `CLAUDE.md` conflict) are still needed before Phases 3 and 4.
