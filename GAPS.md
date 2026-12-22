@@ -131,3 +131,19 @@ Checks for Jasraaj, on his own laptop and phone. The full steps are the seven it
 ## Recommended next step
 
 Jasraaj's check of the from-scratch founder 1 (G12). Earlier: Jasraaj's approval of the round 2 founders and the rooster's karate clips (G2), or a yes to the Figma Weave test (G1). E5, E6, E8 and E9 can be answered at the same time. A9 (sticker set), D1 (media upload) and B1 (the `CLAUDE.md` conflict) are still needed before Phases 3 and 4.
+
+## H. Rooster-only site, "masala spice set" version (22 Dec 2026)
+
+| # | Gap | Input needed |
+| --- | --- | --- |
+| H1 | Every project image is a crop from the portfolio deck or an existing preview in this repo, because the media folder and the videos were never uploaded (D1). Small sources (the reel frames, the music video stills, the second Gully Labs image) look soft on large screens, and no video plays | The `6-project-media` folder and the videos |
+| H2 | Pepper Pods and Pepper Mint posts come from the December 2026 previews in this repo. Only posts scheduled before 22 Dec were used | Confirm they went live and may be shown |
+| H3 | Avantus shows the v2 grid, labelled as a design preview with placeholder photography and not live | Which version to show, and the client's sign-off |
+| H4 | Ekaya Decors has a logo and dates only. "Fifteen posts" is the planned calendar in `7-CONTENT-NOTES.txt` | The posts and the 18 November reel |
+| H5 | "+460%" followers (250 to 1,400) has no date range in the deck, so the tile shows none | The dates |
+| H6 | Left off the site for missing facts or permission: German Embassy carnival (D2), Quratr and live events (D10), AHS (D11), the client quote (D7), music video view counts (D5), "50+ projects" (D12), and a client logo row (C6) | As listed in section D |
+| H7 | Gully Labs and Royal Enfield marks are visible because they are part of the campaign art | A written yes to show them |
+| H8 | /legacy still writes out the full name behind GCT in its title and copy (A14). It was not changed | Say if it should be |
+| H9 | This repo's `CLAUDE.md` and `PRD.md` still describe the old Vite build and forbid Next.js. They were left as they are | A yes to update them (B1) |
+| H10 | Vercel's project settings still expect the old `dist` folder, so `vercel.json` now names `.next`. The same file keeps working for the old site only through this branch's build | Nothing, unless the project settings are changed |
+| H11 | Real frame rate, real phones, Safari and Firefox | Only Jasraaj can run these. Open the preview on a laptop and a phone |

@@ -69,9 +69,21 @@ export const STOPS: Stop[] = [
     { at: 7, clip: 'Peek', face: [TIN.x, TIN.z] },
 ]
 
-/** Direction from the set to the camera, on the ground plane (x, z). */
 /** The moment of the routine the posters show: the wave. Same value in scripts/capture.mjs. */
 export const STILL_TIME = 5
+
+/** Yellow footprints on its lane: it has walked through the ghee bowl's spill. [x, z, heading, strength] */
+export const FOOTPRINTS: Array<[number, number, number, number]> = [
+    [2.72, 0.95, -1.0, 1],
+    [2.3, 0.98, -1.15, 0.94],
+    [1.98, 1.36, -1.25, 0.88],
+    [1.5, 1.28, -1.45, 0.8],
+    [1.08, 1.58, -1.5, 0.72],
+    [-0.62, 1.42, -1.6, 0.6],
+    [-1.0, 1.72, -1.6, 0.52],
+]
+
+/** Direction from the set to the camera, on the ground plane (x, z). */
 export const CAMERA_DIRECTION = { x: 0.36, y: 0.38, z: 0.85 }
 /** Phones look down on the set more squarely, so all of it fits a tall screen. */
 export const CAMERA_DIRECTION_TIGHT = { x: 0.16, y: 0.62, z: 0.85 }

@@ -12,7 +12,7 @@ import { useFrame } from '@react-three/fiber'
 import { RoundedBox } from '@react-three/drei'
 import * as THREE from 'three'
 import { palette, spices } from '@/lib/brand'
-import { BOWLS, COUNTER, GARLIC, MORTAR, PLATE, TIN, TIN_FILLS, TRIPOD, type BowlSpec } from './layout'
+import { BOWLS, COUNTER, FOOTPRINTS, GARLIC, MORTAR, PLATE, TIN, TIN_FILLS, TRIPOD, type BowlSpec } from './layout'
 import { createMaterials, fillMaterial, type SetMaterials } from './materials'
 import * as shapes from './geometry'
 
@@ -428,6 +428,61 @@ export function SpiceSet({ clock, fixedTime = false }: SpiceSetProps)
                 </Pop>
             ))}
 
+            {/* Spilt spice by the ghee bowl, and the prints of whoever walked through it */}
+            <Pop order={0} clock={clock}>
+                {[[2.98, 0.62, 0.27], [2.76, 0.78, 0.15], [3.2, 0.92, 0.1], [2.6, 0.6, 0.06]].map(([x, z, r], i) => (
+                    <mesh key={i} position={[x, 0, z]} scale={[r, r * 0.22, r * 0.82]} rotation={[0, i, 0]} material={materials.ghee} receiveShadow>
+                        <sphereGeometry args={[1, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2]} />
+                    </mesh>
+                ))}
+                {FOOTPRINTS.map(([x, z, heading, strength], i) => (
+                    <group key={i} position={[x, 0.004, z]} rotation={[0, heading, 0]} scale={strength * 1.45}>
+                        {[-0.6, 0, 0.6].map((spread) => (
+                            <mesh key={spread} position={[Math.sin(spread) * 0.12, 0, Math.cos(spread) * 0.12]} rotation={[0, spread, 0]} scale={[0.044, 0.006, 0.1]} material={materials.ghee}>
+                                <sphereGeometry args={[1, 12, 8]} />
+                            </mesh>
+                        ))}
+                        <mesh scale={[0.06, 0.006, 0.06]} material={materials.ghee}>
+                            <sphereGeometry args={[1, 12, 8]} />
+                        </mesh>
+                    </group>
+                ))}
+            </Pop>
+
+            {/* Two glasses of cutting chai */}
+            {[[-3.32, 1.42], [-3.02, 1.12]].map(([x, z], i) => (
+                <Pop key={i} order={8 + i} clock={clock} position={[x, 0, z]}>
+                    <mesh position={[0, 0.17, 0]} material={materials.masala} castShadow receiveShadow>
+                        <cylinderGeometry args={[0.135, 0.1, 0.3, 24]} />
+                    </mesh>
+                    <mesh position={[0, 0.322, 0]} material={materials.woodLight}>
+                        <cylinderGeometry args={[0.128, 0.128, 0.012, 24]} />
+                    </mesh>
+                    <mesh position={[0, 0.36, 0]} rotation={[Math.PI / 2, 0, 0]} material={materials.steelSoft}>
+                        <torusGeometry args={[0.142, 0.012, 8, 32]} />
+                    </mesh>
+                    <mesh position={[0, 0.03, 0]} material={materials.steelSoft} castShadow>
+                        <cylinderGeometry args={[0.112, 0.112, 0.06, 24]} />
+                    </mesh>
+                </Pop>
+            ))}
+
+            {/* The studio camera, put down between shots */}
+            <Pop order={10} clock={clock} position={[4.02, 0, 2.1]} rotation={[0, 0.2, 0]}>
+                <RoundedBox args={[0.66, 0.42, 0.26]} radius={0.06} smoothness={4} position={[0, 0.21, 0]} material={materials.black} castShadow receiveShadow />
+                <RoundedBox args={[0.24, 0.12, 0.2]} radius={0.04} smoothness={3} position={[0, 0.45, 0]} material={materials.black} castShadow />
+                <RoundedBox args={[0.67, 0.14, 0.265]} radius={0.03} smoothness={3} position={[0, 0.15, 0]} material={materials.redDeep} />
+                <mesh position={[0, 0.21, 0.2]} rotation={[Math.PI / 2, 0, 0]} material={materials.screen} castShadow>
+                    <cylinderGeometry args={[0.165, 0.175, 0.2, 32]} />
+                </mesh>
+                <mesh position={[0, 0.21, 0.302]} rotation={[Math.PI / 2, 0, 0]} material={materials.steelSoft}>
+                    <torusGeometry args={[0.135, 0.018, 10, 32]} />
+                </mesh>
+                <mesh position={[0.22, 0.44, 0]} material={materials.ghee} castShadow>
+                    <cylinderGeometry args={[0.045, 0.045, 0.05, 20]} />
+                </mesh>
+            </Pop>
+
             {/* Mortar and pestle */}
             <Pop order={6} clock={clock} position={[MORTAR.x, 0, MORTAR.z]}>
                 <mesh geometry={geometry.mortar} scale={MORTAR.radius} material={materials.stone} castShadow receiveShadow />
@@ -459,7 +514,7 @@ export function SpiceSet({ clock, fixedTime = false }: SpiceSetProps)
             <Pop order={9} clock={clock}>
                 <mesh geometry={geometry.chilli} position={[-3.35, 0, 2.0]} rotation={[0, 0.5, 0]} material={materials.red} castShadow />
                 <mesh geometry={geometry.chilli} position={[-3.05, 0, 2.2]} rotation={[0, -0.3, 0]} material={materials.redDeep} castShadow />
-                <mesh geometry={geometry.chilli} position={[3.95, 0, 1.15]} rotation={[0, 2.6, 0]} material={materials.chutney} castShadow />
+                <mesh geometry={geometry.chilli} position={[3.98, 0, 1.0]} rotation={[0, 2.6, 0]} material={materials.chutney} castShadow />
                 <mesh geometry={geometry.chilli} position={[-0.95, 0, 2.5]} rotation={[0, 2.9, 0]} material={materials.red} castShadow />
             </Pop>
 

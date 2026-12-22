@@ -26,6 +26,7 @@ OpenArt spend log for the Studio GCT website. Budget: 300 credits for the whole 
 | 15 Dec 2026 | 2B | None. Round 3, founder 1 rebuilt from scratch in code | Founder 1 from scratch | 0 | 152 |
 | 15 Dec 2026 | 2B | None. Round 4, founder 1 rebuilt in Blender with only the Blender skills plugin's workflow | Founder 1, plugin route | 0 | 152 |
 | 16 Dec 2026 | 2B | None. Round 5, founder 1 sculpted in code and finished in Blender | Founder 1, code route | 0 | 152 |
+| 22 Dec 2026 | Rooster site | None. The set was modelled in code and the loops were filmed from it | Rooster-only site, "masala spice set" version | 0 | 152 |
 
 ## How the price was checked
 
@@ -52,3 +53,9 @@ Asked on 14 Dec 2026: a tool to turn the founder sheets into 3D models. Jasraaj 
 ## Attribution kept from the existing site
 
 The current site (to be moved to /legacy) is a fork of brunosimon/folio-2025 under the MIT licence, with a chicken model by jeremy (CC-BY) and music by Kounine (CC0). Those credits stay with it.
+
+## Used by the rooster-only site (22 Dec 2026)
+
+- Typefaces: Unbounded, Instrument Sans and Space Grotesk, all under the SIL Open Font License, served from the site itself.
+- Graphics card list in `public/site/gpu/`: from the `detect-gpu` package, MIT licence.
+- The rooster is the project's own Phase 2B model, not the chicken from the old site.

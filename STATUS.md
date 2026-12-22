@@ -13,6 +13,34 @@ Studio GCT portfolio website. Read this, `CREDITS.md` and `GAPS.md` at the start
 | 4. Portfolio | Not started |
 | 5. Mobile and launch | Not started |
 
+## Rooster-only site, "masala spice set" version (22 Dec 2026)
+
+On 21 Dec 2026 Jasraaj changed the plan: leave the founders out for now, build the site with only the rooster as the hero, have it go around the hero and then follow the visitor as they scroll. Five versions were built side by side; this is one of them. Branch `claude/project-thread-laa5th`, not merged.
+
+What it is:
+- **Hero.** A kitchen counter set in live 3D: an oversized masala tin, loose spice bowls, mortar, garlic, chillies, chai, a camera, a phone on a ring-light tripod, a clapperboard. The rooster laps the tin, chops at the garlic, waves and peeks into the tin. On the first scroll it leaps off the counter.
+- **Follow.** A small rooster runs along the bottom of the window in step with the scroll, hops over the nav, and kicks up dust in the spice colour of the section. When the scroll stops it goes to the nearest edge, kicks the image strip in view, waves or throws a karate move, then hides and peeks in from the side. It never takes clicks.
+- **Page.** Statement, Brands (Pepper Pods, Pepper Mint, Brew Pods), Social (OMNIYAT, Ekaya Decors, Avantus), Film on black (Gully Labs x Royal Enfield, music video credits), About, contact.
+- **Lighter versions.** Phones, tablets and weak graphics cards get a filmed loop of the same set and a sprite-sheet rooster, which jumps out of the film from the exact spot it stood on. Reduced motion gets a still and no follower.
+
+Where things are:
+- `src/lib/brand.ts`: every colour. `src/data/projects.ts`: every word and figure in the work section, with its source.
+- `src/components/hero/`: `layout.ts` (prop positions, the rooster's lap and stops), `director.ts` (its routine as a function of time), `SpiceSet.tsx`, `HeroScene.tsx`, `Hero.tsx`.
+- `src/components/rooster/`: `followerBrain.ts` (what it does while you scroll), `Follower.tsx` (draws it).
+- `scripts/capture.mjs`: films the stills, loops and sprites from the live scene. Run it again after any change to the set, or the phone version will not match.
+- `scripts/stage-public.mjs`: at build time copies `static/` to `public/` and builds the old Vite site to `public/legacy.html`. `next.config.ts` keeps the old addresses.
+- `?hero=live`, `?hero=lite` and `?hero=still` in the address force one version, for testing.
+
+Commands: `npm run dev`, `npm run build`, `npm start`. The old site still runs with `npm run dev:legacy`.
+
+Tested on 22 Dec 2026 in headless Chromium with software graphics, on the production build:
+- 320x640, 360x740, 390x844, 430x932, 768x1024, 820x1180, 844x390, 1024x768, 1440x900, 1920x1080: no sideways overflow, no text cut off, no console errors.
+- Carousels: drift, pause on hover, drag, buttons, and the rooster's kick. Nav links. Return to the top puts the rooster back in the hero. Tab order and focus rings. Reduced motion.
+- /legacy, /pdf, /avantus, /avantus_v2, /avantus_v3, /pepperpods_insta_dec26 and /peppermint_insta_dec26 opened with no broken images.
+- Largest Contentful Paint on an emulated phone with the processor slowed four times: 1.4 s at 1.6 Mbps, 0.5 s at 9 Mbps. Layout shift 0. First-load weight about 0.9 MB on a phone, about 1.1 MB on desktop with the live 3D.
+
+Not tested: real frame rates, any real phone or laptop, Safari and Firefox, touch gestures by hand, and the Vercel preview itself (it builds, but vercel.app is blocked from the build container).
+
 ## Phase 1 outputs
 
 In this repo, on branch `claude/project-thread-qxazqk`:

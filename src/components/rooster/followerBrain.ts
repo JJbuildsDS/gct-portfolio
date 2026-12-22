@@ -105,7 +105,8 @@ export class FollowerBrain
     {
         const f = this.frame
         const { width, size, nav } = world
-        const edge = size * 0.32
+        // close to the side, so it stands in the page margin and not on the text
+        const edge = size * 0.24
         const left = edge
         const right = width - edge
         const edgeX = () => (this.side < 0 ? left : right)
