@@ -10,6 +10,15 @@ export type Media = {
     caption?: string
 }
 
+/** A tile made of supplied facts, for projects whose artwork is still to come. */
+export type Card = {
+    title: string
+    lines: string[]
+    /** Client colours, shown as swatches. Only ever used inside a client's own tile. */
+    swatches?: string[]
+    tone: 'red' | 'cream' | 'ink'
+}
+
 export type Result = {
     figure: string
     unit?: string
@@ -28,6 +37,7 @@ export type Project = {
     context: string
     approach: string
     media: Media[]
+    cards?: Card[]
     results?: Result[]
     /** Where every fact and figure in this block comes from. */
     source: string

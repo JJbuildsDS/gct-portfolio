@@ -31,8 +31,8 @@ export function roosterSize(vh: number) {
     return Math.min(160, Math.max(112, vh * 0.17))
 }
 
-/** Where the stall sits in the first screen, and how wide it is drawn. */
+/** Where the stall sits in the first screen, and how wide it is drawn. Mirrors --stall-* in globals.css (desktop). */
 export function stallFrame(vw: number, vh: number) {
-    const width = Math.min(vw * 0.6, vh * 1.02, 1040)
-    return { cx: vw * 0.6, cy: vh * 0.615, width }
+    const width = Math.min(vw * 0.74, vh * 1.16, 1320)
+    return { cx: vw * 0.5, cy: vh * 0.64, width }
 }

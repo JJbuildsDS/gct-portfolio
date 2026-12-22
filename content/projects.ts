@@ -72,6 +72,10 @@ export const projects: Project[] = [
             { src: w('brew-pods/logo-grounds'), width: 434, height: 302, alt: 'The Brew Pods logo on four colour grounds', caption: 'Logo on brand colours' },
             { src: w('brew-pods/primary-logo'), width: 433, height: 242, alt: 'The Brew Pods primary logo with its clear space', caption: 'Primary logo' },
         ],
+        cards: [
+            { title: 'Four colours', tone: 'cream', lines: [], swatches: ['#583A2F', '#D6E8FE', '#30432F', '#FAECBD'] },
+            { title: 'Planned, 1 to 15 September 2026', tone: 'ink', lines: ['10 feed posts', '3 stories'] },
+        ],
         source: 'Deck slides 15 and 16',
     },
     {
@@ -86,6 +90,11 @@ export const projects: Project[] = [
             'The captions run on five pillars: launches, residences, milestones, partners, and nation and events. In January 2026 the 20 year series ran 13 posts, with four partner reels for Dorchester Collection, Gilles & Boissier, Foster + Partners and Zaha Hadid Architects.',
         media: [
             { src: w('omniyat/reel-cover'), width: 433, height: 300, alt: 'Cover frame of an OMNIYAT reel showing a tower', caption: 'Top reel by engagement, October 2025' },
+        ],
+        cards: [
+            { title: 'Five pillars', tone: 'red', lines: ['Launches', 'Residences', 'Milestones', 'Partners', 'Nation and events'] },
+            { title: 'The 20 year series', tone: 'cream', lines: ['Dorchester Collection', 'Gilles & Boissier', 'Foster + Partners', 'Zaha Hadid Architects'] },
+            { title: 'What 123 posts were', tone: 'ink', lines: ['79 carousels', '43 reels', '1 static'] },
         ],
         results: [
             { figure: '123', label: 'posts published', period: 'Apr 2025 to Apr 2026' },
@@ -125,6 +134,7 @@ export const projects: Project[] = [
         context: 'Fifteen posts made for the calendar that ran from 16 November to 2 December 2026.',
         approach: 'The calendar included a reel, published on 18 November 2026.',
         media: [{ src: w('ekaya/logo'), width: 834, height: 507, alt: 'Ekaya Decors logo' }],
+        cards: [{ title: '16 November to 2 December 2026', tone: 'red', lines: ['15 posts', '1 reel, published 18 November'] }],
         source: '7-CONTENT-NOTES.txt. The post images have not been supplied yet',
     },
     {
