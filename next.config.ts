@@ -1,8 +1,14 @@
+import { existsSync, readdirSync } from 'node:fs'
+import { join } from 'node:path'
 import type { NextConfig } from 'next'
 
 // Standalone pages that lived at the site root before the new site. They are
-// plain HTML files in public/, so each address is mapped to its file here.
-const rootPages = ['avantus', 'avantus_v2', 'avantus_v3', 'peppermint_insta_dec26', 'pepperpods_insta_dec26']
+// plain HTML in static/, copied to public/ by scripts/build-legacy.mjs, so each
+// address is mapped to its file here. New ones are picked up by themselves.
+const dir = join(process.cwd(), 'static')
+const entries = existsSync(dir) ? readdirSync(dir, { withFileTypes: true }) : []
+const folders = entries.filter((e) => e.isDirectory() && existsSync(join(dir, e.name, 'index.html'))).map((e) => e.name)
+const files = entries.filter((e) => e.isFile() && e.name.endsWith('.html')).map((e) => e.name.slice(0, -5))
 
 const nextConfig: NextConfig = {
     reactStrictMode: true,
@@ -15,8 +21,8 @@ const nextConfig: NextConfig = {
     async rewrites() {
         return {
             beforeFiles: [
-                ...rootPages.map((name) => ({ source: `/${name}`, destination: `/${name}/index.html` })),
-                { source: '/pdf', destination: '/pdf.html' },
+                ...folders.map((name) => ({ source: `/${name}`, destination: `/${name}/index.html` })),
+                ...files.map((name) => ({ source: `/${name}`, destination: `/${name}.html` })),
             ],
             afterFiles: [],
             fallback: [],

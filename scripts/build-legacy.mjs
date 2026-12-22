@@ -3,7 +3,7 @@
 // always lived at the site root (/avantus, /pdf and friends) back to the root.
 // Nothing in sources/ or static/ is changed or removed.
 import { execFileSync } from 'node:child_process'
-import { existsSync, mkdirSync, renameSync, rmSync } from 'node:fs'
+import { existsSync, mkdirSync, readdirSync, renameSync, rmSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -11,15 +11,12 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const pub = join(root, 'public')
 const legacy = join(pub, 'legacy')
 
-// Pages that must keep their root address.
-const ROOT_ROUTES = [
-    'avantus',
-    'avantus_v2',
-    'avantus_v3',
-    'peppermint_insta_dec26',
-    'pepperpods_insta_dec26',
-    'pdf.html',
-]
+// Pages that must keep their root address: every folder in static/ with its own
+// index.html, and every loose .html file. New ones are picked up by themselves
+// (next.config.ts maps the addresses the same way).
+const ROOT_ROUTES = readdirSync(join(root, 'static'), { withFileTypes: true })
+    .filter((e) => (e.isDirectory() ? existsSync(join(root, 'static', e.name, 'index.html')) : e.name.endsWith('.html')))
+    .map((e) => e.name)
 
 mkdirSync(pub, { recursive: true })
 
