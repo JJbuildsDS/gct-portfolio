@@ -28,12 +28,12 @@ function ProjectBlock({ project, dark }: { project: Project; dark?: boolean })
                     )}
                 </div>
                 <div className="mt-6 grid gap-x-6 gap-y-6 lg:grid-cols-12">
-                    <h3 id={`${project.id}-title`} className="lg:col-span-5">
+                    <h3 id={`${project.id}-title`} className="lg:col-span-4">
                         <span className="t-project block">{project.name}</span>
                         {project.line && <span className={`t-line mt-2 block ${body}`}>{project.line}</span>}
                     </h3>
                     {(project.context || project.approach) && (
-                        <div className={`grid gap-6 sm:grid-cols-2 lg:col-span-6 lg:col-start-7 ${body}`}>
+                        <div className={`grid gap-6 sm:grid-cols-2 lg:col-span-7 lg:col-start-6 ${body}`}>
                             {project.context ? <p>{project.context}</p> : <span className="hidden sm:block" />}
                             {project.approach && <p>{project.approach}</p>}
                         </div>

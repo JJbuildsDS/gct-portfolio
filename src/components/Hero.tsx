@@ -64,7 +64,7 @@ export function Hero()
                                 </span>
                             ))}
                         </h1>
-                        <p className="hero-note">{site.intro}</p>
+                        <p data-hero-note className="hero-note">{site.intro}</p>
                     </div>
                 </div>
                 <HeroSet />

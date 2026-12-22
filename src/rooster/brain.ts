@@ -182,7 +182,8 @@ export class RoosterBrain
     private stageHeight()
     {
         const headline = this.panel.querySelector('[data-headline]')?.getBoundingClientRect()
-        const top = headline ? headline.bottom - this.stage.top : this.stage.height * 0.4
+        const note = this.panel.querySelector('[data-hero-note]')?.getBoundingClientRect()
+        const top = headline ? Math.max(headline.bottom, note?.bottom ?? 0) - this.stage.top : this.stage.height * 0.4
         const free = this.stage.height - this.floor() - top
         return clamp(free * 0.88, 120, this.compact ? this.stage.width * 0.96 : 620)
     }

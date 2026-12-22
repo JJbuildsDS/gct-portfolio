@@ -160,12 +160,15 @@ html.lenis, html.lenis body { height: auto; }
 @media (min-width: 48rem) {
     .hero-line { font-size: min(7.6vw, 15svh, 148px); }
     .hero-row { flex-wrap: nowrap; }
-    .hero-note { position: absolute; right: 0; top: 0.5em; margin: 0; max-width: 21ch; font-size: clamp(16px, 1.5vw, 22px); }
+    .hero-note { max-width: none; }
+}
+@media (min-width: 64rem) and (min-height: 600px) {
+    .hero-note { position: absolute; right: 0; top: 0; margin: 0; max-width: 23ch; font-size: clamp(15px, 1.5vw, 22px); line-height: 1.32; }
 }
 
 /* Hero props. One unit is the rooster's height, so the set keeps its proportions. */
 [data-hero-panel] {
-    --unit: clamp(120px, calc((100svh - 2 * var(--stage-inset) - 108px - 300px) * 0.88), 92vw);
+    --unit: clamp(120px, calc((100svh - 2 * var(--stage-inset) - 108px - 140px - 2.94 * min(11.5vw, 9.6svh)) * 0.88), 92vw);
 }
 .hero-set { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
 [data-hero-panel][data-rooster="back"] .hero-set { z-index: 20; }
@@ -174,14 +177,14 @@ html.lenis, html.lenis body { height: auto; }
 .hero-prop.is-studio { right: calc(var(--unit) * -0.28); animation-delay: 80ms; }
 @keyframes prop-in { from { opacity: 0; transform: translateY(36px) scale(0.94); } }
 @media (min-width: 48rem) {
-    [data-hero-panel] { --unit: clamp(120px, calc((100svh - 2 * var(--stage-inset) - 104px - 116px - 2 * min(7.6vw, 15svh, 148px)) * 0.88), 620px); }
+    [data-hero-panel] { --unit: clamp(120px, calc((100svh - 2 * var(--stage-inset) - 104px - 130px - 2 * min(7.6vw, 15svh, 148px)) * 0.88), 620px); }
     .hero-prop { width: calc(var(--unit) * 1.22); bottom: 92px; }
     .hero-prop.is-kitchen { left: calc(var(--page-margin) - var(--stage-inset) - var(--unit) * 0.22); }
     .hero-prop.is-studio { right: calc(var(--page-margin) - var(--stage-inset) - var(--unit) * 0.22); }
 }
 
 /* The still rooster is for reduced motion and for browsers without scripts. */
-.rooster-still { display: none; position: absolute; left: 50%; bottom: 70px; height: 52%; width: auto; max-width: none; transform: translateX(-50%); }
+.rooster-still { display: none; position: absolute; left: 50%; bottom: 70px; z-index: 6; height: calc(var(--unit) * 1.2); width: auto; max-width: none; transform: translateX(-50%); }
 @media (scripting: none) { .rooster-still { display: block; } }
 
 @media (prefers-reduced-motion: reduce) {
