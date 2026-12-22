@@ -1,0 +1,71 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Rooster sprite capture</title>
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/": "/node_modules/three/" } }</script>
+<script type="module">
+// Draws the rooster with the same lights, tilt and materials as src/rooster/RoosterRig.tsx.
+// capture.cjs calls window.frame() for every frame.
+import * as THREE from 'three'
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
+import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js'
+
+const { cream50, bounce } = await (await fetch('/colors.json')).json()
+const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('/public/gct/models/rooster.glb')
+const model = gltf.scene
+model.updateMatrixWorld(true)
+const box = new THREE.Box3().setFromObject(model)
+model.traverse((object) =>
+{
+    if(!object.isMesh)
+        return
+    object.frustumCulled = false
+    object.material.metalness = 0
+    object.material.roughness = object.material.name === 'Rooster_Shades' ? 0.45 : 0.95
+})
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true })
+renderer.toneMapping = THREE.NoToneMapping
+document.body.append(renderer.domElement)
+const scene = new THREE.Scene()
+scene.add(new THREE.HemisphereLight(cream50, bounce, 1.7))
+for(const [x, y, z, power] of [[-3.5, 6, 7, 1.9], [6, 2, 3, 0.35]])
+{
+    const light = new THREE.DirectionalLight(0xffffff, power)
+    light.position.set(x, y, z)
+    scene.add(light)
+}
+const tilt = new THREE.Group()
+tilt.rotation.x = 0.14
+const turn = new THREE.Group()
+const holder = new THREE.Group()
+holder.add(model)
+turn.add(holder)
+tilt.add(turn)
+scene.add(tilt)
+const mixer = new THREE.AnimationMixer(model)
+
+/** width and height are pixels, unit is the rooster's height in pixels, ground is the height of the floor line. */
+window.frame = ({ clip, time, yaw, width, height, unit, ground }) =>
+{
+    renderer.setPixelRatio(1)
+    renderer.setSize(width * 2, height * 2)
+    const camera = new THREE.OrthographicCamera(-width / 2, width / 2, height - ground, -ground, 1, 5000)
+    camera.position.z = 2000
+    const scale = unit / (box.max.y - box.min.y)
+    holder.scale.setScalar(scale)
+    holder.position.y = -box.min.y * scale
+    turn.rotation.y = yaw
+    mixer.stopAllAction()
+    mixer.clipAction(THREE.AnimationClip.findByName(gltf.animations, clip)).reset().play()
+    mixer.setTime(time)
+    renderer.render(scene, camera)
+    const out = document.createElement('canvas')
+    out.width = width
+    out.height = height
+    const ctx = out.getContext('2d')
+    ctx.imageSmoothingQuality = 'high'
+    ctx.drawImage(renderer.domElement, 0, 0, width, height)
+    return out.toDataURL('image/png')
+}
+window.ready = true
+</script>

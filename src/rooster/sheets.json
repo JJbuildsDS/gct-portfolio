@@ -1,0 +1,39 @@
+{
+    "width": 460,
+    "height": 380,
+    "unit": 288,
+    "ground": 34,
+    "columns": 5,
+    "sheets": {
+        "Idle": {
+            "src": "/gct/rooster/idle.webp",
+            "frames": 16,
+            "seconds": 3
+        },
+        "Run": {
+            "src": "/gct/rooster/run.webp",
+            "frames": 8,
+            "seconds": 0.4
+        },
+        "Wave": {
+            "src": "/gct/rooster/wave.webp",
+            "frames": 15,
+            "seconds": 1.5
+        },
+        "Karate_Chop": {
+            "src": "/gct/rooster/karate-chop.webp",
+            "frames": 15,
+            "seconds": 1.733
+        },
+        "Karate_Kick": {
+            "src": "/gct/rooster/karate-kick.webp",
+            "frames": 15,
+            "seconds": 1.667
+        },
+        "Karate_Bow": {
+            "src": "/gct/rooster/karate-bow.webp",
+            "frames": 12,
+            "seconds": 1.833
+        }
+    }
+}

@@ -38,12 +38,12 @@ export function Rooster()
         {
             const mode = pickMode()
             const panel = document.querySelector<HTMLElement>('[data-hero-panel]')
-            const compact = window.matchMedia('(max-width: 767px)').matches
+            const compact = window.matchMedia('(max-width: 1023px)').matches
             setState({ mode, brain: mode !== 'still' && panel ? new RoosterBrain(panel, compact) : null })
         }
         start()
         // Turning a phone or crossing a breakpoint starts the rooster again in the right mode.
-        const queries = ['(prefers-reduced-motion: reduce)', '(max-width: 1023px)', '(max-width: 767px)'].map((query) => window.matchMedia(query))
+        const queries = ['(prefers-reduced-motion: reduce)', '(max-width: 1023px)'].map((query) => window.matchMedia(query))
         queries.forEach((query) => query.addEventListener('change', start))
         return () => queries.forEach((query) => query.removeEventListener('change', start))
     }, [])

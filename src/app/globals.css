@@ -32,15 +32,16 @@
     --page-margin: 20px;
     --stage-inset: 8px;
     --strip-height: 300px;
+    --lane: 0px; /* free space at the right edge, where the rooster keeps the visitor company */
 }
 @media (min-width: 48rem) {
     :root { --page-margin: 40px; --stage-inset: 12px; --strip-height: 340px; }
 }
 @media (min-width: 64rem) {
-    :root { --page-margin: 64px; --strip-height: 360px; }
+    :root { --page-margin: 64px; --strip-height: 360px; --lane: 110px; }
 }
 @media (min-width: 90rem) {
-    :root { --page-margin: 80px; }
+    :root { --page-margin: 80px; --lane: 150px; }
 }
 
 html {
@@ -76,7 +77,7 @@ html.lenis, html.lenis body { height: auto; }
     width: 100%;
     max-width: calc(1280px + var(--page-margin) * 2);
     margin-inline: auto;
-    padding-inline: var(--page-margin);
+    padding-inline: var(--page-margin) calc(var(--page-margin) + var(--lane));
 }
 
 /* Type roles */
@@ -92,6 +93,7 @@ html.lenis, html.lenis body { height: auto; }
     letter-spacing: -0.01em;
     line-height: 1.04;
     font-size: clamp(2rem, 4.4vw, 3.5rem);
+    text-wrap: balance;
 }
 .t-project {
     font-family: var(--font-display);
@@ -163,7 +165,7 @@ html.lenis, html.lenis body { height: auto; }
 
 /* Hero props. One unit is the rooster's height, so the set keeps its proportions. */
 [data-hero-panel] {
-    --unit: clamp(120px, calc((100svh - 2 * var(--stage-inset) - 108px - 300px) * 0.88), 80vw);
+    --unit: clamp(120px, calc((100svh - 2 * var(--stage-inset) - 108px - 300px) * 0.88), 92vw);
 }
 .hero-set { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
 [data-hero-panel][data-rooster="back"] .hero-set { z-index: 20; }

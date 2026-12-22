@@ -4,7 +4,7 @@ export function Footer()
 {
     return (
         <footer id="contact" className="on-red p-[var(--stage-inset)] pt-6" data-rooster-cue="bow">
-            <div className="overflow-hidden rounded-[28px] bg-red px-[calc(var(--page-margin)-var(--stage-inset))] pb-32 pt-16 text-cream md:rounded-[32px] md:pt-24" data-rooster-avoid>
+            <div className="overflow-hidden rounded-[28px] bg-red pl-[calc(var(--page-margin)-var(--stage-inset))] pr-[calc(var(--page-margin)-var(--stage-inset)+var(--lane))] pb-32 pt-16 text-cream md:rounded-[32px] md:pt-24" data-rooster-avoid>
                 <h2 className="t-line max-w-[34ch]">Tell us about the brand and what it needs next.</h2>
                 <a href={`mailto:${site.email}`} className="mt-6 inline-block break-all font-[family-name:var(--font-display)] text-[clamp(1.25rem,5.4vw,4.5rem)] font-black leading-none tracking-[-0.02em] underline decoration-2 underline-offset-[0.18em] hover:no-underline">
                     {site.email}

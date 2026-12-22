@@ -72,6 +72,12 @@ export class RoosterBrain
         this.pointer = { x, y, seen: true }
     }
 
+    /** On phones the companion is drawn above the nav pill, because it can sit in it. */
+    get overNav()
+    {
+        return this.compact && this.place === 'page' && !this.leaving
+    }
+
     /** A click on the rooster earns a karate move. Returns true when it was hit. */
     poke(x: number, y: number)
     {
@@ -79,9 +85,9 @@ export class RoosterBrain
         const hit = Math.abs(x - p.x) < p.height * 0.4 && y < p.y && y > p.y - p.height
         if(!hit || this.busy)
             return false
-        const clips: ClipName[] = ['Karate_Chop', 'Karate_Kick', 'Karate_Punch', 'Karate_Bow']
+        const clips: ClipName[] = ['Karate_Chop', 'Karate_Kick', 'Karate_Punch']
         const clip = clips[Math.floor(Math.random() * clips.length)]
-        this.run(this.place === 'stage' ? this.chain(this.play(clip), this.show()) : this.chain(this.play(clip), this.companion()))
+        this.run(this.place === 'stage' ? this.chain(this.play(clip), this.show()) : this.chain(this.perform(clip), this.companion()))
         return true
     }
 
@@ -178,7 +184,7 @@ export class RoosterBrain
         const headline = this.panel.querySelector('[data-headline]')?.getBoundingClientRect()
         const top = headline ? headline.bottom - this.stage.top : this.stage.height * 0.4
         const free = this.stage.height - this.floor() - top
-        return clamp(free * 0.88, 120, this.compact ? this.stage.width * 0.86 : 620)
+        return clamp(free * 0.88, 120, this.compact ? this.stage.width * 0.96 : 620)
     }
 
     private floor()
@@ -203,6 +209,38 @@ export class RoosterBrain
     {
         this.anim.once(clip, speed)
         yield* this.wait(DURATION[clip] / speed)
+        this.anim.loop('Idle')
+    }
+
+    /** A bow from the side, so the head stays in view. */
+    private *bow(): Script
+    {
+        this.face((this.place === 'page' && this.side === 1 && !this.compact ? -1 : 1) * 0.95)
+        yield* this.wait(0.2)
+        yield* this.perform('Karate_Bow')
+    }
+
+    private *greet(): Script
+    {
+        this.face(0)
+        yield* this.wait(0.15)
+        yield* this.perform('Wave')
+    }
+
+    /** Like play, but beside the page it stops the moment text scrolls under the rooster. */
+    private *perform(clip: ClipName): Script
+    {
+        this.anim.once(clip)
+        for(let t = 0; t < DURATION[clip]; t += this.dt)
+        {
+            if(this.place === 'page' && this.time > this.nextCheck)
+            {
+                this.nextCheck = this.time + 0.1
+                if(this.textNear())
+                    break
+            }
+            yield
+        }
         this.anim.loop('Idle')
     }
 
@@ -257,7 +295,7 @@ export class RoosterBrain
             yield* this.wait(1.4)
             yield* this.lap(round % 2 ? 1 : -1)
             yield* this.settle(0.2)
-            yield* this.play(round % 2 ? 'Karate_Bow' : 'Karate_Chop')
+            yield* round % 2 ? this.bow() : this.play('Karate_Kick')
         }
     }
 
@@ -341,23 +379,32 @@ export class RoosterBrain
 
     // ---------------------------------------------------------------- page
 
+    /** As tall as the free lane beside the text allows. The lane is --lane in globals.css. */
+    private companionSize()
+    {
+        const w = window.innerWidth
+        const lane = w >= 1440 ? 230 + (w - 1440) / 2 : 174
+        return Math.min(clamp(window.innerHeight * 0.21, 130, 210), lane / 1.34)
+    }
+
     private home()
     {
         const w = window.innerWidth
         const h = window.innerHeight
         if(this.compact)
         {
-            // On phones it stands on the nav pill and ducks behind it.
-            const nav = document.querySelector('nav[data-nav] [data-nav-pill]')?.getBoundingClientRect()
-            const top = nav ? nav.top : h - 76
-            const left = nav ? nav.left : 20
-            return { x: left + 44, y: top + 5 + this.tuck * 46, height: 74 }
+            // On phones it stands on the nav pill. When text comes near, it hops down into
+            // the pill and becomes the logo, so it is always in view and covers nothing new.
+            const pill = document.querySelector('nav[data-nav] [data-nav-pill]')?.getBoundingClientRect()
+            const top = pill?.top ?? h - 76
+            const bottom = pill?.bottom ?? h - 16
+            const left = pill?.left ?? 20
+            const height = lerp(w < 768 ? 84 : 104, 62, this.tuck)
+            return { x: lerp(left + height * 0.55, left + 30, this.tuck), y: lerp(top + 5, bottom - 6, this.tuck), height }
         }
-        const height = clamp(h * 0.19, 130, 180)
-        const clear = height * 0.72
-        const hidden = clamp((w - Math.min(w, 1440)) / 2 + (w >= 1440 ? 80 : 64) - 12, 52, clear)
-        // When tucked, only as much shows as fits in the page margin.
-        const inset = lerp(clear, hidden - height * 0.36, this.tuck)
+        const height = this.companionSize()
+        // When tucked, only a wing and half a pair of sunglasses show.
+        const inset = lerp(height * 0.7, height * 0.05, this.tuck)
         return { x: this.side === 1 ? w - inset : inset, y: h - 34, height }
     }
 
@@ -420,9 +467,17 @@ export class RoosterBrain
             this.ph = home.height
             this.px = damp(this.px, home.x, 14, dt)
             this.py = damp(this.py, home.y, 14, dt)
-            this.pose.roundel = damp(this.pose.roundel, this.compact ? 0 : 1, 10, dt)
+            this.pose.roundel = this.compact ? this.tuck * 0.64 : damp(this.pose.roundel, 1, 10, dt)
             yield
 
+            // Text on this side: run back to the free side.
+            if(!this.compact && this.side === -1 && (this.tuckTarget === 1 || this.time > this.nextSwap))
+            {
+                this.nextSwap = this.time + 14
+                yield* this.swapSides()
+                running = false
+                continue
+            }
             if(moving)
                 continue
             const strip = this.stripToKick()
@@ -436,15 +491,13 @@ export class RoosterBrain
             if(cue && this.tuckTarget === 0)
             {
                 this.greeted.add(cue.el)
-                this.face(0)
-                yield* this.wait(0.15)
-                yield* this.play(cue.clip)
+                yield* cue.clip === 'Karate_Bow' ? this.bow() : this.greet()
                 running = false
                 continue
             }
             if(!this.compact && this.time > this.nextSwap && this.tuckTarget === 0 && this.lowerBandClear())
             {
-                this.nextSwap = this.time + 14
+                this.nextSwap = this.time + 3.5
                 yield* this.swapSides()
                 running = false
             }
@@ -466,6 +519,7 @@ export class RoosterBrain
 
         yield* this.pageRun(spotX, spotY(), 0.26)
         this.ph = size
+        this.pose.roundel = this.compact ? 0 : 1
         const toLeft = this.side === 1 && !this.compact
         this.face(toLeft ? -0.95 : 0.95, toLeft)
         this.anim.once('Karate_Kick', speed)
@@ -535,12 +589,11 @@ export class RoosterBrain
         const h = window.innerHeight
         if(this.compact)
         {
-            const home = this.home()
-            const top = home.y - home.height
-            return textIn(home.x - 40, top - 4, home.x + 44, h - 76)
+            const pill = document.querySelector('nav[data-nav] [data-nav-pill]')?.getBoundingClientRect()
+            return pill ? textIn(pill.left, pill.top - 92, pill.left + 100, pill.top) : false
         }
-        const size = clamp(h * 0.19, 130, 180)
-        const reach = size * 1.36
+        const size = this.companionSize()
+        const reach = size * 1.28
         return this.side === 1
             ? textIn(w - reach, h - 34 - size * 1.14, w, h)
             : textIn(0, h - 34 - size * 1.14, reach, h)
@@ -552,7 +605,7 @@ export class RoosterBrain
     }
 }
 
-const TEXT = 'main h2, main h3, main p, main li, main dt, main dd, main a, main button, main figcaption, footer h2, footer p, footer a, footer span'
+const TEXT = 'main h2, main h3, main p, main li, main dt, main dd, main a, main button, footer h2, footer p, footer a, footer span'
 
 /** True when a line of text or a button falls inside the box (viewport pixels). */
 function textIn(left: number, top: number, right: number, bottom: number)

@@ -50,11 +50,11 @@ function ProjectBlock({ project, dark }: { project: Project; dark?: boolean })
             {(project.results || project.resultsNote) && (
                 <div className="wrap mt-8 md:mt-10" data-rooster-avoid>
                     {project.results && (
-                        <dl className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
+                        <dl className="grid grid-cols-2 gap-3 md:grid-cols-3">
                             {project.results.map((result) => (
                                 <div key={result.figure + result.label} className={`flex flex-col rounded-[24px] p-5 ${dark ? 'bg-grey-800' : 'bg-white'}`}>
                                     <dt className="order-2 mt-2 text-[14px] leading-snug">{result.label}</dt>
-                                    <dd className="t-figure order-1 text-red xl:text-[26px]">{result.figure}</dd>
+                                    <dd className="t-figure order-1 text-red">{result.figure}</dd>
                                     {result.when && <dd className={`t-tag order-3 mt-auto pt-4 ${body}`} style={{ fontSize: 11 }}>{result.when}</dd>}
                                 </div>
                             ))}
