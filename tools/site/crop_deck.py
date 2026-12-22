@@ -3,7 +3,7 @@
 The deck (Studio-GCT-Portfolio-Deck.pdf, 30 flattened slides, 1920 px wide) is
 the only source of project media supplied so far. Render it first with:
     pdftoppm -r 144 -png Studio-GCT-Portfolio-Deck.pdf deck/p
-then run (boxes sit inside each card's rounded corners and skip the slide's printed labels):  python3 tools/site/crop_deck.py <deck dir> public/work
+then run (the Gully Labs and Chaar Diwaari tiles now live in archive/work, do not copy them back; boxes sit inside each card's rounded corners and skip the slide's printed labels):  python3 tools/site/crop_deck.py <deck dir> public/work
 Prints a JSON list of the tiles with their sizes.
 """
 import json

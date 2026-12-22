@@ -136,13 +136,15 @@ Checks for Jasraaj, on his own laptop and phone. The full steps are the seven it
 | H2 | Ekaya Decors shows its logo only | Post images or the calendar |
 | H3 | OMNIYAT shows one reel cover from the deck. The other tiles are drawn from the deck's figures | Post images, April 2025 to April 2026 only |
 | H4 | German Embassy Christmas Carnival is not on the page, because nothing was supplied (D2) | Media and a short description |
-| H5 | Music video view counts are left off. The deck's total and its rows do not match and could not be re-checked (D5) | The correct counts and links |
-| H6 | The Gully Labs x Royal Enfield tiles show both brands' marks as part of the finished campaign art | A yes to show them |
+| H5 | Music video view counts are left off: they could not be re-checked (D5). Two credits remain since 22 Dec: Shut Up and Je Tu Hundi Naal | The correct counts and links for those two |
+| H6 | Settled 22 Dec 2026: Jasraaj asked for Gully Labs and Chaar Diwaari to come off the site. Images moved to `archive/`, not served | Nothing needed |
 | H7 | Sharper Pepper Pods and Pepper Mint posts exist in this repo as December previews, not used here because they were not approved for the portfolio | Yes or no |
 | H8 | Avantus and Ekaya are shown "for now", as Jasraaj said on 21 Dec. AHS stays off | A final yes or no before launch |
 | H9 | `/legacy` writes the full name out in its title and copy (A14) | Say if `/legacy` should change |
 | H10 | No real frame rate, no real device, no Safari or Firefox | Jasraaj opens the preview on his laptop and phone |
 | H11 | The client logo row from the deck is not on the page: the logos are low resolution (C6) | Vector logos and a yes for each |
+| H12 | Product design is listed as a service (Jasraaj, 22 Dec 2026) by name only, and no project shows it | One short line on what it covers, and any project to show |
+| H13 | Events is listed as a service (Jasraaj, 22 Dec 2026). Its line, "Run and captured", is from deck slide 24. No event project is on the page (H4, D10) | Which event to show, with media |
 
 ## Recommended next step
 

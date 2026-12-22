@@ -233,35 +233,19 @@ export const disciplines: Discipline[] = [
         projects: [
             {
                 // Deck slide 26. Shown as production credits, released under other
-                // banners. View counts are left off: they were last checked on
-                // 21 Sep 2026 and the six do not add up to the deck's total. See GAPS.md.
+                // banners. The Chaar Diwaari videos and the Gully Labs project were
+                // taken off on 22 Dec 2026 at Jasraaj's request. View counts are left
+                // off: they were last checked on 21 Sep 2026. See GAPS.md.
                 id: 'music-videos',
                 name: 'Music videos',
-                line: 'six production credits.',
+                line: 'two production credits.',
                 tags: ['Production credits', 'Music video'],
                 context: 'Our production arm is Bewafool, led by Shaurya Singh.',
                 approach: 'These are individual credits, released under other banners.',
                 landscape: true,
                 tiles: [
-                    t('music-videos', 'jhaag', 429, 229, 'Still from the music video Jhaag', 'Jhaag, Chaar Diwaari'),
-                    t('music-videos', 'farebi', 430, 229, 'Still from the music video Farebi', 'Farebi, Chaar Diwaari x Raftaar'),
                     t('music-videos', 'shut-up', 429, 168, 'Title frame from the music video Shut Up', 'Shut Up, KR$NA', mats.film),
-                    t('music-videos', 'love-sex-dhokha', 429, 229, 'Still from the music video Love Sex Dhokha', 'Love Sex Dhokha, Chaar Diwaari'),
-                    t('music-videos', 'thehra', 430, 229, 'Still from the music video Thehra', 'Thehra, Chaar Diwaari'),
                     t('music-videos', 'je-tu-hundi-naal', 429, 229, 'Still from the music video Je Tu Hundi Naal', 'Je Tu Hundi Naal, Burrah ft. Jizzy'),
-                ],
-            },
-            {
-                // Deck slide 25. The name Keep Hunting is from the brief and the artwork.
-                id: 'gully-labs',
-                name: 'Gully Labs x Royal Enfield',
-                line: 'Keep Hunting.',
-                tags: ['Product campaign', 'Production', 'Post-production'],
-                context: 'A product campaign for the Hunter 350 collaboration, April 2025.',
-                approach: 'Our role: production and post-production.',
-                tiles: [
-                    t('gully-labs', 'campaign', 811, 893, 'A green and yellow sneaker floats over a city street, with the words Keep Hunting'),
-                    t('gully-labs', 'launch', 412, 552, 'A white and black sneaker floats over a street crossing'),
                 ],
             },
         ],

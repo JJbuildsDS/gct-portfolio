@@ -8,16 +8,21 @@ export const site = {
     email: 'hello@studiogct.com',
     heroLine: 'The masala your brand needs.',
     aboutLine: 'Your CMO, on hand.',
-    // Services: portfolio deck, slide 3. City: brand book and deck covers.
-    description: 'Studio GCT is a creative studio in Delhi. Branding, social media, film, live and campaigns.',
-    heroSupport: 'A creative studio in Delhi for branding, social media, film, live and campaigns.',
+    // Services: portfolio deck, slide 3, plus product design and events
+    // (Jasraaj, 22 Dec 2026). City: brand book and deck covers.
+    description: 'Studio GCT is a creative studio in Delhi. Branding, product design, social media, film, events, live and campaigns.',
+    heroSupport: 'A creative studio in Delhi for branding, product design, social media, film, events, live and campaigns.',
 }
 
-// Portfolio deck, slide 3.
-export const services = [
+// Portfolio deck, slide 3. Product design and events were added by Jasraaj on
+// 22 Dec 2026. The events line is from slide 24. Product design has no supplied
+// line yet, so it shows its name only. See GAPS.md.
+export const services: { name: string; detail?: string }[] = [
     { name: 'Branding', detail: 'Identity, guidelines, print' },
+    { name: 'Product design' },
     { name: 'Social media', detail: 'Calendars, shoots, community' },
     { name: 'Film', detail: 'Music videos, branded films' },
+    { name: 'Events', detail: 'Run and captured' },
     { name: 'Live', detail: 'Full-set coverage, cutdowns' },
     { name: 'Campaigns', detail: 'WhatsApp, ads, digital' },
 ]

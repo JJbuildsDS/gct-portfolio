@@ -13,6 +13,8 @@ const pills = [
     { r: -2, c: 'bg-cream-50 text-ink' },
     { r: 5, c: 'bg-red text-cream' },
     { r: -3, c: 'bg-ink text-cream' },
+    { r: 4, c: 'bg-cream-50 text-ink' },
+    { r: -5, c: 'bg-red text-cream' },
 ]
 
 export default function About() {
@@ -59,7 +61,7 @@ export default function About() {
                         <div key={s.name} className="pill" style={{ rotate: `${pills[i].r}deg` }}>
                             <div className={`sticker rounded-full px-6 py-4 md:px-9 md:py-6 ${pills[i].c}`}>
                                 <h3 className="font-display text-xl font-black leading-none tracking-tight md:text-[34px]">{s.name}</h3>
-                                <p className="mt-1.5 text-sm md:mt-2 md:text-base">{s.detail}</p>
+                                {s.detail && <p className="mt-1.5 text-sm md:mt-2 md:text-base">{s.detail}</p>}
                             </div>
                         </div>
                     ))}
