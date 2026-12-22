@@ -11,7 +11,8 @@ export function Follower() {
     const ref = useRef<HTMLDivElement>(null)
     useEffect(() => {
         const el = ref.current
-        if (!el) return
+        const sprite = el?.firstElementChild as HTMLElement | null
+        if (!el || !sprite) return
         let raf = 0
         let clip: keyof typeof clips = 'idle'
         let since = 0
@@ -20,12 +21,14 @@ export function Follower() {
         let last = performance.now()
         let idle = 0
         let shown = ''
+        let swap = 0
+        const bands = Array.from(document.querySelectorAll<HTMLElement>('.crossing'))
         const show = (now: number) => {
             const c = clips[clip]
             const i = Math.floor(((now - since) / 1000) * c.fps)
             const f = clip === 'wave' || clip === 'kick' ? Math.min(i, c.frames - 1) : i % c.frames
             const pos = `${(f / (sheet.cols - 1)) * 100}% ${(c.row / (sheet.rows - 1)) * 100}%`
-            if (pos !== shown) el.style.backgroundPosition = shown = pos
+            if (pos !== shown) sprite.style.backgroundPosition = shown = pos
             return i >= c.frames
         }
         const set = (next: keyof typeof clips, now: number) => {
@@ -40,7 +43,16 @@ export function Follower() {
             const y = scrollY
             v += (((y - lastY) / dt) * 1000 - v) * 0.2
             lastY = y
-            el.classList.toggle('is-out', y > innerHeight * 0.45)
+            const feet = innerHeight * 0.74
+            let side = 'right'
+            for (const b of bands) if (b.offsetParent && b.getBoundingClientRect().top < feet) side = b.dataset.to ?? side
+            if (side !== el.dataset.side && !swap) {
+                swap = now + 260 // steps out, then comes back on the other side of the path
+            } else if (swap && now > swap) {
+                swap = 0
+                el.dataset.side = side
+            }
+            el.classList.toggle('is-out', y > innerHeight * 0.45 && !swap)
             const ended = show(now)
             if (Math.abs(v) > 60) {
                 idle = 0
@@ -59,11 +71,8 @@ export function Follower() {
         return () => cancelAnimationFrame(raf)
     }, [])
     return (
-        <div
-            ref={ref}
-            className="follower"
-            aria-hidden="true"
-            style={{ backgroundImage: 'url(/site/hero/sprites.webp)', backgroundSize: `${sheet.cols * 100}% ${sheet.rows * 100}%` }}
-        />
+        <div ref={ref} className="follower" data-side="right" aria-hidden="true">
+            <span style={{ backgroundImage: 'url(/site/hero/sprites.webp)', backgroundSize: `${sheet.cols * 100}% ${sheet.rows * 100}%` }} />
+        </div>
     )
 }

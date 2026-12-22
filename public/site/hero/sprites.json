@@ -1,1 +1,1 @@
-{"cols":16,"rows":5,"clips":{"idle":{"row":0,"frames":16,"fps":6},"down":{"row":1,"frames":8,"fps":20},"up":{"row":2,"frames":8,"fps":20},"wave":{"row":3,"frames":16,"fps":11},"kick":{"row":4,"frames":16,"fps":10}}}
+{"cols":16,"rows":5,"clips":{"idle":{"row":0,"frames":16,"fps":5.3},"down":{"row":1,"frames":8,"fps":20},"up":{"row":2,"frames":8,"fps":20},"wave":{"row":3,"frames":16,"fps":10.7},"kick":{"row":4,"frames":16,"fps":9.6}}}

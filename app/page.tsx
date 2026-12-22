@@ -6,6 +6,26 @@ import { ProjectBlock } from '@/components/site/ProjectBlock'
 import { FilmRoom } from '@/components/site/Film'
 import { StageHost } from '@/components/stage/StageHost'
 
+/** One side of the page the rooster's red path runs down. */
+function Side({ side, start, children }: { side: 'left' | 'right'; start?: boolean; children: React.ReactNode }) {
+    return (
+        <div className="relative" data-side={side}>
+            <div className={start ? 'lane is-start' : 'lane'} aria-hidden="true" />
+            {children}
+        </div>
+    )
+}
+/** Where the path crosses to the other side between two sections. */
+function Crossing({ to, from = 'bg-cream', into = 'bg-cream' }: { to: 'left' | 'right'; from?: string; into?: string }) {
+    return (
+        <div className="crossing" data-to={to} aria-hidden="true">
+            <span className={`absolute inset-x-0 top-0 h-1/2 ${from}`} />
+            <span className={`absolute inset-x-0 bottom-0 h-1/2 ${into}`} />
+            <i />
+        </div>
+    )
+}
+
 function GroupHead({ id, title, intro }: { id: string; title: string; intro: string }) {
     return (
         <div className="wrap pb-12 lg:pb-16">
@@ -26,16 +46,22 @@ export default function Home() {
             <main>
                 <Hero />
                 <div className="relative">
-                    <div className="runner z-[1]" aria-hidden="true" />
                     <div id="work">
+                        <Side side="right" start>
                         <section id="brands" className="pt-20 lg:pt-28" aria-labelledby="brands-title">
                             <GroupHead {...brands} />
                             {of('brands').map((p) => <ProjectBlock key={p.slug} project={p} />)}
                         </section>
-                        <section id="social" className="pt-10 lg:pt-16" aria-labelledby="social-title">
+                        </Side>
+                        <Crossing to="left" />
+                        <Side side="left">
+                        <section id="social" className="pt-10 lg:pt-28" aria-labelledby="social-title">
                             <GroupHead {...social} />
                             {of('social').map((p) => <ProjectBlock key={p.slug} project={p} />)}
                         </section>
+                        </Side>
+                        <Crossing to="right" into="bg-ink" />
+                        <Side side="right">
                         <FilmRoom>
                             <div className="wrap pb-12 lg:pb-16">
                                 <h2 id="film-title" className="text-[44px] font-black leading-none tracking-[-0.03em] lg:text-[clamp(64px,7vw,104px)]">{film.title}</h2>
@@ -60,7 +86,10 @@ export default function Home() {
                                 </ul>
                             </div>
                         </FilmRoom>
+                        </Side>
                     </div>
+                    <Crossing to="left" from="bg-ink" />
+                    <Side side="left">
 
                     <section id="about" className="wrap pt-20 lg:pt-32" aria-labelledby="about-title">
                         <h2 id="about-title" className="text-[44px] font-black leading-none tracking-[-0.03em] text-red lg:text-[clamp(64px,7vw,104px)]">{site.aboutLine}</h2>
@@ -103,6 +132,7 @@ export default function Home() {
                         <h2 id="contact-title" className="max-w-[14ch] text-[40px] font-black leading-[1.02] tracking-[-0.03em] lg:text-[clamp(56px,6vw,92px)]">Bring us a bland brand.</h2>
                         <a href={`mailto:${site.email}`} className="pill mt-10 min-h-[60px] bg-red px-8 text-[17px] text-cream hover:bg-red-600 lg:text-xl">{site.email}</a>
                     </section>
+                    </Side>
                 </div>
             </main>
             <footer className="relative z-[2] bg-red pb-32 pt-12 text-cream lg:pb-28">

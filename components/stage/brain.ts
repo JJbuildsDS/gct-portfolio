@@ -115,12 +115,18 @@ export class RoosterBrain {
     private pokes = 0
     private waveClock = 0
     private seeded = false
+    /** 1 while the path runs down the right side of the page, -1 on the left. */
+    side: 1 | -1 = 1
+    private crossing: HTMLElement | null = null
+    private bands: HTMLElement[] = []
 
     /** fixed: 'stall' keeps the loop running forever, 'follow' pins the follower (used for pre-rendering). */
     constructor(private fixed: 'stall' | 'follow' | null = null, private plays = true) {
         if (fixed === 'follow') {
             this.mode = 'follow'
             this.detach = 1
+            this.x = 0
+            this.z = 0
         }
     }
 
@@ -174,9 +180,62 @@ export class RoosterBrain {
         }
     }
 
+    /**
+     * Where the red path crosses the page the rooster runs across on it, standing on
+     * the band the whole way so it never passes over text. If the band has already
+     * scrolled out of sight it leaves with the band and runs back in on the new side.
+     */
+    private cross(dt: number, vw: number, vh: number, size: number, lane: number, restY: number) {
+        if (!this.bands.length) this.bands = Array.from(document.querySelectorAll<HTMLElement>('.crossing'))
+        const feet = restY + size * 0.4
+        let want: 1 | -1 = 1
+        let via: HTMLElement | null = null
+        for (const el of this.bands) {
+            const b = el.getBoundingClientRect()
+            const before = el.dataset.to === 'left' ? 1 : -1
+            if (b.top + b.height * 0.35 < feet) {
+                want = before > 0 ? -1 : 1
+                via = el
+            } else {
+                if (want !== this.side && !via) via = el
+                if (this.side !== before && want === before) via = el
+                break
+            }
+        }
+        if (want === this.side && !this.crossing) return false
+        if (want !== this.side) {
+            this.side = want
+            this.crossing = via
+            this.play = null
+            this.offX = 0
+            this.lag = 0
+        }
+        const goalX = this.side > 0 ? vw - lane : lane
+        const b = this.crossing?.getBoundingClientRect()
+        const bandY = b ? b.top + b.height / 2 - size * 0.4 : restY
+        const y = clamp(bandY, -size * 1.5, vh + size * 1.5)
+        this.ty += (y - this.ty) * (1 - Math.exp(-dt * 26))
+        if (!b || bandY < -size * 0.7 || bandY > vh + size * 0.4) {
+            // Out of sight: change sides there.
+            if (this.ty < -size * 0.6 || this.ty > vh + size * 0.4) {
+                this.tx = goalX
+                this.crossing = null
+            }
+        } else {
+            const pace = Math.max(1500, vw * 1.25)
+            const d = goalX - this.tx
+            this.tx += Math.sign(d) * Math.min(Math.abs(d), pace * dt)
+            if (Math.abs(goalX - this.tx) < 2) this.crossing = null
+        }
+        this.setClip('Run', 1.9)
+        this.yaw = turn(this.yaw, CAM_YAW + (goalX > this.tx ? 1 : -1) * 1.35, 1 - Math.exp(-dt * 16))
+        return true
+    }
+
     update(dt: number, vw: number, vh: number) {
         const size = roosterSize(vh)
-        const laneX = vw - laneWidth(vw) / 2
+        const lane = laneWidth(vw) / 2
+        const laneX = this.side > 0 ? vw - lane : lane
         const restY = vh * 0.66
         if (!this.seeded) {
             this.tx = laneX
@@ -264,9 +323,12 @@ export class RoosterBrain {
             if (this.plays) this.startPlay('punch', CLIP_LENGTH.Karate_Punch)
         }
 
+        if (this.plays && this.cross(dt, vw, vh, size, lane, restY)) return
+
+        const s = this.side
         let targetX = laneX
         let targetY = restY
-        let targetYaw = CAM_YAW - 0.25
+        let targetYaw = CAM_YAW - 0.25 * s
         const lagGoal = clamp(vel * 0.045, -70, 90)
         this.lag += (lagGoal - this.lag) * (1 - Math.exp(-dt * 6))
         let offGoal = 0
@@ -277,14 +339,14 @@ export class RoosterBrain {
             const p = this.play
             p.t += dt
             if (p.name === 'kick') {
-                targetYaw = CAM_YAW - 1.25
+                targetYaw = CAM_YAW - 1.25 * s
                 this.setClip('Karate_Kick')
                 if (!p.fired && p.t > 0.62) {
                     p.fired = true
                     p.el?.dispatchEvent(new CustomEvent('rooster:kick'))
                 }
             } else if (p.name === 'chop') {
-                targetYaw = CAM_YAW - 1.05
+                targetYaw = CAM_YAW - 1.05 * s
                 this.setClip('Karate_Chop')
                 const r = p.el?.getBoundingClientRect()
                 if (r && r.top > vh * 0.2 && r.top < vh * 0.92) targetY = r.top - size * 0.42
@@ -305,8 +367,8 @@ export class RoosterBrain {
             } else if (p.name === 'peek') {
                 // Slides to the edge, peeks back in, returns. 1.45 s in all.
                 const edge = p.t < 1.12
-                offGoal = edge ? laneWidth(vw) / 2 + size * 0.22 : 0
-                targetYaw = CAM_YAW - 0.9
+                offGoal = edge ? s * (lane + size * 0.22) : 0
+                targetYaw = CAM_YAW - 0.9 * s
                 if (p.t > 0.16) this.setClip('Peek')
                 else this.setClip('Run', 1.6)
             }

@@ -147,7 +147,7 @@ function Scene({ variant, frozen }: { variant: StageVariant; frozen: boolean }) 
         // Intrinsics for the stall and for the rooster
         const tanH = Math.tan((FOV * Math.PI) / 360)
         const zoomFor = (pxPerMetre: number) => (pxPerMetre * tanH * DIST) / (vh / 2)
-        const frame = variant === 'site' ? stallFrame(vw, vh) : { cx: vw / 2, cy: vh * 0.6, width: vw * 0.94 }
+        const frame = variant === 'site' ? stallFrame(vw, vh) : { cx: vw / 2, cy: vh * 0.53, width: vw * 0.94 }
         const zk = zoomFor(frame.width / STALL_SPAN)
         const okx = vw / 2 - frame.cx
         const oky = vh / 2 - frame.cy + scrollY

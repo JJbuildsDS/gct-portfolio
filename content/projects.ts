@@ -26,8 +26,8 @@ export const projects: Project[] = [
             { src: w('pepper-pods/pamphlet-1'), width: 397, height: 492, alt: 'Pepper Pods pamphlet, page one', caption: 'Pamphlet, page 1' },
             { src: w('pepper-pods/pamphlet-2'), width: 397, height: 492, alt: 'Pepper Pods pamphlet, page two', caption: 'Pamphlet, page 2' },
             { src: w('pepper-pods/shot-in-house'), width: 433, height: 577, alt: 'A bowl of dal photographed from above', caption: 'Shot in-house' },
-            { src: w('pepper-pods/logo-grounds'), width: 440, height: 312, alt: 'The Pepper Pods mark on four colour grounds', caption: 'Mark on brand colours' },
-            { src: w('pepper-pods/logo-safe-zone'), width: 439, height: 257, alt: 'The Pepper Pods logo with its safe zone', caption: 'Logo and safe zone' },
+            { src: w('pepper-pods/logo-grounds'), width: 431, height: 299, alt: 'The Pepper Pods mark on four colour grounds', caption: 'Mark on brand colours' },
+            { src: w('pepper-pods/logo-safe-zone'), width: 432, height: 254, alt: 'The Pepper Pods logo with its safe zone', caption: 'Logo and safe zone' },
         ],
         results: [
             { figure: '+460', unit: '%', label: 'Instagram follower growth, 250 to 1,400' },
@@ -94,7 +94,7 @@ export const projects: Project[] = [
         cards: [
             { title: 'Five pillars', tone: 'red', lines: ['Launches', 'Residences', 'Milestones', 'Partners', 'Nation and events'] },
             { title: 'The 20 year series', tone: 'cream', lines: ['Dorchester Collection', 'Gilles & Boissier', 'Foster + Partners', 'Zaha Hadid Architects'] },
-            { title: 'What 123 posts were', tone: 'ink', lines: ['79 carousels', '43 reels', '1 static'] },
+            { title: '123 posts', tone: 'ink', lines: ['79 carousels', '43 reels', '1 static'] },
         ],
         results: [
             { figure: '123', label: 'posts published', period: 'Apr 2025 to Apr 2026' },
@@ -133,7 +133,7 @@ export const projects: Project[] = [
         tags: ['Social media', '16 Nov to 2 Dec 2026'],
         context: 'Fifteen posts made for the calendar that ran from 16 November to 2 December 2026.',
         approach: 'The calendar included a reel, published on 18 November 2026.',
-        media: [{ src: w('ekaya/logo'), width: 834, height: 507, alt: 'Ekaya Decors logo' }],
+        media: [{ src: w('ekaya/logo'), width: 814, height: 487, alt: 'Ekaya Decors logo' }],
         cards: [{ title: '16 November to 2 December 2026', tone: 'red', lines: ['15 posts', '1 reel, published 18 November'] }],
         source: '7-CONTENT-NOTES.txt. The post images have not been supplied yet',
     },
