@@ -109,12 +109,12 @@ html.lenis, html.lenis body { height: auto; }
     z-index: 2;
 }
 .hero-line {
-    font-size: clamp(36px, min(5.55vw, 11svh), 104px);
+    font-size: clamp(36px, min(5.55vw, 11svh), 92px);
     color: var(--gct-red);
 }
 .hero-line span { display: block; white-space: nowrap; }
 .hero-line b { font-weight: inherit; }
-.hero-note { max-width: 24ch; font-size: 16px; line-height: 1.4; padding-top: 8px; }
+.hero-note { flex: none; max-width: 24ch; font-size: 16px; line-height: 1.4; padding-top: 8px; }
 .hero-stage {
     position: relative;
     flex: 1;
@@ -156,6 +156,14 @@ html.lenis, html.lenis body { height: auto; }
         mask-image: linear-gradient(to bottom, transparent, black 5%, black 95%, transparent);
     }
     .hero-stage { margin-top: 0; margin-bottom: 76px; }
+}
+
+/* phones on their side: words on the left, set on the right */
+@media (max-width: 1023px) and (orientation: landscape) and (max-height: 600px) {
+    .hero { flex-direction: row; min-height: 300px; padding-top: 0; }
+    .hero-top { flex: 0 0 42%; margin: 0; padding-top: 28px; }
+    .hero-line { font-size: clamp(24px, min(5vw, 13svh), 56px); }
+    .hero-stage { margin: 0; }
 }
 
 /* ---------- Statement ---------- */
