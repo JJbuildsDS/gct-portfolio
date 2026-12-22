@@ -125,17 +125,18 @@ export function clapperStripes() {
 
 /** The desk clock shows the time in Delhi. Redrawn by the scene each minute. */
 export function clockFace() {
-    const [c, g] = canvas(256, 128)
+    const [c, g] = canvas(256, 110)
     const tex = texture(c)
     const draw = (family: string) => {
         const time = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date())
         g.fillStyle = brand.black
-        g.fillRect(0, 0, 256, 128)
+        g.fillRect(0, 0, 256, 110)
         g.fillStyle = brand.cream
         g.font = `900 76px ${family}`
+        g.font = `900 ${Math.floor(Math.min(76, (76 * 208) / g.measureText(time).width))}px ${family}`
         g.textAlign = 'center'
         g.textBaseline = 'middle'
-        g.fillText(time, 128, 70)
+        g.fillText(time, 128, 59)
         tex.needsUpdate = true
     }
     return { tex, draw }

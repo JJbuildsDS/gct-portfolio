@@ -5,7 +5,7 @@
 // two small brand images. Shapes are chunky and matte, lit like a product shot.
 import { RoundedBox, useTexture } from '@react-three/drei'
 import { useFrame } from '@react-three/fiber'
-import { useEffect, useMemo, useRef, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, type ReactNode } from 'react'
 import * as THREE from 'three'
 import { brand, scene } from '@/lib/brandbook'
 import { TABLE_Y } from '@/lib/roam'
@@ -494,6 +494,119 @@ function Auto() {
     )
 }
 
+/** A marigold garland draped along the top of the board. One draw call. */
+function Garland() {
+    const ref = useRef<THREE.InstancedMesh>(null)
+    const COUNT = 66
+    useLayoutEffect(() => {
+        const mesh = ref.current!
+        const m = new THREE.Matrix4()
+        const at = new THREE.Vector3()
+        const turn = new THREE.Quaternion()
+        const size = new THREE.Vector3()
+        const color = new THREE.Color()
+        for (let i = 0; i < COUNT; i++) {
+            const u = i / (COUNT - 1)
+            const swag = (u * 3) % 1
+            const dip = u === 1 ? 0 : 4 * swag * (1 - swag)
+            at.set(-1.25 + u * 2.5, 1.85 - dip * 0.13, 0.045)
+            turn.setFromEuler(new THREE.Euler(i * 1.3, i * 2.1, 0))
+            size.setScalar(0.031 + (i % 3) * 0.003).multiply(new THREE.Vector3(1, 0.86, 1))
+            mesh.setMatrixAt(i, m.compose(at, turn, size))
+            mesh.setColorAt(i, color.set(Math.floor(i / 5) % 2 ? scene.tikka : brand.ghee))
+        }
+        mesh.instanceMatrix.needsUpdate = true
+        if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true
+        mesh.computeBoundingSphere()
+    }, [])
+    return (
+        <instancedMesh ref={ref} args={[undefined, undefined, COUNT]} castShadow>
+            <icosahedronGeometry args={[1, 1]} />
+            <meshStandardMaterial roughness={0.95} flatShading />
+        </instancedMesh>
+    )
+}
+
+/** A lemon and green chillies on a thread, hung for luck. */
+function NimbuMirchi() {
+    return (
+        <group>
+            <Cyl r={0.005} h={0.36} position={[0, -0.18, 0]} color={brand.black} seg={6} />
+            <Ball r={0.042} position={[0, -0.12, 0.01]} scale={[1, 1.15, 1]} color={brand.ghee} />
+            {[0, 1, 2, 3, 4].map((i) => (
+                <group key={i} position={[0, -0.2 - i * 0.032, 0.01]} rotation={[0.2, 0, (i % 2 ? 1 : -1) * 1.15]}>
+                    <mesh castShadow position={[0, -0.022, 0]} material={matte(i === 4 ? brand.red : scene.leaf)}>
+                        <capsuleGeometry args={[0.013, 0.085, 4, 10]} />
+                    </mesh>
+                </group>
+            ))}
+        </group>
+    )
+}
+
+/** Three screw-top jars of masala. */
+function Jars() {
+    const fills = [brand.ghee, brand.tandoor, scene.leaf]
+    return (
+        <group>
+            {fills.map((color, i) => (
+                <group key={i} position={[i * 0.125, 0, i === 1 ? 0.03 : 0]}>
+                    <Cyl r={0.052} h={0.13} position={[0, 0.065, 0]} color={color} />
+                    <Cyl r={0.055} h={0.035} position={[0, 0.145, 0]} color={brand.black} />
+                    <Box size={[0.07, 0.05, 0.012]} position={[0, 0.065, 0.049]} color={brand.cream50} radius={0.004} />
+                </group>
+            ))}
+        </group>
+    )
+}
+
+/** Loose prints fanned out beside the laptop. */
+function Prints({ red, cream }: { red: THREE.Texture; cream: THREE.Texture }) {
+    return (
+        <group>
+            {[red, cream, null].map((map, i) => (
+                <group key={i} position={[i * 0.12 - 0.1, 0.004 + i * 0.006, (i % 2) * 0.05]} rotation={[0, 0.5 - i * 0.42, 0]}>
+                    <Box size={[0.21, 0.005, 0.28]} color={brand.cream50} radius={0.002} />
+                    <Flat size={[0.18, 0.25]} position={[0, 0.0035, 0]} rotation={[-Math.PI / 2, 0, 0]} map={map ?? undefined} color={brand.red100} />
+                </group>
+            ))}
+        </group>
+    )
+}
+
+/** Ideas that did not make it. */
+function PaperBall({ r }: { r: number }) {
+    const geometry = useMemo(() => {
+        const g = new THREE.IcosahedronGeometry(r, 3)
+        const p = g.attributes.position
+        const v = new THREE.Vector3()
+        for (let i = 0; i < p.count; i++) {
+            v.fromBufferAttribute(p, i)
+            // Creases from the position itself, so shared corners stay joined.
+            const k = (r * 100) % 7
+            const n = Math.sin(v.x * 95 + k) * Math.sin(v.y * 88 - k) + 0.6 * Math.sin(v.z * 120 + v.x * 60)
+            v.multiplyScalar(1 + n * 0.13)
+            p.setXYZ(i, v.x, v.y, v.z)
+        }
+        g.computeVertexNormals()
+        return g
+    }, [r])
+    return (
+        <mesh position={[0, r * 0.85, 0]} geometry={geometry} castShadow receiveShadow>
+            <meshStandardMaterial color={brand.cream50} roughness={0.95} flatShading />
+        </mesh>
+    )
+}
+
+function Pen({ color }: { color: string }) {
+    return (
+        <group rotation={[0, 0, Math.PI / 2]}>
+            <Cyl r={0.013} h={0.15} color={color} seg={12} />
+            <Cyl r={0.014} h={0.05} position={[0, 0.06, 0]} color={brand.black} seg={12} />
+        </group>
+    )
+}
+
 export default function Set({ settle }: { settle: boolean }) {
     const [mark, rooster] = useTexture(['/brand/gct-mark-full-colour.png', '/brand/gct-chicken-mono-cream.png'])
     const tex = useMemo(() => {
@@ -525,6 +638,7 @@ export default function Set({ settle }: { settle: boolean }) {
             <Table />
             <Drop i={d()} settle={settle} position={[-0.25, 0, -1.0]}>
                 <Pinboard rooster={rooster} shadesRed={tex.shadesRed} shadesCream={tex.shadesCream} curtain={tex.curtain} />
+                <Garland />
             </Drop>
             <Drop i={d()} settle={settle} position={[-1.47, T, -0.44]} rotation={[0, -0.75, 0]}>
                 <Lamp />
@@ -585,6 +699,35 @@ export default function Set({ settle }: { settle: boolean }) {
             </Drop>
             <Drop i={d()} settle={settle} position={[1.52, T, -0.14]} rotation={[0, 0.45, 0]}>
                 <Clock face={tex.clock.tex} />
+            </Drop>
+            <Drop i={d()} settle={settle} position={[-0.42, T, 0.08]} rotation={[0, 0.1, 0]}>
+                <Prints red={tex.shadesRed} cream={tex.shadesCream} />
+            </Drop>
+            <Drop i={d()} settle={settle} position={[-1.27, T, 0.12]}>
+                <Kulhad />
+            </Drop>
+            <Drop i={d()} settle={settle} position={[0.52, T, 0.17]} rotation={[0, 0.5, 0]}>
+                <group position={[0, 0.014, 0]}>
+                    <Pen color={brand.red} />
+                </group>
+                <group position={[0.03, 0.014, 0.05]} rotation={[0, -0.7, 0]}>
+                    <Pen color={brand.ghee} />
+                </group>
+            </Drop>
+            <Drop i={d()} settle={settle} position={[0.72, T, -0.23]}>
+                <Jars />
+            </Drop>
+            <Drop i={d()} settle={settle} position={[1.0, T - 0.05, 0.62]}>
+                <NimbuMirchi />
+            </Drop>
+            <Drop i={d()} settle={settle} position={[-0.42, 0, 0.85]}>
+                <PaperBall r={0.075} />
+            </Drop>
+            <Drop i={d()} settle={settle} position={[-1.35, 0, 1.75]}>
+                <PaperBall r={0.06} />
+            </Drop>
+            <Drop i={d()} settle={settle} position={[2.0, 0, -0.95]}>
+                <PaperBall r={0.07} />
             </Drop>
             <Drop i={d()} settle={settle} position={[-0.95, 0, 1.2]}>
                 <Stool />

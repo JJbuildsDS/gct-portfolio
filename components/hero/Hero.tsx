@@ -102,7 +102,7 @@ export default function Hero() {
                     </div>
                 )}
                 <div className="wrap relative pt-7 md:pt-10">
-                    <h1 id="hero-title" className="display hero-title text-red">
+                    <h1 id="hero-title" className="display hero-title text-red lg:whitespace-nowrap">
                         The masala <br />
                         your brand <br className="lg:hidden" />
                         needs.
