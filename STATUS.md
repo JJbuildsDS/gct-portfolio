@@ -21,6 +21,8 @@ What was tested on 22 Dec 2026, all in headless Chromium with software graphics,
 - Live 3D hero at 1024, 1280 and 1600 px wide: routine, jump on the first scroll, handover to the follower, return at the top. Stepped through frame by frame, so this says nothing about real speed.
 - Pre-rendered hero and the whole page at 1440 x 900 and in iPhone 13 emulation. First screen and one project at 360, 768, 1024 and 1920 px wide. No sideways overflow at any of them.
 - Tab order and visible focus over the first 14 stops. Reduced motion: poster only, no loop, no follower.
+- Nav links, media strip buttons and dragging with a mouse at 1440 px. The phone loop plays.
+- A 310 frame stepped film of the scroll from the hero to Ekaya Decors: the rooster is drawn all the way.
 - `/legacy` (its opening screen only), `/avantus`, `/avantus_v2` and `/pdf` opened in the browser. `/avantus_v3` and `/pepperpods_insta_dec26` answer with status 200.
 
 | Measured | First screen | Whole page |
