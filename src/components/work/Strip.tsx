@@ -15,7 +15,7 @@ import { tileSize, type Tile } from '@/data/projects'
 
 const DRIFT = 26 // px per second
 
-export function Strip({ name, tiles, size = 'regular' }: { name: string, tiles: Tile[], size?: 'regular' | 'small' })
+export function Strip({ name, tiles, size = 'regular' }: { name: string, tiles: Tile[], size?: 'regular' | 'small' | 'large' })
 {
     const stripRef = useRef<HTMLDivElement>(null)
     const trackRef = useRef<HTMLDivElement>(null)
@@ -181,7 +181,7 @@ export function Strip({ name, tiles, size = 'regular' }: { name: string, tiles: 
     const several = tiles.length > 1
     return (
         <div>
-            <div className={`strip ${size === 'small' ? 'is-small' : ''}`} ref={stripRef} role="group" aria-label={`${name}, images`}>
+            <div className={`strip ${size === 'regular' ? '' : `is-${size}`} ${several ? '' : 'is-single'}`} ref={stripRef} role="group" aria-label={`${name}, images`}>
                 <div className="strip-track" ref={trackRef}>
                     {(several ? [0, 1] : [0]).flatMap((copy) => tiles.map((tile, i) =>
                     {

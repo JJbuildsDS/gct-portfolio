@@ -34,8 +34,8 @@ export interface Project
     approach: string
     link?: { label: string, href: string }
     tiles: Tile[]
-    /** small source images are shown at a smaller height so they stay sharp */
-    tileSize?: 'regular' | 'small'
+    /** small: low-resolution sources, so they stay sharp. large: a project with only one or two images. */
+    tileSize?: 'regular' | 'small' | 'large'
     results?: Result[]
     source: string
 }
@@ -74,7 +74,7 @@ export const disciplines: Discipline[] = [
                 context: 'The restaurant at Hotel Tushar Elegant. When we met, it looked like every other restaurant in Ghaziabad.',
                 approach: 'We wrote the story first, then built everything from it: a 23-page playbook, a 15-page menu, a pamphlet, and a feed that ran 4 reels, 8 carousels and 19 statics in August 2026.',
                 tiles: [
-                    { image: 'pepper-pods-post-secret-santa', alt: 'Pepper Pods Instagram post: Secret Santa, a lit table with four dishes labelled as hints', caption: 'December 2026 calendar' },
+                    { image: 'pepper-pods-post-secret-santa', alt: 'Pepper Pods Instagram post: Secret Santa, a lit table with four dishes labelled as hints' },
                     { image: 'pepper-pods-menu', alt: 'Pepper Pods menu cover with line-drawn spices, and six inside pages', caption: 'Menu, 15 pages' },
                     { image: 'pepper-pods-dal', alt: 'A bowl of dal makhani with a swirl of cream, from above', caption: 'Shot in-house' },
                     { image: 'pepper-pods-post-soup', alt: 'Pepper Pods Instagram post: three bowls of soup, numbered one to three' },
@@ -102,10 +102,10 @@ export const disciplines: Discipline[] = [
                 context: 'The kids’ play zone at the same address: arcade, bowling, VR and soft play.',
                 approach: 'A 21-page guideline, a birthday campaign and a series that walks through the zones one by one, all in the language of a game screen.',
                 tiles: [
-                    { image: 'pepper-mint-post-khelne-chalo', alt: 'Pepper Mint Instagram post: three girls blowing bubbles under the line Khelne chalo', caption: 'December 2026 calendar' },
+                    { image: 'pepper-mint-post-khelne-chalo', alt: 'Pepper Mint Instagram post: three girls blowing bubbles under the line Khelne chalo' },
                     { image: 'pepper-mint-palette', alt: 'The Pepper Mint palette: sky blue, pink, near black, teal, maroon and off-white' },
                     { image: 'pepper-mint-reel', alt: 'Frame from the Birthdays reel: a child in a VR headset at a glowing arcade cabinet', caption: 'Reel: Birthdays' },
-                    { image: 'pepper-mint-post-5-minute', alt: 'Pepper Mint Instagram post: a soft play slide with a countdown timer', caption: 'December 2026 calendar' },
+                    { image: 'pepper-mint-post-5-minute', alt: 'Pepper Mint Instagram post: a soft play slide with a countdown timer' },
                 ],
                 source: 'Portfolio deck slides 12 to 14. Instagram posts: static/peppermint_insta_dec26, only those scheduled before 22 Dec 2026.',
             },
@@ -196,6 +196,7 @@ export const disciplines: Discipline[] = [
                 tags: ['Film', 'Product campaign'],
                 context: 'The Hunter 350 collaboration, April 2025.',
                 approach: 'Production and post-production.',
+                tileSize: 'large',
                 tiles: [
                     { image: 'gully-labs-1', alt: 'Campaign still: a green and yellow suede sneaker in a street lane, inside a crosshair reading Keep Hunting' },
                     { image: 'gully-labs-2', alt: 'Launch creative: a black and white sneaker inside the same crosshair' },
