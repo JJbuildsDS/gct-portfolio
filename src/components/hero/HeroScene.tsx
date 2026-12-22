@@ -134,6 +134,7 @@ function HeroRooster({ layout, scripted }: { layout: HeroLayout; scripted: boole
         mode: 'routine' as 'routine' | 'leaving' | 'away' | 'returning',
         pointer: { x: 0, y: 0 },
         karate: 0,
+        linger: 0,
     })
 
     useEffect(() => {
@@ -197,6 +198,7 @@ function HeroRooster({ layout, scripted }: { layout: HeroLayout; scripted: boole
             }
             if (state.y < LANDING) {
                 state.mode = 'away'
+                state.linger = 2
                 const rect = gl.domElement.getBoundingClientRect()
                 const page = document.getElementById('page')?.getBoundingClientRect()
                 const spot = touchdown.set(state.x, LANDING, state.z).project(camera)
@@ -293,7 +295,8 @@ function HeroRooster({ layout, scripted }: { layout: HeroLayout; scripted: boole
             }
         }
 
-        group.visible = state.mode !== 'away'
+        // He stays for two more frames, so there is no gap before the follower is drawn.
+        group.visible = state.mode !== 'away' || state.linger-- > 0
         group.position.set(state.x, state.y, state.z)
         group.rotation.y = state.yaw
     })
@@ -401,6 +404,7 @@ export default function HeroScene({ layout, below, active, onReady, onWeak }: Pr
             flat
             shadows={{ type: THREE.PCFShadowMap }}
             dpr={capture ? 1 : [1, 1.75]}
+            resize={{ scroll: false, offsetSize: true }}
             frameloop={capture ? 'never' : active ? 'always' : 'never'}
             gl={{ antialias: true, alpha: true, powerPreference: 'high-performance', preserveDrawingBuffer: capture }}
             camera={{ manual: true, fov: CAMERA[layout].fov, near: 0.5, far: 60, position: cameraPosition(layout) }}

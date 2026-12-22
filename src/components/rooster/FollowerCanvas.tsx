@@ -78,8 +78,10 @@ export function FollowerLights() {
 }
 
 export default function FollowerCanvas({ puppet, running }: { puppet: RefObject<Puppet>; running: boolean }) {
+    // offsetSize: the box moves by parts of a pixel, and a size read from the screen would flip between
+    // 256 and 257 px and blank the canvas for a frame each time.
     return (
-        <Canvas flat dpr={[1, 2]} frameloop={running ? 'always' : 'never'} gl={{ antialias: true, alpha: true, preserveDrawingBuffer: true }} camera={{ fov: FOV, near: 0.1, far: 20 }} style={{ width: '100%', height: '100%', pointerEvents: 'none' }} aria-hidden="true">
+        <Canvas flat dpr={[1, 2]} resize={{ scroll: false, offsetSize: true }} frameloop={running ? 'always' : 'never'} gl={{ antialias: true, alpha: true, preserveDrawingBuffer: true }} camera={{ fov: FOV, near: 0.1, far: 20 }} style={{ width: '100%', height: '100%', pointerEvents: 'none' }} aria-hidden="true">
             <Framing />
             <FollowerLights />
             <Suspense fallback={null}>
