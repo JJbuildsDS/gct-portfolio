@@ -34,40 +34,75 @@ const act = (pos: THREE.Vector3, yaw: number, clip: Clip, dur: number): Act => (
 const T = TABLE_Y
 const plate = v(-0.3, T, 0.38)
 const peek = v(1.5, 0, -1.15)
-export const WAVE_POINT = v(1.2, 0, 1.45)
 
-const segments: Segment[] = [
+export type Lap = {
+    segments: Segment[]
+    starts: number[]
+    length: number
+    /** Where the rooster runs in to when the visitor returns, and the time it picks the lap up from. */
+    enterPoint: THREE.Vector3
+    enterTime: number
+}
+
+const opening = (): Segment[] => [
     act(plate, FACE_CAMERA, 'Idle', 1.8),
     act(plate, 1.2, 'Karate_Chop', 1.73),
     run([plate, v(-0.8, T, 0.38), v(-1.38, T, 0.38)], 1.4),
     hop(v(-1.38, T, 0.38), v(-2.3, 0, 0.7), 0.3, 0.5),
     run([v(-2.3, 0, 0.7), v(-2.65, 0, 0), v(-2.55, 0, -0.9), v(-2.2, 0, -1.75), v(-1.0, 0, -1.7), v(0.4, 0, -1.6), peek], 2.9),
     act(peek, FACE_CAMERA, 'Peek', 1.3),
-    run([peek, v(1.95, 0, -0.6), v(2.4, 0, 0.3), v(2.1, 0, 1.2), WAVE_POINT], 2.0),
-    act(WAVE_POINT, FACE_CAMERA, 'Wave', 1.5),
-    run([WAVE_POINT, v(1.9, 0, 1.3), v(2.3, 0, 0.6)], 1.8),
-    hop(v(2.3, 0, 0.6), v(1.42, T, 0.36), 0.45, 0.55),
-    run([v(1.42, T, 0.36), v(0.6, T, 0.38), plate], 1.4),
 ]
+const land = v(1.42, T, 0.36)
 
-const starts: number[] = []
-let total = 0
-for (const s of segments) {
-    starts.push(total)
-    total += s.dur
+function lap(segments: Segment[], enterAt: number, enterPoint: THREE.Vector3): Lap {
+    const starts: number[] = []
+    let length = 0
+    for (const s of segments) {
+        starts.push(length)
+        length += s.dur
+    }
+    return { segments, starts, length, enterPoint, enterTime: starts[enterAt] }
 }
 
-export const ROAM_LENGTH = total
-/** Time at which the rooster greets the visitor after running back in. */
-export const WAVE_TIME = starts[7]
+// Tall screens have floor in front of the table, so the rooster waves there.
+const front = v(1.2, 0, 1.45)
+const side = v(2.3, 0, 0.6)
+const tall = lap(
+    [
+        ...opening(),
+        run([peek, v(1.95, 0, -0.6), v(2.4, 0, 0.3), v(2.1, 0, 1.2), front], 2.0),
+        act(front, FACE_CAMERA, 'Wave', 1.5),
+        run([front, v(1.9, 0, 1.3), side], 1.8),
+        hop(side, land, 0.45, 0.55),
+        run([land, v(0.6, T, 0.38), plate], 1.4),
+    ],
+    7,
+    front,
+)
+
+// Wide screens crop that floor, so it jumps back on the table first and waves there.
+const corner = v(2.45, 0, 0.1)
+const wide = lap(
+    [
+        ...opening(),
+        run([peek, v(1.95, 0, -0.75), v(2.4, 0, -0.4), corner], 1.8),
+        hop(corner, land, 0.45, 0.6),
+        run([land, v(0.6, T, 0.38), plate], 1.4),
+        act(plate, FACE_CAMERA, 'Wave', 1.5),
+    ],
+    7,
+    corner,
+)
+
+export const lapFor = (aspect: number): Lap => (aspect > 1.2 ? wide : tall)
 /** Where the lap starts on load, and what the poster shows: waiting at the plate. */
 export const ROAM_START = 0.6
 
 const yawOf = (d: THREE.Vector3) => Math.atan2(d.x, d.z)
 const tangent = new THREE.Vector3()
 
-export function sampleRoam(time: number, out: RoamSample): RoamSample {
-    const t = ((time % total) + total) % total
+export function sampleRoam({ segments, starts, length }: Lap, time: number, out: RoamSample): RoamSample {
+    const t = ((time % length) + length) % length
     let i = segments.length - 1
     while (starts[i] > t) i--
     const seg = segments[i]

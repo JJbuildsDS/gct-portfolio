@@ -89,7 +89,7 @@ if (job === 'sprites') {
     } else {
         const length = await page.evaluate(() => window.__gctHero.length)
         const frames = Math.round(length * FPS)
-        const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', `${FPS}`, '-c:v', 'mjpeg', '-i', '-', '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-preset', 'slow', '-crf', '25', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-movflags', '+faststart', join(root, `public/hero/${shape}.mp4`)], { stdio: ['pipe', 'inherit', 'inherit'] })
+        const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', `${FPS}`, '-c:v', 'mjpeg', '-i', '-', '-vf', 'scale=in_range=pc:in_color_matrix=bt601:out_range=tv:out_color_matrix=bt709:flags=accurate_rnd+full_chroma_int,format=yuv420p', '-c:v', 'libx264', '-preset', 'slow', '-crf', '25', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-movflags', '+faststart', join(root, `public/hero/${shape}.mp4`)], { stdio: ['pipe', 'inherit', 'inherit'] })
         for (let i = 0; i < frames; i++) {
             const buf = Buffer.from(await grab(length / frames, 'image/jpeg'), 'base64')
             if (!ff.stdin.write(buf)) await new Promise((r) => ff.stdin.once('drain', r))

@@ -8,7 +8,7 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { Suspense, useEffect, useRef } from 'react'
 import * as THREE from 'three'
 import { brand } from '@/lib/brandbook'
-import { ROAM_LENGTH } from '@/lib/roam'
+import { lapFor } from '@/lib/roam'
 import { stage } from '@/lib/stage'
 import RoosterActor from './RoosterActor'
 import Set from './Set'
@@ -128,16 +128,17 @@ function Ready({ onReady }: { onReady?: () => void }) {
 /** Lets the capture script step the scene frame by frame. */
 function CaptureBridge() {
     const advance = useThree((s) => s.advance)
+    const length = useThree((s) => lapFor(s.size.width / s.size.height).length)
     useEffect(() => {
         let now = 0
         ;(window as unknown as { __gctHero: unknown }).__gctHero = {
-            length: ROAM_LENGTH,
+            length,
             step(dt: number) {
                 now += dt
                 advance(now, true)
             },
         }
-    }, [advance])
+    }, [advance, length])
     return null
 }
 

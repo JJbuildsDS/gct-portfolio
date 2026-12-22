@@ -7,7 +7,7 @@ import { useFrame, useThree } from '@react-three/fiber'
 import { useMemo, useRef } from 'react'
 import * as THREE from 'three'
 import { damp, dampAngle, useRoosterRig } from '@/components/rooster/rig'
-import { FACE_CAMERA, newSample, ROAM_START, sampleRoam, WAVE_POINT, WAVE_TIME, type Clip } from '@/lib/roam'
+import { FACE_CAMERA, lapFor, newSample, ROAM_START, sampleRoam, type Clip } from '@/lib/roam'
 import { stage } from '@/lib/stage'
 
 type Mode = 'roam' | 'exit' | 'gone' | 'enter'
@@ -16,6 +16,7 @@ export default function RoosterActor({ still }: { still: boolean }) {
     const rig = useRoosterRig()
     const root = useRef<THREE.Group>(null)
     const camera = useThree((s) => s.camera)
+    const lap = useThree((s) => lapFor(s.size.width / s.size.height))
 
     const state = useRef({
         mode: 'roam' as Mode,
@@ -53,9 +54,10 @@ export default function RoosterActor({ still }: { still: boolean }) {
             } else if (!stage.exited && s.mode === 'gone') {
                 s.mode = 'enter'
                 s.modeTime = 0
+                // Always from the right: that side of the floor is clear.
                 scratch.right.setFromMatrixColumn(camera.matrixWorld, 0)
-                s.dir.set(scratch.right.x, 0, scratch.right.z).normalize().multiplyScalar(stage.exitSide)
-                s.from.copy(WAVE_POINT).addScaledVector(s.dir, 7)
+                s.dir.set(scratch.right.x, 0, scratch.right.z).normalize()
+                s.from.copy(lap.enterPoint).addScaledVector(s.dir, 7)
             }
         }
 
@@ -67,7 +69,7 @@ export default function RoosterActor({ still }: { still: boolean }) {
 
         if (s.mode === 'roam') {
             s.time += dt
-            sampleRoam(s.time, sample)
+            sampleRoam(lap, s.time, sample)
             g.position.copy(sample.pos)
             clip = sample.clip
             clipTime = sample.clipTime
@@ -88,7 +90,7 @@ export default function RoosterActor({ still }: { still: boolean }) {
             clip = 'Run'
             runRate = 1.7
             targetYaw = Math.atan2(s.dir.x, s.dir.z)
-            if (t > 1.15) {
+            if (t > 1.15 || stage.heroRoosterGone) {
                 s.mode = 'gone'
                 g.visible = false
                 stage.heroRoosterGone = true
@@ -99,13 +101,13 @@ export default function RoosterActor({ still }: { still: boolean }) {
             g.visible = true
             const p = Math.min(1, s.modeTime / 1.1)
             const eased = 1 - Math.pow(1 - p, 2)
-            g.position.lerpVectors(s.from, WAVE_POINT, eased)
+            g.position.lerpVectors(s.from, lap.enterPoint, eased)
             clip = 'Run'
             runRate = 1.5
             targetYaw = Math.atan2(-s.dir.x, -s.dir.z)
             if (p >= 1) {
                 s.mode = 'roam'
-                s.time = WAVE_TIME
+                s.time = lap.enterTime
             }
         } else {
             g.visible = false

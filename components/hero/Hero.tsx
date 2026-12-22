@@ -39,7 +39,11 @@ export default function Hero() {
             stage.heroIsStill = m !== 'live'
             setMode(m)
         })
-        const io = new IntersectionObserver(([e]) => setOnScreen(e.isIntersecting))
+        const io = new IntersectionObserver(([e]) => {
+            setOnScreen(e.isIntersecting)
+            // A fast scroll can stop the hero's frames halfway through the exit.
+            if (!e.isIntersecting) stage.heroRoosterGone = true
+        })
         io.observe(section.current!)
         const scroll = () => {
             stage.exited = window.scrollY > 40
@@ -102,7 +106,7 @@ export default function Hero() {
                         your brand <br className="lg:hidden" />
                         needs.
                     </h1>
-                    <p className="mt-4 max-w-[34ch] text-base leading-snug md:mt-5 md:text-xl">{site.heroSupport}</p>
+                    <p className="mt-4 max-w-[34ch] text-base leading-snug md:mt-5 md:text-xl lg:max-w-[24ch]">{site.heroSupport}</p>
                 </div>
             </section>
             <Follower body={mode === 'pending' ? null : mode === 'live' ? 'live' : mode === 'loop' ? 'sprite' : null} />
