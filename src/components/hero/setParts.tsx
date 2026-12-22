@@ -1,8 +1,9 @@
 'use client'
 
-import { useEffect, useMemo, useState, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import * as THREE from 'three'
 import { RoundedBox } from '@react-three/drei'
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import type { ThreeElements } from '@react-three/fiber'
 
 /* Shared matte materials, one per colour, so the set stays at a handful of shader programs. */
@@ -204,7 +205,7 @@ export function Board({
     useEffect(() => () => material.dispose(), [material])
     return (
         <group {...rest}>
-            <mesh material={material} receiveShadow>
+            <mesh material={material} receiveShadow userData={{ board: true }}>
                 <planeGeometry args={size} />
             </mesh>
         </group>
@@ -213,4 +214,69 @@ export function Board({
 
 export function Group({ children, ...rest }: GroupProps & { children: ReactNode }) {
     return <group {...rest}>{children}</group>
+}
+
+/**
+ * Bake every still mesh under a group into one mesh per material, so the set
+ * costs a few dozen draw calls instead of several hundred. Groups marked
+ * `userData.live`, textured boards and see-through materials are left alone.
+ */
+export function useStaticMerge() {
+    const root = useRef<THREE.Group>(null)
+    useLayoutEffect(() => {
+        const group = root.current
+        if (!group) return
+        group.updateWorldMatrix(true, true)
+        const toLocal = group.matrixWorld.clone().invert()
+        const buckets = new Map<string, { material: THREE.Material; cast: boolean; receive: boolean; parts: THREE.BufferGeometry[] }>()
+        const hidden: THREE.Mesh[] = []
+        const visit = (object: THREE.Object3D) => {
+            if (object.userData.live) return
+            const mesh = object as THREE.Mesh
+            if (mesh.isMesh) {
+                const material = mesh.material as THREE.MeshStandardMaterial
+                if (!material.map && !material.transparent && !mesh.userData.board) {
+                    const m = material
+                    // Turned shapes clone their material, so group by look and not by instance.
+                    const look = m.emissiveIntensity > 0 ? m.uuid : `${m.color.getHex()}|${m.roughness}|${m.metalness}|${m.side}`
+                    const key = `${look}|${mesh.castShadow}|${mesh.receiveShadow}`
+                    let bucket = buckets.get(key)
+                    if (!bucket) {
+                        bucket = { material, cast: mesh.castShadow, receive: mesh.receiveShadow, parts: [] }
+                        buckets.set(key, bucket)
+                    }
+                    const part = mesh.geometry.index ? mesh.geometry.toNonIndexed() : mesh.geometry.clone()
+                    for (const name of Object.keys(part.attributes)) {
+                        if (name !== 'position' && name !== 'normal') part.deleteAttribute(name)
+                    }
+                    part.applyMatrix4(new THREE.Matrix4().multiplyMatrices(toLocal, mesh.matrixWorld))
+                    bucket.parts.push(part)
+                    hidden.push(mesh)
+                }
+            }
+            object.children.forEach(visit)
+        }
+        visit(group)
+        const made: THREE.Mesh[] = []
+        buckets.forEach((bucket) => {
+            const geometry = mergeGeometries(bucket.parts, false)
+            bucket.parts.forEach((part) => part.dispose())
+            if (!geometry) return
+            const mesh = new THREE.Mesh(geometry, bucket.material)
+            mesh.castShadow = bucket.cast
+            mesh.receiveShadow = bucket.receive
+            mesh.userData.live = true
+            made.push(mesh)
+        })
+        hidden.forEach((mesh) => { mesh.visible = false })
+        made.forEach((mesh) => group.add(mesh))
+        return () => {
+            made.forEach((mesh) => {
+                mesh.removeFromParent()
+                mesh.geometry.dispose()
+            })
+            hidden.forEach((mesh) => { mesh.visible = true })
+        }
+    }, [])
+    return root
 }

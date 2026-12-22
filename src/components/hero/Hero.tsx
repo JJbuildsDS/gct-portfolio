@@ -82,7 +82,7 @@ export function Hero() {
     const capture = stage.capture === 'hero'
 
     return (
-        <section ref={section} id="top" className="relative flex min-h-[640px] flex-col overflow-hidden bg-cream" style={{ height: '100svh' }} data-hero-mode={mode}>
+        <section ref={section} id="top" className="hero relative flex flex-col overflow-hidden bg-cream" data-hero-mode={mode}>
             <div className="wrap relative z-10 flex items-start justify-between pt-6 md:pt-8">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="/gct/brand/gct-lockup-horizontal.png" alt="Studio GCT" width={937} height={160} className="h-7 w-auto md:h-8" />
@@ -91,15 +91,15 @@ export function Hero() {
                 </a>
             </div>
 
-            <div className="wrap pointer-events-none relative z-10 mt-6 md:mt-10" style={{ animation: 'hero-settle 600ms var(--ease-expressive) both' }}>
-                <h1 className="display max-w-[11ch] text-[40px] leading-[1.08] text-red md:text-[64px] md:leading-[1] xl:text-[80px] 2xl:text-[96px] 2xl:leading-[0.96]">
-                    {studio.tagline}
+            <div className="wrap pointer-events-none relative z-10 mt-5 flex flex-col gap-3 md:mt-7 md:flex-row md:items-end md:justify-between md:gap-8" style={{ animation: 'hero-settle 600ms var(--ease-expressive) both' }}>
+                <h1 className="display hero-title max-w-[12ch] text-red md:max-w-none">
+                    The masala your <br className="hidden md:block" />brand needs.
                 </h1>
-                <p className="mt-4 max-w-[30ch] text-[17px] leading-[1.4] md:mt-6 md:text-[20px] xl:text-[22px]">{studio.heroLine}</p>
+                <p className="max-w-[32ch] text-[16px] leading-[1.4] md:max-w-[24ch] md:pb-1 md:text-[18px]">{studio.heroLine}</p>
             </div>
 
             {/* The stage keeps one shape per layout, so the poster, the loop and the live scene line up exactly. */}
-            <div className="hero-stage pointer-events-none absolute" data-layout={layout} data-capture={capture ? 'hero' : undefined} id="hero-stage">
+            <div className="hero-stage pointer-events-none absolute z-0" data-layout={layout} data-capture={capture ? 'hero' : undefined} id="hero-stage">
                 {!capture && (
                     <picture>
                         <source media="(max-width: 767px)" srcSet="/gct/hero/poster-tall.webp" />
@@ -116,7 +116,7 @@ export function Hero() {
                 {mode === 'lite' && loop && !reducedMotion && (
                     <video
                         ref={video}
-                        className="absolute inset-0 h-full w-full object-contain"
+                        className="hero-loop absolute inset-0 h-full w-full object-contain"
                         muted
                         loop
                         playsInline

@@ -6,31 +6,11 @@ import { useFrame, useGraph } from '@react-three/fiber'
 import { useAnimations, useGLTF } from '@react-three/drei'
 import { SkeletonUtils } from 'three-stdlib'
 import { brand } from '@/lib/brand'
+import type { RoosterClip } from './clips'
 
 export const ROOSTER_URL = '/gct/models/rooster.glb'
 
-export type RoosterClip =
-    | 'Idle'
-    | 'Run'
-    | 'Peek'
-    | 'Wave'
-    | 'Karate_Chop'
-    | 'Karate_Kick'
-    | 'Karate_Punch'
-    | 'Karate_Bow'
-
-export const CLIP_SECONDS: Record<RoosterClip, number> = {
-    Idle: 3,
-    Run: 0.4,
-    Peek: 1.3,
-    Wave: 1.5,
-    Karate_Chop: 1.733,
-    Karate_Kick: 1.667,
-    Karate_Punch: 1.767,
-    Karate_Bow: 1.833,
-}
-
-export const KARATE: RoosterClip[] = ['Karate_Chop', 'Karate_Kick', 'Karate_Punch', 'Karate_Bow']
+export { CLIP_SECONDS, KARATE, type RoosterClip } from './clips'
 
 export type RoosterHandle = {
     /** Cross-fade to a clip. One-shot clips hold their last frame until the next call. */
@@ -76,7 +56,8 @@ export const RoosterModel = forwardRef<RoosterHandle, Props>(function RoosterMod
             mesh.frustumCulled = false
             const material = mesh.material as THREE.MeshStandardMaterial
             // Single sided is enough for a closed toy and avoids shadow acne.
-            material.side = THREE.FrontSide
+            // The lenses are thin shells, so they keep both sides.
+            material.side = material.name === 'Rooster_Shades' ? THREE.DoubleSide : THREE.FrontSide
             material.shadowSide = THREE.FrontSide
         })
     }, [clone, castShadow])

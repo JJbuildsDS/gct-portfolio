@@ -6,7 +6,7 @@ import { useFrame } from '@react-three/fiber'
 import { useTexture } from '@react-three/drei'
 import { brand, sceneColours as c } from '@/lib/brand'
 import { studio } from '@/content/studio'
-import { Ball, Block, Board, Ring, Rod, Turned, Wire, matte, steel, useSag, useSignTexture } from './setParts'
+import { Ball, Block, Board, Ring, Rod, Turned, Wire, matte, steel, useSag, useSignTexture, useStaticMerge } from './setParts'
 
 /** Every looping motion in the set repeats inside this many seconds, so the pre-rendered loop joins cleanly. */
 export const LOOP_SECONDS = 9.2
@@ -64,10 +64,10 @@ function DelhiClock({ fixedTime }: { fixedTime: boolean }) {
         <group>
             <Rod radius={0.2} height={0.05} color={brand.red} rotation={[Math.PI / 2, 0, 0]} />
             <Rod radius={0.165} height={0.052} color={brand.cream50} rotation={[Math.PI / 2, 0, 0]} position={[0, 0, 0.004]} cast={false} />
-            <group ref={hour} position={[0, 0, 0.034]}>
+            <group ref={hour} userData={{ live: true }} position={[0, 0, 0.034]}>
                 <Block size={[0.022, 0.09, 0.008]} radius={0.003} color={brand.black} position={[0, 0.04, 0]} cast={false} />
             </group>
-            <group ref={minute} position={[0, 0, 0.04]}>
+            <group ref={minute} userData={{ live: true }} position={[0, 0, 0.04]}>
                 <Block size={[0.016, 0.13, 0.008]} radius={0.003} color={brand.black} position={[0, 0.06, 0]} cast={false} />
             </group>
             <Ball radius={0.014} color={brand.red} position={[0, 0, 0.044]} cast={false} />
@@ -145,35 +145,35 @@ function Walls({ fixedTime }: { fixedTime: boolean }) {
     return (
         <group>
             {/* Back wall and the short return on the left, like a corner of a lane */}
-            <Block size={[4.2, 2.5, 0.24]} radius={0.06} color={c.wall} position={[-0.62, 1.25, -1.62]} />
-            <Block size={[0.24, 2.5, 1.5]} radius={0.06} color={c.wallShade} position={[-2.6, 1.25, -0.99]} />
+            <Block size={[4.2, 3.2, 0.24]} radius={0.06} color={c.wall} position={[-0.62, 1.6, -1.62]} />
+            <Block size={[0.24, 3.2, 1.5]} radius={0.06} color={c.wallShade} position={[-2.6, 1.6, -0.99]} />
             {/* Painted dado band */}
             <Block size={[4.22, 0.62, 0.26]} radius={0.05} color={brand.red} position={[-0.62, 0.31, -1.62]} cast={false} />
             <Block size={[0.26, 0.62, 1.52]} radius={0.05} color={brand.red700} position={[-2.6, 0.31, -0.99]} cast={false} />
             <Block size={[4.24, 0.05, 0.28]} radius={0.02} color={brand.cream} position={[-0.62, 0.645, -1.62]} cast={false} />
             {/* Coping */}
-            <Block size={[4.34, 0.1, 0.34]} radius={0.04} color={c.pavementEdge} position={[-0.62, 2.55, -1.62]} />
-            <Block size={[0.34, 0.1, 1.6]} radius={0.04} color={c.pavementEdge} position={[-2.6, 2.55, -0.99]} />
+            <Block size={[4.34, 0.1, 0.34]} radius={0.04} color={c.pavementEdge} position={[-0.62, 3.25, -1.62]} />
+            <Block size={[0.34, 0.1, 1.6]} radius={0.04} color={c.pavementEdge} position={[-2.6, 3.25, -0.99]} />
 
             {/* Hand-painted shop board */}
-            <group position={[0.15, 2.18, -1.47]}>
+            <group position={[0.12, 2.82, -1.47]}>
                 <Block size={[2.5, 0.56, 0.06]} radius={0.025} color={brand.red} />
                 <Board texture={sign} size={[2.42, 0.5]} fallback={brand.red} position={[0, 0, 0.034]} />
             </group>
 
             {/* Roundel plate, menu of services and a pasted poster */}
-            <group position={[-1.72, 2.02, -1.485]}>
+            <group position={[-1.82, 2.68, -1.485]}>
                 <Rod radius={0.36} height={0.05} color={brand.cream} rotation={[Math.PI / 2, 0, 0]} />
                 <mesh position={[0, 0, 0.028]}>
                     <circleGeometry args={[0.33, 48]} />
                     <meshStandardMaterial map={roundel} roughness={0.9} transparent />
                 </mesh>
             </group>
-            <group position={[-1.72, 1.2, -1.48]} rotation={[0, 0, -0.03]}>
+            <group position={[-1.72, 1.76, -1.48]} rotation={[0, 0, -0.03]}>
                 <Block size={[0.78, 0.8, 0.05]} radius={0.02} color={c.woodDark} />
                 <Board texture={menu} size={[0.7, 0.72]} fallback={brand.black} position={[0, 0, 0.03]} />
             </group>
-            <group position={[-2.47, 1.52, -0.86]} rotation={[0, Math.PI / 2, 0.035]}>
+            <group position={[-2.47, 1.75, -0.86]} rotation={[0, Math.PI / 2, 0.035]}>
                 <Board texture={poster} size={[0.62, 0.82]} fallback={brand.red} />
             </group>
 
@@ -183,7 +183,7 @@ function Walls({ fixedTime }: { fixedTime: boolean }) {
             </group>
 
             {/* Meter box with its tangle */}
-            <group position={[-2.46, 2.1, -0.5]} rotation={[0, Math.PI / 2, 0]}>
+            <group position={[-2.46, 2.62, -0.6]} rotation={[0, Math.PI / 2, 0]}>
                 <Block size={[0.3, 0.38, 0.12]} radius={0.03} color={c.steelDark} />
                 <Rod radius={0.07} height={0.02} color={brand.cream50} rotation={[Math.PI / 2, 0, 0]} position={[0, 0.06, 0.065]} cast={false} />
                 <Block size={[0.16, 0.05, 0.02]} radius={0.008} color={brand.black} position={[0, -0.1, 0.065]} cast={false} />
@@ -301,8 +301,8 @@ function Plate() {
 
 function Canopy() {
     const stripes = useMemo(() => Array.from({ length: 8 }, (_, i) => i), [])
-    const garland = useSag([-1.14, 1.98, 0.58], [1.14, 1.98, 0.58], 0.2)
-    const flowers = useMemo(() => garland.getSpacedPoints(22), [garland])
+    const garland = useSag([-1.06, 1.94, 0.56], [1.06, 1.94, 0.56], 0.34)
+    const flowers = useMemo(() => garland.getSpacedPoints(26), [garland])
     const bulbsCurve = useSag([-1.16, 2.02, 0.7], [1.16, 2.02, 0.7], 0.12)
     const bulbs = useMemo(() => bulbsCurve.getSpacedPoints(8).slice(1, 8), [bulbsCurve])
     const bulbRefs = useRef<(THREE.Group | null)[]>([])
@@ -336,13 +336,13 @@ function Canopy() {
             {/* String of bulbs */}
             <Wire from={[-1.16, 2.02, 0.7]} to={[1.16, 2.02, 0.7]} sag={0.12} radius={0.007} color={c.rubber} />
             {bulbs.map((p, i) => (
-                <group key={i} position={[p.x, p.y, p.z]} ref={(node) => { bulbRefs.current[i] = node }}>
+                <group key={i} userData={{ live: true }} position={[p.x, p.y, p.z]} ref={(node) => { bulbRefs.current[i] = node }}>
                     <Rod radius={0.018} height={0.04} color={c.rubber} position={[0, -0.02, 0]} cast={false} />
                     <Ball radius={0.042} material={matte(c.bulb, { emissive: c.bulb, emissiveIntensity: 1.1, roughness: 0.6 })} position={[0, -0.075, 0]} cast={false} />
                 </group>
             ))}
             {/* Lemon and chillies on a thread, hung for luck */}
-            <group ref={charm} position={[0.72, 1.92, 0.66]}>
+            <group ref={charm} userData={{ live: true }} position={[0.72, 1.92, 0.66]}>
                 <Rod radius={0.004} height={0.24} color={c.rubber} position={[0, -0.12, 0]} cast={false} />
                 <Ball radius={0.05} color={c.lemon} position={[0, -0.27, 0]} squash={[1, 0.85, 1]} />
                 {[-0.03, 0, 0.03].map((x, i) => (
@@ -369,7 +369,7 @@ function Steam({ position }: { position: [number, number, number] }) {
         })
     })
     return (
-        <group position={position}>
+        <group position={position} userData={{ live: true }}>
             {[0, 1, 2].map((i) => (
                 <mesh key={i} ref={(node) => { puffs.current[i] = node }} material={material.clone()}>
                     <sphereGeometry args={[0.07, 12, 10]} />
@@ -381,18 +381,26 @@ function Steam({ position }: { position: [number, number, number] }) {
 
 function Cart() {
     const front = useSignTexture(
-        (g, w, h, family) => {
+        (g, w, h) => {
+            // The shades mark, once, big, in the space between the wheels.
             g.fillStyle = brand.red
             g.fillRect(0, 0, w, h)
-            g.fillStyle = brand.cream
-            g.textBaseline = 'middle'
-            g.textAlign = 'center'
-            g.font = `900 62px ${family}`
-            g.fillText('The masala your', w / 2, h / 2 - 42)
-            g.fillText('brand needs.', w / 2, h / 2 + 42)
+            g.strokeStyle = brand.cream
+            g.lineWidth = 8
+            g.strokeRect(14, 14, w - 28, h - 28)
+            const cx = w / 2
+            g.fillStyle = brand.black
+            g.beginPath()
+            g.roundRect(cx - 104, 44, 208, 22, 6)
+            g.fill()
+            for (const side of [-1, 1]) {
+                g.beginPath()
+                g.ellipse(cx + side * 52, 62, 46, 50, 0, 0, Math.PI)
+                g.fill()
+            }
         },
         1024,
-        256,
+        152,
         'cart-front',
     )
     return (
@@ -580,19 +588,18 @@ function Pole() {
     }, [])
     return (
         <group position={[2.42, 0, -1.42]}>
-            <Rod radius={[0.055, 0.075]} height={3.3} color={c.woodDark} position={[0, 1.65, 0]} />
-            <Block size={[0.9, 0.07, 0.07]} radius={0.02} color={c.woodDark} position={[0, 3.0, 0]} />
+            <Rod radius={[0.055, 0.075]} height={3.9} color={c.woodDark} position={[0, 1.95, 0]} />
+            <Block size={[0.9, 0.07, 0.07]} radius={0.02} color={c.woodDark} position={[0, 3.6, 0]} />
             {[-0.36, 0, 0.36].map((x) => (
-                <Rod key={x} radius={0.03} height={0.08} color={brand.cream50} position={[x, 3.07, 0]} />
+                <Rod key={x} radius={0.03} height={0.08} color={brand.cream50} position={[x, 3.67, 0]} />
             ))}
-            <Block size={[0.3, 0.36, 0.2]} radius={0.04} color={c.steelDark} position={[0, 2.5, 0.12]} />
+            <Block size={[0.3, 0.36, 0.2]} radius={0.04} color={c.steelDark} position={[0, 2.95, 0.12]} />
             {/* Wires sagging back to the wall, and one that wanders off */}
-            <Wire from={[-0.36, 3.1, 0]} to={[-4.6, 2.62, -0.12]} sag={0.42} color={c.rubber} />
-            <Wire from={[0, 3.1, 0]} to={[-4.9, 2.4, 0.94]} sag={0.6} color={c.rubber} />
-            <Wire from={[0, 2.45, 0.2]} to={[-1.4, 2.26, -0.1]} sag={0.26} color={c.rubber} />
-            <Wire from={[0.36, 3.1, 0]} to={[1.3, 3.25, 0.2]} sag={0.1} color={c.rubber} />
+            <Wire from={[-0.36, 3.7, 0]} to={[-4.6, 3.34, 0.24]} sag={0.34} color={c.rubber} />
+            <Wire from={[0, 3.7, 0]} to={[-4.9, 2.8, 0.86]} sag={0.6} color={c.rubber} />
+            <Wire from={[0, 2.9, 0.2]} to={[-1.05, 2.98, -0.04]} sag={0.26} color={c.rubber} />
             {/* A kite caught on the wire */}
-            <group ref={kite} position={[-1.55, 2.6, -0.04]} rotation={[0, 0, 0.5]}>
+            <group ref={kite} userData={{ live: true }} position={[-1.35, 3.34, 0.02]} rotation={[0, 0, 0.5]}>
                 <mesh castShadow>
                     <shapeGeometry args={[kiteShape]} />
                     <meshStandardMaterial color={c.kite} side={THREE.DoubleSide} roughness={0.9} />
@@ -637,8 +644,9 @@ function Plant() {
 }
 
 export function StreetSet({ fixedTime = false }: { fixedTime?: boolean }) {
+    const root = useStaticMerge()
     return (
-        <group>
+        <group ref={root}>
             <Pavement />
             <Walls fixedTime={fixedTime} />
             <Cart />
@@ -650,7 +658,7 @@ export function StreetSet({ fixedTime = false }: { fixedTime?: boolean }) {
             <BatAndBall />
             <Plant />
             {/* A red stool out front, with newspapers on it */}
-            <group position={[1.52, 0, 0.92]}>
+            <group position={[2.05, 0, 1.05]}>
                 <Stool color={brand.red} />
                 <Block size={[0.26, 0.05, 0.2]} radius={0.012} color={brand.cream50} position={[0, 0.485, 0]} rotation={[0, 0.3, 0]} />
                 <Block size={[0.27, 0.012, 0.03]} radius={0.004} color={brand.red} position={[0, 0.513, 0]} rotation={[0, 0.3, 0]} cast={false} />

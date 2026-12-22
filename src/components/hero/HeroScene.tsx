@@ -12,12 +12,12 @@ import { LOOP_SECONDS, StreetSet } from './StreetSet'
 export type HeroLayout = 'wide' | 'tall'
 
 const CAMERA: Record<HeroLayout, { fov: number; target: [number, number, number]; azimuth: number; elevation: number; distance: number }> = {
-    wide: { fov: 30, target: [-0.05, 1.02, 0.1], azimuth: 0.4, elevation: 0.3, distance: 12.6 },
-    tall: { fov: 30, target: [-0.1, 1.2, 0.1], azimuth: 0.36, elevation: 0.3, distance: 15.4 },
+    wide: { fov: 26, target: [0.06, 1.42, 0], azimuth: 0.34, elevation: 0.25, distance: 12.7 },
+    tall: { fov: 30, target: [-0.1, 1.5, 0], azimuth: 0.36, elevation: 0.27, distance: 13.4 },
 }
 
-const ROOSTER_SCALE = 1.8
-const HOME: [number, number] = [0.2, 1.12]
+const ROOSTER_SCALE = 2.7
+const HOME: [number, number] = [-0.72, 1.2]
 const TAU = Math.PI * 2
 
 function cameraPosition(layout: HeroLayout, push = 0): [number, number, number] {
@@ -69,18 +69,18 @@ const ROUTINE: Step[] = [
     { kind: 'idle', seconds: 1.4, face: 'camera' },
     { kind: 'clip', clip: 'Wave', face: 'camera' },
     { kind: 'idle', seconds: 2.4, face: 'camera' },
-    { kind: 'walk', to: [-1.1, 1.35] },
-    { kind: 'walk', to: [-1.42, 0.62] },
-    { kind: 'clip', clip: 'karate', face: [-1.78, -0.72] },
-    { kind: 'idle', seconds: 0.9, face: [-1.78, -0.72] },
-    { kind: 'walk', to: [-0.55, 1.45] },
+    { kind: 'walk', to: [-1.55, 1.05] },
+    { kind: 'clip', clip: 'karate', face: [-0.6, 2.4] },
+    { kind: 'idle', seconds: 0.9, face: 'camera' },
+    { kind: 'walk', to: [-1.1, 1.4] },
     { kind: 'walk', to: HOME },
     { kind: 'idle', seconds: 2.8, face: 'camera' },
-    { kind: 'walk', to: [0.85, 1.52] },
-    { kind: 'walk', to: [2.18, 0.95] },
-    { kind: 'clip', clip: 'Peek', face: [2.12, -0.2] },
-    { kind: 'idle', seconds: 0.8, face: [2.12, -0.2] },
-    { kind: 'walk', to: [1.0, 1.55] },
+    { kind: 'walk', to: [0.2, 1.42] },
+    { kind: 'walk', to: [0.95, 1.3] },
+    { kind: 'clip', clip: 'Peek', face: 'camera' },
+    { kind: 'clip', clip: 'karate', face: 'camera' },
+    { kind: 'idle', seconds: 1.2, face: 'camera' },
+    { kind: 'walk', to: [0.2, 1.45] },
     { kind: 'walk', to: HOME },
 ]
 
@@ -310,10 +310,10 @@ function Ready({ onReady }: { onReady: () => void }) {
 function Lights() {
     return (
         <>
-            <hemisphereLight args={[brand.cream50, brand.cream400, 1.35]} />
+            <hemisphereLight args={[brand.white, brand.cream300, 1.15]} />
             <directionalLight
                 position={[-3.6, 7.2, 5.4]}
-                intensity={1.65}
+                intensity={1.7}
                 color={brand.cream50}
                 castShadow
                 shadow-mapSize={[2048, 2048]}
@@ -327,8 +327,8 @@ function Lights() {
                 shadow-camera-near={1}
                 shadow-camera-far={22}
             />
-            <directionalLight position={[6, 3, 2]} intensity={0.35} color={brand.lassi} />
-            <Environment resolution={64} frames={1}>
+            <directionalLight position={[6, 3, 2]} intensity={0.18} color={brand.lassi} />
+            <Environment resolution={64} frames={1} environmentIntensity={0.32}>
                 <color attach="background" args={[brand.cream]} />
                 <Lightformer form="rect" intensity={1.6} color={brand.cream50} position={[0, 6, 2]} rotation={[Math.PI / 2, 0, 0]} scale={[12, 12, 1]} />
                 <Lightformer form="rect" intensity={0.9} color={brand.cream} position={[-6, 2, 3]} rotation={[0, Math.PI / 2, 0]} scale={[8, 5, 1]} />
@@ -362,7 +362,7 @@ export default function HeroScene({ layout, active, onReady, onWeak }: Props) {
     return (
         <Canvas
             flat
-            shadows={{ type: THREE.PCFSoftShadowMap }}
+            shadows={{ type: THREE.PCFShadowMap }}
             dpr={capture ? 1 : [1, 1.75]}
             frameloop={capture ? 'never' : active ? 'always' : 'never'}
             gl={{ antialias: true, alpha: true, powerPreference: 'high-performance', preserveDrawingBuffer: capture }}
