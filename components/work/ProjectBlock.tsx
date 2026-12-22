@@ -51,7 +51,7 @@ export default function ProjectBlock({ project, dark, index }: { project: Projec
                     <p>{project.approach}</p>
                 </div>
             </div>
-            <div className="relative mt-24 lg:mt-14">
+            <div className="relative mt-24 md:mt-34 lg:mt-14">
                 {/* A second perch, on the strip's top edge in the empty column. */}
                 <div data-perch="strip" data-strip={project.id} data-dir={index % 2 ? -1 : 1} className="perch-strip" />
                 <Strip id={project.id} name={project.name} tiles={project.tiles} dark={dark} landscape={project.landscape} />

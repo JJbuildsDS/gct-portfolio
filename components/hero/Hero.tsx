@@ -34,7 +34,7 @@ export default function Hero() {
     const section = useRef<HTMLElement>(null)
 
     useEffect(() => {
-        setWide(window.matchMedia('(min-width: 1024px)').matches)
+        setWide(window.matchMedia('(min-width: 768px)').matches)
         pickMode().then((m) => {
             stage.heroIsStill = m !== 'live'
             setMode(m)
@@ -71,13 +71,14 @@ export default function Hero() {
                 {/* Phones and tablets: the poster is in the first response. */}
                 <picture className="lg:hidden">
                     <source media="(min-width: 1024px)" srcSet="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" />
-                    <img src="/hero/tall.webp" alt="" fetchPriority="high" className="absolute inset-x-0 bottom-0 h-[74%] w-full object-cover object-bottom" />
+                    <source media="(min-width: 768px)" srcSet="/hero/wide.webp" />
+                    <img src="/hero/tall.webp" alt="" fetchPriority="high" className="absolute inset-x-0 bottom-0 h-[74%] w-full object-cover object-bottom md:h-[66%]" />
                 </picture>
-                {still && wide && <img src="/hero/wide.webp" alt="" className="absolute inset-0 size-full object-cover object-bottom" />}
+                {still && wide && <img src="/hero/wide.webp" alt="" className="absolute inset-0 hidden lg:block size-full object-cover object-bottom" />}
                 {mode === 'loop' && (
                     <video
                         key={art}
-                        className="hero-video absolute inset-x-0 bottom-0 h-[74%] w-full object-cover object-bottom opacity-0 transition-opacity duration-500 lg:h-full"
+                        className="hero-video absolute inset-x-0 bottom-0 h-[74%] w-full object-cover object-bottom opacity-0 transition-opacity duration-500 md:h-[66%] lg:h-full"
                         src={`${art}.mp4`}
                         autoPlay
                         muted
