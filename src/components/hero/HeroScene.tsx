@@ -20,14 +20,17 @@ import { palette, spices } from '@/lib/brand'
 import { getStage } from '@/lib/stage'
 import { Rooster, type RoosterHandle } from '../rooster/Rooster'
 import { createDirector, type Director } from './director'
-import { CAMERA_DIRECTION, COUNTER, ROOSTER_SCALE } from './layout'
+import { CAMERA_DIRECTION, CAMERA_DIRECTION_TIGHT, COUNTER, ROOSTER_SCALE } from './layout'
 import { FloorShadow, SpiceSet, type SettleClock } from './SpiceSet'
 
 export interface HeroCaptureApi
 {
     period: number
-    /** draw the frame for this time in the routine */
-    frame: (time: number) => void
+    /**
+     * Draw the frame for this time in the routine, with the rooster left out
+     * if asked. Answers where its feet are in the picture, 0 to 1 both ways.
+     */
+    frame: (time: number, absent?: boolean) => { x: number, y: number }
 }
 
 interface HeroSceneProps
@@ -53,12 +56,13 @@ function CameraRig({ tight }: { tight: boolean })
     const size = useThree((state) => state.size)
     useLayoutEffect(() =>
     {
-        const direction = new THREE.Vector3(CAMERA_DIRECTION.x, CAMERA_DIRECTION.y, CAMERA_DIRECTION.z).normalize()
+        const from = tight ? CAMERA_DIRECTION_TIGHT : CAMERA_DIRECTION
+        const direction = new THREE.Vector3(from.x, from.y, from.z).normalize()
         const target = tight ? new THREE.Vector3(0, 0.55, 0) : new THREE.Vector3(0, 0.36, 0)
         camera.position.copy(target).addScaledVector(direction, CAMERA_DISTANCE)
         camera.lookAt(target)
         // Fit the set: whichever of width and height is the tighter limit.
-        const halfWidth = tight ? 4.0 : 5.6
+        const halfWidth = tight ? 5.05 : 5.6
         const halfHeight = tight ? 3.9 : 3.5
         const aspect = size.width / size.height
         camera.fov = THREE.MathUtils.radToDeg(2 * Math.atan(Math.max(halfWidth / aspect, halfHeight) / CAMERA_DISTANCE))
@@ -140,7 +144,7 @@ const OFFSTAGE = { x: -(COUNTER.halfWidth + 4.6), y: -1.6 }
 
 type RoosterMode = 'loop' | 'exit' | 'away' | 'enter'
 
-function HeroRooster({ capture, captureTime, onDirector }: { capture: boolean, captureTime: { value: number }, onDirector: (director: Director) => void })
+function HeroRooster({ capture, captureTime, onDirector }: { capture: boolean, captureTime: { value: number, absent: boolean }, onDirector: (director: Director) => void })
 {
     const handleRef = useRef<RoosterHandle | null>(null)
     const directorRef = useRef<Director | null>(null)
@@ -169,7 +173,7 @@ function HeroRooster({ capture, captureTime, onDirector }: { capture: boolean, c
         if (capture)
         {
             const frame = director.sample(captureTime.value)
-            group.visible = true
+            group.visible = !captureTime.absent
             group.position.set(frame.x, 0, frame.z)
             group.rotation.set(0, frame.yaw, 0)
             handle.pose(frame.layers)
@@ -285,8 +289,9 @@ function PointerLean({ enabled, children }: { enabled: boolean, children: React.
 function Stage({ tight, capture, onFirstFrame, onCaptureReady }: Required<Pick<HeroSceneProps, 'tight' | 'capture'>> & Pick<HeroSceneProps, 'onFirstFrame' | 'onCaptureReady'>)
 {
     const clock = useRef<SettleClock>({ time: capture ? Infinity : 0 }).current
-    const captureTime = useRef({ value: 0 }).current
+    const captureTime = useRef({ value: 0, absent: false }).current
     const advance = useThree((state) => state.advance)
+    const camera = useThree((state) => state.camera)
     const reported = useRef(false)
 
     useFrame((_, delta) =>
@@ -306,13 +311,17 @@ function Stage({ tight, capture, onFirstFrame, onCaptureReady }: Required<Pick<H
             return
         onCaptureReady?.({
             period: director.period,
-            frame: (time: number) =>
+            frame: (time, absent = false) =>
             {
                 captureTime.value = time
+                captureTime.absent = absent
                 advance(performance.now())
+                const { x, z } = director.sample(time)
+                const feet = new THREE.Vector3(x, 0, z).project(camera)
+                return { x: feet.x / 2 + 0.5, y: 0.5 - feet.y / 2 }
             },
         })
-    }, [advance, capture, captureTime, onCaptureReady])
+    }, [advance, camera, capture, captureTime, onCaptureReady])
 
     return (
         <>

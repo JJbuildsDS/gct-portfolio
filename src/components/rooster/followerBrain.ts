@@ -10,7 +10,7 @@
  * This file only works out numbers. Follower.tsx draws them, with the live
  * model on desktops or a sprite sheet on phones.
  */
-import { scrollState } from '@/lib/stage'
+import { leap, scrollState } from '@/lib/stage'
 import type { RoosterClip } from './Rooster'
 
 export interface FollowerFrame
@@ -42,7 +42,7 @@ export interface FollowerWorld
     findStrip: () => HTMLElement | null
 }
 
-type Mode = 'hidden' | 'entering' | 'following' | 'resting' | 'acting' | 'tucking' | 'peeking' | 'leaving'
+type Mode = 'hidden' | 'leaping' | 'entering' | 'following' | 'resting' | 'acting' | 'tucking' | 'peeking' | 'leaving'
 
 const MAX_SPEED = 1500
 const ACTIONS: RoosterClip[] = ['Wave', 'Karate_Chop', 'Karate_Punch', 'Karate_Bow']
@@ -61,6 +61,7 @@ export class FollowerBrain
     private actionCount = 0
     private strip: HTMLElement | null = null
     private kicked = false
+    private jump = { x: 0, lift: 0, to: 0 }
 
     private go(mode: Mode)
     {
@@ -125,6 +126,19 @@ export class FollowerBrain
                     this.modeTime = 0
                     break
                 }
+                if (leap.from)
+                {
+                    // Out of the filmed set in one jump, towards the nearer side of the nav.
+                    const { x, y } = leap.from
+                    leap.from = null
+                    this.side = x < width / 2 ? -1 : 1
+                    this.jump = { x, lift: Math.max(world.height - y, 0), to: this.side < 0 ? left : right }
+                    f.x = x
+                    f.lift = this.jump.lift
+                    f.visible = true
+                    this.go('leaping')
+                    return f
+                }
                 // Let the hero rooster clear the set first.
                 if (this.modeTime > 0.62)
                 {
@@ -133,6 +147,22 @@ export class FollowerBrain
                     this.go('entering')
                 }
                 break
+
+            case 'leaping':
+            {
+                const p = Math.min(this.modeTime / 0.75, 1)
+                f.x = this.jump.x + (this.jump.to - this.jump.x) * p
+                f.lift = this.jump.lift * (1 - p * p) + Math.sin(p * Math.PI) * world.size * 0.9
+                f.clip = 'Run'
+                f.facing = this.side
+                f.mirror = false
+                f.speed = 0
+                this.stride += dt * 1.8
+                f.time = this.stride
+                if (p >= 1)
+                    this.go('following')
+                return f
+            }
 
             case 'entering':
             case 'following':

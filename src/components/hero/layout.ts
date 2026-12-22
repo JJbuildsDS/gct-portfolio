@@ -71,6 +71,8 @@ export const STOPS: Stop[] = [
 
 /** Direction from the set to the camera, on the ground plane (x, z). */
 export const CAMERA_DIRECTION = { x: 0.36, y: 0.38, z: 0.85 }
+/** Phones look down on the set more squarely, so all of it fits a tall screen. */
+export const CAMERA_DIRECTION_TIGHT = { x: 0.16, y: 0.62, z: 0.85 }
 
 /** The rooster model is 0.5 tall. In the hero it is drawn this many times larger. */
 export const ROOSTER_SCALE = 4

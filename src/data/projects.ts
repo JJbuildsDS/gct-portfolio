@@ -102,7 +102,7 @@ export const disciplines: Discipline[] = [
                 context: 'The kids’ play zone at the same address: arcade, bowling, VR and soft play.',
                 approach: 'A 21-page guideline, a birthday campaign and a series that walks through the zones one by one, all in the language of a game screen.',
                 tiles: [
-                    { image: 'pepper-mint-post-khelne-chalo', alt: 'Pepper Mint Instagram post: three girls blowing bubbles under the line Khelne chalo', caption: 'Posted December 2026' },
+                    { image: 'pepper-mint-post-khelne-chalo', alt: 'Pepper Mint Instagram post: three girls blowing bubbles under the line Khelne chalo', caption: 'December 2026 calendar' },
                     { image: 'pepper-mint-palette', alt: 'The Pepper Mint palette: sky blue, pink, near black, teal, maroon and off-white' },
                     { image: 'pepper-mint-reel', alt: 'Frame from the Birthdays reel: a child in a VR headset at a glowing arcade cabinet', caption: 'Reel: Birthdays' },
                     { image: 'pepper-mint-post-5-minute', alt: 'Pepper Mint Instagram post: a soft play slide with a countdown timer', caption: 'December 2026 calendar' },
@@ -140,7 +140,7 @@ export const disciplines: Discipline[] = [
                 context: 'The Dubai developer behind ORLA, AVA, VELA and The Alba. We worked on its Instagram from April 2025 to April 2026.',
                 approach: 'Five content pillars: launches, residences, milestones, partners, and nation and events. In January 2026 the 20-year series ran as four partner reels.',
                 tiles: [
-                    { image: 'omniyat-reel', alt: 'Cover of the top reel by engagement, October 2025: a gold and glass tower, 2.74 million plays', caption: 'Top reel, October 2025' },
+                    { image: 'omniyat-reel', alt: 'Cover of the top reel by engagement, October 2025: a gold and glass tower, 2.74 million plays' },
                     { image: 'omniyat-cover', alt: 'OMNIYAT, thirteen months of social content, over a waterfront terrace in Dubai' },
                     { image: 'omniyat-months', alt: 'Bar chart of likes and comments per month, April 2025 to April 2026, peaking at 14,546 in October' },
                 ],

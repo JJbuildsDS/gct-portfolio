@@ -12,14 +12,17 @@
  */
 import { spawn } from 'node:child_process'
 import { createRequire } from 'node:module'
-import { mkdir } from 'node:fs/promises'
+import { mkdir, writeFile } from 'node:fs/promises'
 import sharp from 'sharp'
 
 const { chromium } = createRequire(import.meta.url)('playwright')
 const base = process.env.CAPTURE_URL ?? 'http://localhost:3000'
 const job = process.argv[2] ?? 'all'
 const out = new URL('../public/site/hero/', import.meta.url).pathname
+const data = new URL('../src/data/', import.meta.url).pathname
 const FPS = 24
+/** The moment of the wave, facing the viewer. The stills show it and the loops start on it. */
+const WAVE = Number(process.env.CAPTURE_WAVE ?? 5)
 
 await mkdir(out, { recursive: true })
 const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] })
@@ -35,11 +38,11 @@ async function open(query, width, height)
 }
 
 /** One hero frame over the page colour, as JPEG or PNG bytes. */
-async function heroFrame(page, time, type = 'image/jpeg')
+async function heroFrame(page, time, type = 'image/jpeg', absent = false)
 {
-    const url = await page.evaluate(([t, mime]) =>
+    const url = await page.evaluate(([t, mime, empty]) =>
     {
-        window.__hero.frame(t)
+        window.__hero.frame(t, empty)
         const source = document.querySelector('canvas')
         const flat = (window.__flat ??= document.createElement('canvas'))
         flat.width = source.width
@@ -49,7 +52,7 @@ async function heroFrame(page, time, type = 'image/jpeg')
         context.fillRect(0, 0, flat.width, flat.height)
         context.drawImage(source, 0, 0)
         return flat.toDataURL(mime, 0.94)
-    }, [time, type])
+    }, [time, type, absent])
     return Buffer.from(url.split(',')[1], 'base64')
 }
 
@@ -58,9 +61,12 @@ async function posters()
     // 3:1 and cropped at the sides by the page, so it lines up with the live scene on any wide screen
     const wide = await open('what=hero&scale=2', 1350, 450)
     await sharp(await heroFrame(wide, WAVE, 'image/png')).webp({ quality: 84 }).toFile(`${out}poster-wide.webp`)
+    // The same set with nobody on it, for the moment the rooster has left the film.
+    await sharp(await heroFrame(wide, WAVE, 'image/png', true)).webp({ quality: 82 }).toFile(`${out}empty-wide.webp`)
     await wide.close()
     const phone = await open('what=hero&tight=1&scale=2', 390, 450)
-    await sharp(await heroFrame(phone, 0, 'image/png')).webp({ quality: 82 }).toFile(`${out}poster-phone.webp`)
+    await sharp(await heroFrame(phone, WAVE, 'image/png')).webp({ quality: 82 }).toFile(`${out}poster-phone.webp`)
+    await sharp(await heroFrame(phone, WAVE, 'image/png', true)).webp({ quality: 80 }).toFile(`${out}empty-phone.webp`)
     await phone.close()
 }
 
@@ -74,11 +80,18 @@ async function loop(name, query, width, height, crf)
         '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-movflags', '+faststart', '-an', `${out}${name}.mp4`], { stdio: ['pipe', 'inherit', 'inherit'] })
     for (let i = 0; i < frames; i++)
     {
-        const bytes = await heroFrame(page, (i / frames) * period)
+        const bytes = await heroFrame(page, (WAVE + (i / frames) * period) % period)
         if (!ffmpeg.stdin.write(bytes))
             await new Promise((resolve) => ffmpeg.stdin.once('drain', resolve))
     }
     ffmpeg.stdin.end()
+    // Where the rooster stands at each moment, so it can jump out of the film from the right spot.
+    const path = await page.evaluate(([count, start]) => Array.from({ length: count }, (_, i) =>
+    {
+        const { x, y } = window.__hero.frame((start + (i / count) * window.__hero.period) % window.__hero.period)
+        return [Number(x.toFixed(3)), Number(y.toFixed(3))]
+    }), [48, WAVE])
+    await writeFile(`${data}hero-${name}.json`, `${JSON.stringify(path)}\n`)
     await new Promise((resolve, reject) => ffmpeg.on('close', (code) => (code === 0 ? resolve() : reject(new Error(`ffmpeg ${code}`)))))
     await page.close()
     console.log(`${name}: ${frames} frames, ${period.toFixed(2)} s`)
@@ -112,9 +125,6 @@ async function sprites()
         .composite(tiles).webp({ quality: 82, alphaQuality: 90 }).toFile(`${out}rooster-sprites.webp`)
     await page.close()
 }
-
-/** The moment of the wave, facing the viewer: the still that stands in for the scene. */
-const WAVE = Number(process.env.CAPTURE_WAVE ?? 5)
 
 if (job === 'posters' || job === 'all')
     await posters()

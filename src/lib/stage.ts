@@ -22,6 +22,13 @@ export interface StageState
     reducedMotion: boolean
 }
 
+/**
+ * Where the rooster stood on screen when it left the filmed hero, in px from
+ * the top left of the window. The follower jumps from there. Null when the
+ * live scene plays the exit itself.
+ */
+export const leap: { from: { x: number, y: number } | null } = { from: null }
+
 let state: StageState = {
     mode: 'pending',
     exited: false,

@@ -9,16 +9,20 @@
 import dynamic from 'next/dynamic'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { site } from '@/lib/brand'
-import { setStage, useStage } from '@/lib/stage'
+import { getStage, leap, setStage, useStage } from '@/lib/stage'
+import pathPhone from '@/data/hero-loop-phone.json'
+import pathWide from '@/data/hero-loop-wide.json'
 
 const HeroScene = dynamic(() => import('./HeroScene'), { ssr: false })
 
 export function Hero()
 {
     const mode = useStage((s) => s.mode)
+    const exited = useStage((s) => s.exited)
     const [ready, setReady] = useState(false)
     const [playing, setPlaying] = useState(false)
     const [inView, setInView] = useState(true)
+    const [empty, setEmpty] = useState(false)
     const sectionRef = useRef<HTMLElement>(null)
     const videoRef = useRef<HTMLVideoElement>(null)
 
@@ -38,11 +42,47 @@ export function Hero()
         const video = videoRef.current
         if (!video)
             return
-        if (inView)
+        if (inView && !getStage().exited)
             void video.play().catch(() => {}) // autoplay refused: the still stays, which is fine
         else
             video.pause()
     }, [inView, mode])
+
+    // Filmed hero: when the visitor scrolls, show the set with nobody on it and
+    // hand the rooster over to the follower at the exact spot it stood on.
+    useEffect(() =>
+    {
+        const video = videoRef.current
+        if (mode !== 'lite' || !video)
+            return
+        if (exited)
+        {
+            const rect = video.getBoundingClientRect()
+            if (rect.bottom > 0 && !video.paused && video.videoWidth)
+            {
+                const path = video.videoWidth / video.videoHeight > 1.5 ? pathWide : pathPhone
+                const [x, y] = path[Math.floor((video.currentTime / video.duration) * path.length) % path.length]
+                // object-fit: cover, so the film may be wider or taller than its box
+                const scale = Math.max(rect.width / video.videoWidth, rect.height / video.videoHeight)
+                leap.from = {
+                    x: rect.left + rect.width / 2 + (x - 0.5) * video.videoWidth * scale,
+                    y: rect.top + rect.height / 2 + (y - 0.5) * video.videoHeight * scale,
+                }
+            }
+            setEmpty(true)
+            video.pause()
+            return
+        }
+        leap.from = null
+        const timer = setTimeout(() =>
+        {
+            video.currentTime = 0
+            setEmpty(false)
+            if (getStage().heroInView)
+                void video.play().catch(() => {})
+        }, 550)
+        return () => clearTimeout(timer)
+    }, [exited, mode])
 
     const onSlow = useCallback(() => setStage({ mode: 'lite' }), [])
     const onFirstFrame = useCallback(() => setReady(true), [])
@@ -60,7 +100,7 @@ export function Hero()
                 <picture className={`hero-poster ${covered ? 'is-hidden' : ''}`}>
                     <source media="(max-width: 1023px)" srcSet="/site/hero/poster-phone.webp" width={780} height={900} />
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src="/site/hero/poster-wide.webp" alt="" width={2000} height={1000} fetchPriority="high" />
+                    <img src="/site/hero/poster-wide.webp" alt="" width={2700} height={900} fetchPriority="high" />
                 </picture>
                 {mode === 'live' && (
                     <div className={`hero-live ${ready ? 'is-ready' : ''}`}>
@@ -72,6 +112,13 @@ export function Hero()
                         <source media="(max-width: 1023px)" src="/site/hero/loop-phone.mp4" type="video/mp4" />
                         <source src="/site/hero/loop-wide.mp4" type="video/mp4" />
                     </video>
+                )}
+                {mode === 'lite' && (
+                    <picture className={`hero-poster hero-empty ${empty ? '' : 'is-hidden'}`}>
+                        <source media="(max-width: 1023px)" srcSet="/site/hero/empty-phone.webp" width={780} height={900} />
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src="/site/hero/empty-wide.webp" alt="" width={2700} height={900} />
+                    </picture>
                 )}
             </div>
         </section>

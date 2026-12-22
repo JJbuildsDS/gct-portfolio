@@ -134,9 +134,10 @@ html.lenis, html.lenis body { height: auto; }
 .hero-live.is-ready { opacity: 1; }
 .hero-poster { transition: opacity 0.5s var(--ease-expressive) 0.3s; }
 .hero-poster.is-hidden { opacity: 0; }
+.hero-empty { transition: opacity 0.06s linear; }
 @media (max-width: 1023px) {
     .hero-top { flex-direction: column; gap: 12px; }
-    .hero-line { font-size: clamp(32px, 9.4vw, 84px); line-height: 1.06; }
+    .hero-line { font-size: clamp(24px, 8.1vw, 84px); line-height: 1.06; }
     .hero-note { max-width: 32ch; padding-top: 0; }
     /* always as wide as the screen, so the sides of the set run off its edges */
     .hero-poster img, .hero-video {
