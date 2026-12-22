@@ -7,7 +7,7 @@ import { useFrame, useThree } from '@react-three/fiber'
 import { useMemo, useRef } from 'react'
 import * as THREE from 'three'
 import { damp, dampAngle, useRoosterRig } from '@/components/rooster/rig'
-import { FACE_CAMERA, lapFor, newSample, ROAM_START, sampleRoam, type Clip } from '@/lib/roam'
+import { FACE_CAMERA, lapFor, newSample, ROAM_START, sampleRoam, SCALE, type Clip } from '@/lib/roam'
 import { stage } from '@/lib/stage'
 
 type Mode = 'roam' | 'exit' | 'gone' | 'enter'
@@ -66,6 +66,8 @@ export default function RoosterActor({ still }: { still: boolean }) {
         let runRate = 1
         let targetYaw = s.yaw
         let lookAmount = 0
+        let air = 0
+        let squash = 0
 
         if (s.mode === 'roam') {
             s.time += dt
@@ -75,6 +77,8 @@ export default function RoosterActor({ still }: { still: boolean }) {
             clipTime = sample.clipTime
             runRate = sample.runRate
             targetYaw = sample.yaw
+            air = sample.air
+            squash = sample.squash
             lookAmount = clip === 'Run' ? 0.25 : 1
             g.visible = true
         } else if (s.mode === 'exit') {
@@ -88,7 +92,8 @@ export default function RoosterActor({ still }: { still: boolean }) {
             g.position.copy(s.from).addScaledVector(s.dir, dist)
             g.position.y = s.from.y * (1 - fall * fall) + 0.42 * 4 * hop * (1 - hop)
             clip = 'Run'
-            runRate = 1.7
+            runRate = 2.4
+            air = Math.min(1, hop * 4, (1 - hop) * 4)
             targetYaw = Math.atan2(s.dir.x, s.dir.z)
             if (t > 1.15 || stage.heroRoosterGone) {
                 s.mode = 'gone'
@@ -103,7 +108,7 @@ export default function RoosterActor({ still }: { still: boolean }) {
             const eased = 1 - Math.pow(1 - p, 2)
             g.position.lerpVectors(s.from, lap.enterPoint, eased)
             clip = 'Run'
-            runRate = 1.5
+            runRate = 0.6 + 1.8 * (1 - p)
             targetYaw = Math.atan2(-s.dir.x, -s.dir.z)
             if (p >= 1) {
                 s.mode = 'roam'
@@ -114,10 +119,12 @@ export default function RoosterActor({ still }: { still: boolean }) {
         }
 
         // Turn, with a faster snap for the exit so it reads as a decision.
-        s.yaw = first ? targetYaw : dampAngle(s.yaw, targetYaw, s.mode === 'exit' ? 18 : 9, dt)
+        s.yaw = first ? targetYaw : dampAngle(s.yaw, targetYaw, s.mode === 'exit' ? 18 : clip === 'Run' ? 24 : 9, dt)
         g.rotation.y = s.yaw
 
-        rig.update(dt, clip, clipTime, runRate)
+        g.scale.set(SCALE * (1 + squash * 0.5), SCALE * (1 - squash), SCALE * (1 + squash * 0.5))
+
+        rig.update(dt, clip, clipTime, runRate, { air })
 
         // The head follows the pointer a little, as the mark on reference B does.
         if (rig.head && !still) {
@@ -131,7 +138,7 @@ export default function RoosterActor({ still }: { still: boolean }) {
     })
 
     return (
-        <group ref={root} scale={1.4}>
+        <group ref={root} scale={SCALE}>
             <primitive object={rig.scene} />
         </group>
     )

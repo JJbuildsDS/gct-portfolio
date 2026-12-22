@@ -13,8 +13,6 @@ const pills = [
     { r: -2, c: 'bg-cream-50 text-ink' },
     { r: 5, c: 'bg-red text-cream' },
     { r: -3, c: 'bg-ink text-cream' },
-    { r: 4, c: 'bg-cream-50 text-ink' },
-    { r: -5, c: 'bg-red text-cream' },
 ]
 
 export default function About() {

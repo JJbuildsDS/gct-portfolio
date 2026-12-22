@@ -6,6 +6,7 @@ import * as THREE from 'three'
 import { clone } from 'three/examples/jsm/utils/SkeletonUtils.js'
 import type { Clip } from '@/lib/roam'
 import { damp, dampAngle } from './math'
+import { cadence, RunCycle } from './runCycle'
 
 const MODEL = '/models/rooster.glb'
 const CLIPS: Clip[] = ['Idle', 'Run', 'Peek', 'Wave', 'Karate_Chop', 'Karate_Kick', 'Karate_Punch', 'Karate_Bow']
@@ -20,6 +21,7 @@ export class RoosterRig {
     private lengths = {} as Record<Clip, number>
     private weights = {} as Record<Clip, number>
     private idlePhase = 0
+    private run: RunCycle
     private runPhase = 0
     private first = true
 
@@ -41,12 +43,14 @@ export class RoosterRig {
                 mesh.frustumCulled = false
             }
         })
+        this.run = new RunCycle(this.scene)
         this.head = this.scene.getObjectByName('head') ?? null
     }
 
-    update(dt: number, clip: Clip, clipTime: number | null, runRate: number, snap = false) {
+    update(dt: number, clip: Clip, clipTime: number | null, runRate: number, { snap = false, air = 0 } = {}) {
         this.idlePhase += dt
-        this.runPhase += dt * runRate
+        // Counted in strides.
+        this.runPhase += dt * cadence(runRate)
         for (const name of CLIPS) {
             const target = name === clip ? 1 : 0
             this.weights[name] = this.first || snap ? target : damp(this.weights[name], target, 14, dt)
@@ -54,11 +58,12 @@ export class RoosterRig {
             action.setEffectiveWeight(this.weights[name])
             const len = this.lengths[name]
             if (name === 'Idle') action.time = this.idlePhase % len
-            else if (name === 'Run') action.time = this.runPhase % len
+            else if (name === 'Run') action.time = (this.runPhase % 1) * len
             else if (name === clip && clipTime !== null) action.time = Math.min(clipTime, len - 0.001)
         }
         this.first = false
         this.mixer.update(0)
+        this.run.pose(this.runPhase, runRate, this.weights.Run, air)
     }
 
     dispose() {

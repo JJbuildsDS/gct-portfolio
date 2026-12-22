@@ -43,7 +43,7 @@ export type Project = {
     line: string
     tags: string[]
     context: string
-    approach: string
+    approach?: string
     tiles: Tile[]
     results?: Result[]
     /** Landscape stills get a lower strip, so they are not blown up. */
@@ -240,8 +240,7 @@ export const disciplines: Discipline[] = [
                 name: 'Music videos',
                 line: 'two production credits.',
                 tags: ['Production credits', 'Music video'],
-                context: 'Our production arm is Bewafool, led by Shaurya Singh.',
-                approach: 'These are individual credits, released under other banners.',
+                context: 'These are individual credits, released under other banners.',
                 landscape: true,
                 tiles: [
                     t('music-videos', 'shut-up', 429, 168, 'Title frame from the music video Shut Up', 'Shut Up, KR$NA', mats.film),

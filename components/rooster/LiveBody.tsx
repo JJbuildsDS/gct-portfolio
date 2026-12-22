@@ -22,7 +22,7 @@ function Body({ capture }: { capture?: boolean }) {
         const dt = Math.min(raw, 0.1)
         if (!root.current) return
         root.current.rotation.y = follower.yaw
-        rig.update(dt, follower.clip, follower.clipTime, follower.runRate, capture)
+        rig.update(dt, follower.clip, follower.clipTime, follower.runRate, { snap: capture })
         if (rig.head && !capture) {
             const free = follower.clip === 'Idle' || follower.clip === 'Wave' ? 1 : 0
             look.current.x = damp(look.current.x, stage.pointerX * 0.6 * free, 6, dt)

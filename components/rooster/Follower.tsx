@@ -84,6 +84,9 @@ export default function Follower({ body }: { body: 'live' | 'sprite' | null }) {
         measure()
         window.addEventListener('resize', measure)
 
+        /** Playback rate that keeps the feet with the ground, for a speed in px a second. */
+        const pace = (v: number) => Math.min(2.4, Math.max(0.3, v / (size * 2)))
+
         const leans = (p: HTMLElement | null) => p?.dataset.perch === 'lean'
         const spot = (p: HTMLElement) => {
             const r = p.getBoundingClientRect()
@@ -168,7 +171,7 @@ export default function Follower({ body }: { body: 'live' | 'sprite' | null }) {
                 s.x = s.fromX + (to.x - s.fromX) * (1 - (1 - p) * (1 - p))
                 s.y = to.y
                 clip = 'Run'
-                rate = 1.7
+                rate = pace((2 * Math.abs(to.x - s.fromX) * (1 - p)) / s.dur)
                 yaw = to.x >= s.fromX ? SIDE : -SIDE
                 if (p >= 1) s.mode = 'stand'
             } else if (s.mode === 'pop' && s.perch) {
@@ -198,7 +201,7 @@ export default function Follower({ body }: { body: 'live' | 'sprite' | null }) {
                 s.y = spot(s.perch).y
                 s.x += (300 + 5200 * s.t) * dt
                 clip = 'Run'
-                rate = 1.8
+                rate = pace(300 + 5200 * s.t)
                 yaw = SIDE
                 if (s.x > vw + size * 2) next()
             } else if (s.mode === 'stand' && s.perch) {
@@ -209,7 +212,7 @@ export default function Follower({ body }: { body: 'live' | 'sprite' | null }) {
                 s.vx = damp(s.vx, dt ? (s.x - before) / dt : 0, 14, dt)
                 if (Math.abs(s.vx) > 22) {
                     clip = 'Run'
-                    rate = Math.min(2.2, Math.max(0.75, Math.abs(s.vx) / 260))
+                    rate = pace(Math.abs(s.vx))
                     yaw = s.vx > 0 ? SIDE : -SIDE
                     s.settled = 0
                     s.gag = -1

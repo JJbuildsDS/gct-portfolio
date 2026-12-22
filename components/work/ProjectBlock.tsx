@@ -48,7 +48,7 @@ export default function ProjectBlock({ project, dark, index }: { project: Projec
                 </h3>
                 <div className={`grid gap-5 text-[15px] leading-relaxed sm:grid-cols-2 lg:col-span-6 lg:col-start-7 ${dark ? 'text-cream-200' : 'text-ink'}`}>
                     <p>{project.context}</p>
-                    <p>{project.approach}</p>
+                    {project.approach && <p>{project.approach}</p>}
                 </div>
             </div>
             <div className="relative mt-24 md:mt-34 lg:mt-14">
