@@ -34,7 +34,7 @@ const act = (pos: THREE.Vector3, yaw: number, clip: Clip, dur: number): Act => (
 
 /** Straight up from behind something, a look over the top, and down again. */
 const pop = (pos: THREE.Vector3, height: number, dur: number): Pop => ({ kind: 'pop', pos, height, dur })
-const easeOutBack = (p: number) => 1 + 2.2 * Math.pow(p - 1, 3) + 1.2 * Math.pow(p - 1, 2)
+const easeOut = (p: number) => 1 - Math.pow(1 - p, 3)
 
 const T = TABLE_Y
 const plate = v(-0.3, T, 0.38)
@@ -56,7 +56,7 @@ const opening = (): Segment[] => [
     run([plate, v(-0.8, T, 0.38), v(-1.38, T, 0.38)], 1.4),
     hop(v(-1.38, T, 0.38), v(-2.3, 0, 0.7), 0.3, 0.5),
     run([v(-2.3, 0, 0.7), v(-2.65, 0, 0), v(-2.55, 0, -0.9), v(-2.2, 0, -1.7), v(-1.0, 0, -1.5), behind], 3.2),
-    pop(behind, 1.44, 1.5),
+    pop(behind, 1.35, 1.5),
     run([behind, v(0.7, 0, -1.5), peek], 3.2),
     act(peek, FACE_CAMERA, 'Peek', 1.3),
 ]
@@ -131,7 +131,7 @@ export function sampleRoam({ segments, starts, length }: Lap, time: number, out:
         out.clipTime = null
         out.runRate = seg.speed / 1.8
     } else if (seg.kind === 'pop') {
-        const up = easeOutBack(Math.min(1, local / 0.32))
+        const up = easeOut(Math.min(1, local / 0.32))
         const down = Math.max(0, (local - (seg.dur - 0.26)) / 0.26)
         out.pos.copy(seg.pos)
         out.pos.y += seg.height * up * (1 - down * down)

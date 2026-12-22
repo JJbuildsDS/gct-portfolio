@@ -42,7 +42,7 @@ function Rig({ capture }: { capture: boolean }) {
         cam.position.set(EYE.x * pull + offset.current.x, EYE.y * pull + offset.current.y, EYE.z * pull)
         cam.lookAt(TARGET)
         const shiftX = aspect > 1.2 ? -0.025 : 0
-        const shiftY = aspect > 1.2 ? 0.225 : 0.04
+        const shiftY = aspect > 1.2 ? 0.25 : 0.04
         cam.setViewOffset(size.width, size.height, size.width * shiftX, -size.height * shiftY, size.width, size.height)
     })
     return null

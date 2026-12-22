@@ -5,10 +5,14 @@
 // The page marks places it may stand with [data-perch]: the rule above every
 // project, the top edge of every media strip, the pill box in About and the
 // big wordmark in the footer. None of them has text on it. Beside each section
-// heading it leans in from the right edge of the window instead, larger. As the page scrolls
-// the rooster runs along the perch it is on, and when that perch leaves the
-// comfortable part of the window it leaps to the next one. It never catches
-// clicks and never holds the scroll. With reduced motion it does not appear.
+// heading it leans in from the right edge of the window instead, larger.
+//
+// As the page scrolls the rooster runs along the perch it is on. When that
+// perch leaves the comfortable part of the window it ducks behind the edge and
+// turns up at the next one, running in along an empty rule or popping up from
+// behind a strip, so it never crosses copy or images. It never catches clicks
+// or holds the scroll. With reduced motion it does not appear.
+// tools/site/overlap.mjs measures that nothing is covered.
 //
 // It is placed in page coordinates, so while it stands still the browser's own
 // scrolling carries it and it cannot lag behind the content.
@@ -31,7 +35,10 @@ const GAGS: { clip: Clip; dur: number; yaw: number }[] = [
 const SIDE = 1.35
 const LEAN = { tilt: -15, yaw: -0.45 }
 
-type Mode = 'away' | 'leap' | 'stand' | 'leave'
+/** How far down it goes to be out of sight, in rooster heights. */
+const SUNK = 1.16
+
+type Mode = 'away' | 'run-in' | 'pop' | 'stand' | 'duck' | 'slide'
 
 export default function Follower({ body }: { body: 'live' | 'sprite' | null }) {
     const reduced = useReducedMotion()
@@ -53,7 +60,8 @@ export default function Follower({ body }: { body: 'live' | 'sprite' | null }) {
             x: 0,
             y: 0, // feet, window coordinates
             fromX: 0,
-            fromY: 0,
+            fromSink: 0,
+            sink: 0, // 0 standing on the edge, 1 hidden behind it
             t: 0,
             dur: 0.6,
             yaw: 0,
@@ -109,31 +117,43 @@ export default function Follower({ body }: { body: 'live' | 'sprite' | null }) {
                 }
             }
 
-            const leapTo = (p: HTMLElement) => {
-                const to = spot(p)
-                if (s.mode === 'away') {
-                    // Come in from the side the hero rooster left by, or the nearest edge.
-                    const side = leans(p) ? 1 : s.gags === 0 ? stage.exitSide : to.x > vw / 2 ? 1 : -1
-                    s.x = side > 0 ? vw + size * (leans(p) ? 2 : 1) : -size
-                    s.lean = leans(p) ? 1 : 0
-                    s.y = to.y
-                    s.yaw = -side * SIDE
-                }
-                s.fromX = s.x
-                s.fromY = s.y
-                s.dur = Math.min(0.85, Math.max(0.45, Math.hypot(to.x - s.x, to.y - s.y) / 1300))
+            const go = (mode: Mode) => {
+                s.mode = mode
                 s.t = 0
-                s.mode = 'leap'
-                s.perch = p
                 s.gag = -1
+                s.fromX = s.x
+                s.fromSink = s.sink
             }
-
-            if (best && best !== s.perch) leapTo(best)
-            else if (!best && (s.mode === 'stand' || s.mode === 'leap')) {
-                s.mode = 'leave'
-                s.perch = null
-                s.t = 0
+            const arrive = (p: HTMLElement) => {
+                const to = spot(p)
+                s.perch = p
+                s.y = to.y
+                s.vx = 0
+                s.settled = 0
+                if (p.dataset.perch === 'rule' || leans(p)) {
+                    // The band above a rule is empty from edge to edge, so it can run in.
+                    const side = leans(p) || to.x > vw / 2 ? 1 : -1
+                    s.x = side > 0 ? vw + size * (leans(p) ? 2 : 1) : -size
+                    s.sink = 0
+                    s.lean = leans(p) ? 1 : 0
+                    s.yaw = -side * SIDE
+                    go('run-in')
+                    s.dur = Math.min(0.7, Math.max(0.35, Math.abs(to.x - s.x) / 1200))
+                } else {
+                    s.x = to.x
+                    s.sink = 1
+                    s.lean = 0
+                    s.yaw = 0.35
+                    go('pop')
+                }
             }
+            const next = () => {
+                if (best) arrive(best)
+                else s.mode = 'away'
+            }
+            const shown = s.mode === 'run-in' || s.mode === 'pop' || s.mode === 'stand'
+            if (s.mode === 'away' && best) arrive(best)
+            else if (shown && best !== s.perch) go(leans(s.perch) ? 'slide' : 'duck')
 
             let clip: Clip = 'Idle'
             let clipTime: number | null = null
@@ -141,25 +161,46 @@ export default function Follower({ body }: { body: 'live' | 'sprite' | null }) {
             let yaw = 0.35
             s.lift = 0
 
-            if (s.mode === 'leap' && s.perch) {
+            if (s.mode === 'run-in' && s.perch) {
                 s.t += dt
                 const p = Math.min(1, s.t / s.dur)
-                const e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2
                 const to = spot(s.perch)
-                const far = Math.hypot(to.x - s.fromX, to.y - s.fromY)
-                s.lift = Math.sin(Math.PI * p) * Math.min(150, 34 + far * 0.14)
-                s.x = s.fromX + (to.x - s.fromX) * e
-                s.y = s.fromY + (to.y - s.fromY) * e
+                s.x = s.fromX + (to.x - s.fromX) * (1 - (1 - p) * (1 - p))
+                s.y = to.y
                 clip = 'Run'
                 rate = 1.7
                 yaw = to.x >= s.fromX ? SIDE : -SIDE
+                if (p >= 1) s.mode = 'stand'
+            } else if (s.mode === 'pop' && s.perch) {
+                // Up from behind the edge it stands on, with a small hop at the top.
+                s.t += dt
+                const p = Math.min(1, s.t / 0.36)
+                const up = 1 + 2.7 * Math.pow(p - 1, 3) + 1.7 * Math.pow(p - 1, 2)
+                const to = spot(s.perch)
+                s.x = to.x
+                s.y = to.y
+                s.sink = Math.max(0, 1 - up)
+                s.lift = Math.max(0, up - 1) * size * 0.8
                 if (p >= 1) {
                     s.mode = 'stand'
-                    s.settled = 0
-                    s.vx = 0
                     const strip = s.perch.dataset.strip
-                    if (strip) shove(strip, to.x >= s.fromX ? 1 : -1)
+                    if (strip) shove(strip, s.perch.dataset.dir === '-1' ? -1 : 1)
                 }
+            } else if (s.mode === 'duck' && s.perch) {
+                // Down behind the same edge. Nothing below it is ever covered.
+                s.t += dt
+                const p = Math.min(1, s.t / 0.2)
+                s.y = spot(s.perch).y
+                s.sink = s.fromSink + (1 - s.fromSink) * p * p
+                if (p >= 1) next()
+            } else if (s.mode === 'slide' && s.perch) {
+                s.t += dt
+                s.y = spot(s.perch).y
+                s.x += (300 + 5200 * s.t) * dt
+                clip = 'Run'
+                rate = 1.8
+                yaw = SIDE
+                if (s.x > vw + size * 2) next()
             } else if (s.mode === 'stand' && s.perch) {
                 const to = spot(s.perch)
                 const before = s.x
@@ -192,19 +233,10 @@ export default function Follower({ body }: { body: 'live' | 'sprite' | null }) {
                         }
                     }
                 }
-            } else if (s.mode === 'leave') {
-                s.t += dt
-                const side = gone ? (s.x > vw / 2 ? 1 : -1) : stage.exitSide
-                s.x += side * (500 + 2200 * s.t) * dt
-                s.lift = Math.sin(Math.min(1, s.t / 0.3) * Math.PI) * 26
-                clip = 'Run'
-                rate = 1.8
-                yaw = side * SIDE
-                if (s.x < -size * 1.2 || s.x > vw + size * 1.2) s.mode = 'away'
             }
+            if (s.mode === 'away') s.perch = null
 
             if (s.mode === 'stand' && leans(s.perch)) yaw = LEAN.yaw
-            s.lean = damp(s.lean, leans(s.perch) ? 1 : 0, 9, dt)
             s.yaw = dampAngle(s.yaw, yaw, 13, dt)
             follower.yaw = s.yaw
             follower.clip = clip
@@ -218,8 +250,10 @@ export default function Follower({ body }: { body: 'live' | 'sprite' | null }) {
             }
             if (visible) {
                 const py = s.y + window.scrollY - layer.current!.offsetTop
-                el.style.transform = `translate3d(${(s.x - (size * BOX_W) / 2).toFixed(1)}px,${(py - size * (BOX_H - FOOT) + size * 0.02 - s.lift).toFixed(1)}px,0) rotate(${(LEAN.tilt * s.lean).toFixed(2)}deg) scale(${(1 + (big - 1) * s.lean).toFixed(3)})`
-                const k = Math.max(0, 1 - s.lift / 90)
+                el.style.transform = `translate3d(${(s.x - (size * BOX_W) / 2).toFixed(1)}px,${(py - size * (BOX_H - FOOT) + size * 0.02 - s.lift + s.sink * size * SUNK).toFixed(1)}px,0) rotate(${(LEAN.tilt * s.lean).toFixed(2)}deg) scale(${(1 + (big - 1) * s.lean).toFixed(3)})`
+                // Cut at the edge while it is below it.
+                el.style.clipPath = s.sink > 0 ? `inset(-20% -20% ${(size * (FOOT - 0.03 + s.sink * SUNK)).toFixed(1)}px -20%)` : ''
+                const k = Math.max(0, 1 - s.lift / 90) * (1 - s.sink)
                 sh.style.transform = `translate(-50%, ${(s.lift).toFixed(1)}px) scale(${(0.5 + 0.5 * k).toFixed(3)})`
                 sh.style.opacity = `${(0.2 * k * (1 - s.lean)).toFixed(3)}`
             }
