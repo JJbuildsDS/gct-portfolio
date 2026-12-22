@@ -35,9 +35,9 @@ export function About()
                 </ol>
 
                 <h3 className="t-project mt-16 md:mt-24">What we do</h3>
-                <ul className="mt-8 flex flex-wrap gap-x-4 gap-y-6 pb-2">
+                <ul className="mt-8 flex flex-wrap gap-x-3 gap-y-6 pb-2">
                     {about.services.map((service, index) => (
-                        <li key={service.title} className={`sticker rounded-full bg-cream-50 px-6 py-3 ${tilts[index % tilts.length]}`}>
+                        <li key={service.title} className={`sticker rounded-full bg-cream-50 px-5 py-3 ${tilts[index % tilts.length]}`}>
                             <span className="block font-[family-name:var(--font-display)] text-[18px] font-bold leading-tight">{service.title}</span>
                             <span className="block text-[14px] text-grey-600">{service.text}</span>
                         </li>

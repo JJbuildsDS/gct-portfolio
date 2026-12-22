@@ -49,6 +49,8 @@ Asked on 14 Dec 2026: a tool to turn the founder sheets into 3D models. Jasraaj 
 
 15 Dec 2026: founder 1 rebuilt from scratch, still hand-built in code. Nothing spent. OpenArt total unchanged at 152 of 300.
 
+22 Dec 2026: rooster-only site, red studio version. The rooster is the Phase 2B model, the hero props were modelled in Blender in code, and project images come from the portfolio deck. Nothing spent. OpenArt total unchanged at 152 of 300.
+
 ## Attribution kept from the existing site
 
 The current site (to be moved to /legacy) is a fork of brunosimon/folio-2025 under the MIT licence, with a chicken model by jeremy (CC-BY) and music by Kounine (CC0). Those credits stay with it.

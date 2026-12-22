@@ -128,6 +128,20 @@ Checks for Jasraaj, on his own laptop and phone. The full steps are the seven it
 | G10 | The rooster's four karate clips (chop, kick, punch, bow) are new and not yet placed in any scene. Where they play (hero, pop-ins) is not decided | Decide in Phase 3 or 4 |
 | G11 | Round 2 raised the four models from 1,715 KB to 2,474 KB, still under the 5 MB hero budget before the table and props | Check the full hero payload in Phase 3 |
 
+## H. Rooster-only site, "red studio" version (22 Dec 2026)
+
+| # | Gap | Input needed |
+| --- | --- | --- |
+| H1 | All project images are cut from the portfolio deck, so they are softer than originals | Upload the project media folder and the videos |
+| H2 | Ekaya Decors shows its logo only. No post images were supplied | The Ekaya posts |
+| H3 | OMNIYAT shows one reel cover and the engagement chart from the deck | Post images from April 2025 to April 2026 |
+| H4 | The Gully Labs x Royal Enfield film is shown as stills | The film file or a link |
+| H5 | German Embassy Christmas Carnival is off the page: nothing to show was supplied | Photos and one or two facts |
+| H6 | The Avantus covers carry the claims from that design preview (for example "Over 2.5x revenue in one year"). They are part of the design, not Studio GCT results, and have not been checked | Say if they can stay as they are |
+| H7 | The deck totals the six music videos at 30.6M views. YouTube showed 32.4M on 21 Dec 2026. The site shows each video's own count and no total. Spelling follows YouTube (LOVESEXDHOKA!!!, Burraah) | Nothing needed unless the spelling should change |
+| H8 | The old site at `/legacy` still writes out the full name behind GCT | Say if the naming rule covers it |
+| H9 | Frame rate on real hardware, real phones, Safari and Firefox are untested | Jasraaj opens the preview on a laptop and a phone |
+
 ## Recommended next step
 
 Jasraaj's check of the from-scratch founder 1 (G12). Earlier: Jasraaj's approval of the round 2 founders and the rooster's karate clips (G2), or a yes to the Figma Weave test (G1). E5, E6, E8 and E9 can be answered at the same time. A9 (sticker set), D1 (media upload) and B1 (the `CLAUDE.md` conflict) are still needed before Phases 3 and 4.

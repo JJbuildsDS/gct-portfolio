@@ -2,6 +2,29 @@
 
 Studio GCT portfolio website. Read this, `CREDITS.md` and `GAPS.md` at the start of every phase.
 
+## Rooster-only site, "red studio" version (22 Dec 2026)
+
+On 21 Dec 2026 Jasraaj set the founders aside for now and asked for the site with only the rooster as the hero, following the visitor down the page, built as five separate versions to choose from. This branch, `claude/project-thread-gbec4e`, is one of the five. The phase table below is paused while this runs.
+
+What is here:
+- A Next.js site in `src/`. The old Vite site is built into `public/legacy` by `scripts/sync-static.mjs` and served at `/legacy`. `/avantus`, `/avantus_v2`, `/pdf` and the other pages in `static/` keep their addresses.
+- `src/rooster/brain.ts` decides where the rooster is and what it does. `RoosterRig.tsx` and `Live.tsx` draw it live with three.js on desktop. `SpriteRooster.tsx` draws the same behaviour from pre-rendered frames on phones, tablets and weak graphics. Add `?rooster=live` or `?rooster=sprite` to the address to force one.
+- Hero: brand red studio panel, headline, kitchen props on the left and film props on the right. The rooster runs in, waves, hits the last line of the headline from below, laps in front of and behind the props, and kicks or bows. On scroll it jumps, runs off the nearest edge and comes back beside the page.
+- Down the page it keeps to a free lane at the right (`--lane` in `globals.css`), runs while the page moves, kicks each carousel, crosses the page when the lower part of the screen has no text, waves at About and bows at the footer. On phones it stands on the nav pill and hops into the logo spot when text comes near. A click or tap on it earns a karate move.
+- Reduced motion: a still rooster in the hero, no companion, no drifting carousels.
+- Work content is typed data in `src/content/work.ts`. Projects without images stay in the data and off the page.
+- Tools: `tools/site/render_set.py` and `finish_set.py` (hero props, Blender), `tools/site/sprites/capture.cjs` (rooster frames), `tools/site/crop_deck_media.py` (project images from the deck).
+
+Tested in headless Chromium with software graphics, production build:
+- 1920 x 1080, 1440 x 900, 1280 x 720, 1024 x 768, 768 x 1024, 390 x 844, 360 x 640 and 844 x 390, plus reduced motion and scripts off. No sideways overflow and no page errors.
+- Phone load on a simulated 4G connection (1.6 Mbps, 150 ms, processor slowed four times): largest paint 0.9 s, layout shift 0.005, about 970 KB in the first six seconds. The local server answers faster than a real one, so expect a higher figure online.
+- Desktop: about 1.2 MB in the first three seconds, of which the rooster model is 127 KB.
+- Every link and carousel is reachable with the Tab key and shows a focus ring. Nav links, carousel arrows and the rooster's carousel kick were run and work. The old addresses answered normally.
+
+Not tested: frame rate on real graphics hardware, any real phone, Safari or Firefox, and the Vercel preview (that host is blocked for the cloud container). On a phone held sideways the nav pill covers the hero rooster until the page is scrolled.
+
+`CLAUDE.md` and `PRD.md` are unchanged. They forbid Next.js and React, which the project brief asks for. See `GAPS.md` B1.
+
 ## Where things stand
 
 | Phase | State |

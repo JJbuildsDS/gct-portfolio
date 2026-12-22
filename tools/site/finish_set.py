@@ -18,6 +18,9 @@ for name in ("kitchen", "studio"):
     alpha[shadow] *= fade[shadow]
     alpha[shadow & (alpha < 4)] = 0
     im[..., 3] = alpha.astype(np.uint8)
+    lit = (im[..., 0] > 250) & (im[..., 1] > 250) & (im[..., 2] < 238)  # the lamp cloth clips to yellow
+    im[lit, 2] = np.minimum(im[lit, 2].astype(np.int16) + 20, 246).astype(np.uint8)
+    im[lit, 1] = 251
     for size in (1100, 550):
         file = out / f"{name}-{size}.webp"
         Image.fromarray(im).resize((size, size), Image.LANCZOS).save(file, "WEBP", quality=84, method=6, alpha_quality=80)
