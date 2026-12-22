@@ -20,7 +20,7 @@ export const stage = {
 }
 
 export const camYawDeg = 28
-export const camPitchDeg = 23
+export const camPitchDeg = 18
 
 /** Width in px of the lane kept clear for the rooster on the right. Mirrors --lane in globals.css. */
 export function laneWidth(vw: number) {
@@ -34,5 +34,5 @@ export function roosterSize(vh: number) {
 /** Where the stall sits in the first screen, and how wide it is drawn. Mirrors --stall-* in globals.css (desktop). */
 export function stallFrame(vw: number, vh: number) {
     const width = Math.min(vw * 0.74, vh * 1.16, 1320)
-    return { cx: vw * 0.5, cy: vh * 0.64, width }
+    return { cx: vw * 0.5, cy: vh * 0.585, width }
 }

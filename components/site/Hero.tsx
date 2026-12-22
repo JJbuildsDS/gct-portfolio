@@ -8,8 +8,7 @@ export function Hero() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="/site/brand/gct-lockup-horizontal.png" alt="Studio GCT" width={937} height={160} className="h-[26px] w-auto lg:h-[30px]" />
                 <h1 className="hero-line mt-5 lg:mt-6">
-                    The masala <br className="hidden lg:block" />
-                    your brand needs.
+                    The masala your brand needs.
                 </h1>
             </div>
             <div className="poster" aria-hidden="true">

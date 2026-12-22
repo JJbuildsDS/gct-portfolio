@@ -32,3 +32,13 @@ export const palette = {
 } as const
 
 export type PaletteKey = keyof typeof palette
+
+/** Extra material colours for the 3D stall only: unfired clay, wood and the counter base. */
+export const setColours = {
+    counter: '#1b1817',
+    clay: '#9b4a2c',
+    wood: '#b9814f',
+    skyLight: '#fff6e6',
+    bounceLight: '#e3b88f',
+    shadow: '#3a0012',
+} as const

@@ -14,49 +14,44 @@ export const CLIP_LENGTH: Record<Clip, number> = {
 }
 
 const CAM_YAW = (camYawDeg * Math.PI) / 180
-const RUN_SPEED = 1.15 // metres per second in the stall
+const RUN_SPEED = 1.45 // metres per second in the stall
 const HOP = 0.8 // seconds for the hop off and the hop back
 
-type Seg =
-    | { kind: 'move'; from: [number, number]; to: [number, number]; dur: number; yaw: number }
-    | { kind: 'act'; at: [number, number]; yaw: number; clip: Clip; dur: number }
+/** Middle of the table the rooster laps, as x and z. */
+export const TABLE: [number, number] = [0.3, 0.42]
+const RX = 1.02
+const RZ = 0.84
 
-// The loop around the stall. x is left to right, z is back to front.
-const A: [number, number] = [0.25, 0.86]
-const B: [number, number] = [1.36, 0.86]
-const C: [number, number] = [1.36, -0.39]
-const D: [number, number] = [0.8, -0.39]
-const E: [number, number] = [0.25, -0.39]
-const F: [number, number] = [-0.3, -0.39]
-const G: [number, number] = [-0.84, -0.39]
-const H: [number, number] = [-0.84, 0.66]
+// The lap, as angles around the table. 0 is the front, 90 the right, 180 behind it.
+type Seg = { kind: 'move'; a0: number; a1: number; dur: number } | { kind: 'act'; a: number; yaw: number; clip: Clip; dur: number }
 
-function move(from: [number, number], to: [number, number]): Seg {
-    const dx = to[0] - from[0]
-    const dz = to[1] - from[1]
-    return { kind: 'move', from, to, dur: Math.hypot(dx, dz) / RUN_SPEED, yaw: Math.atan2(dx, dz) }
+const rad = (d: number) => (d * Math.PI) / 180
+const at = (a: number): [number, number] => [TABLE[0] + Math.sin(a) * RX, TABLE[1] + Math.cos(a) * RZ]
+const tangent = (a: number) => Math.atan2(Math.cos(a) * RX, -Math.sin(a) * RZ)
+
+function move(d0: number, d1: number): Seg {
+    const a0 = rad(d0)
+    const a1 = rad(d1)
+    return { kind: 'move', a0, a1, dur: (Math.abs(a1 - a0) * (RX + RZ)) / 2 / RUN_SPEED }
 }
-function act(at: [number, number], yaw: number, clip: Clip, dur = CLIP_LENGTH[clip]): Seg {
-    return { kind: 'act', at, yaw, clip, dur }
+function act(d: number, yaw: number, clip: Clip, dur = CLIP_LENGTH[clip]): Seg {
+    return { kind: 'act', a: rad(d), yaw, clip, dur }
 }
 
 export const LOOP: Seg[] = [
-    move(A, B),
-    move(B, C),
-    move(C, D),
-    act(D, 0.15, 'Karate_Punch'), // rings the bell on the counter
-    move(D, E),
-    act(E, CAM_YAW, 'Idle', 2.2), // stops behind the plate
-    move(E, F),
-    act(F, 0, 'Karate_Chop'), // at the chopping board
-    move(F, G),
-    move(G, H),
-    act(H, -Math.PI / 2, 'Peek'), // looks into the tandoor
-    move(H, A),
-    act(A, CAM_YAW, 'Wave'),
+    act(8, CAM_YAW, 'Idle', 1.6),
+    move(8, 100),
+    act(100, CAM_YAW, 'Karate_Kick'),
+    move(100, 182),
+    act(182, CAM_YAW, 'Idle', 1.9), // behind the plate, watching the pointer
+    move(182, 292),
+    act(292, -Math.PI / 2 + 0.5, 'Peek'), // a look at the tandoor
+    move(292, 368),
+    act(368, CAM_YAW, 'Wave'),
 ]
 export const LOOP_LENGTH = LOOP.reduce((s, seg) => s + seg.dur, 0)
 const WAVE_START = LOOP_LENGTH - LOOP[LOOP.length - 1].dur
+const A = at(rad(8))
 
 function loopAt(time: number) {
     let t = ((time % LOOP_LENGTH) + LOOP_LENGTH) % LOOP_LENGTH
@@ -219,14 +214,12 @@ export class RoosterBrain {
                 else this.setClip(seg.clip, 1, true)
             }
             if (seg.kind === 'move') {
-                const u = t / seg.dur
-                this.x = seg.from[0] + (seg.to[0] - seg.from[0]) * u
-                this.z = seg.from[1] + (seg.to[1] - seg.from[1]) * u
-                this.yaw = turn(this.yaw, seg.yaw, 1 - Math.exp(-dt * 14))
+                const a = seg.a0 + (seg.a1 - seg.a0) * (t / seg.dur)
+                ;[this.x, this.z] = at(a)
+                this.yaw = turn(this.yaw, tangent(a), 1 - Math.exp(-dt * 14))
             } else {
-                this.x = seg.at[0]
-                this.z = seg.at[1]
-                this.yaw = turn(this.yaw, seg.yaw, 1 - Math.exp(-dt * 12))
+                ;[this.x, this.z] = at(seg.a)
+                this.yaw = turn(this.yaw, seg.yaw, 1 - Math.exp(-dt * 9))
                 this.lookAtPointer = seg.clip === 'Idle'
             }
             this.y = 0

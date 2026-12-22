@@ -6,15 +6,18 @@ import { useGLTF } from '@react-three/drei'
 import * as THREE from 'three'
 import { Kitchen } from './Kitchen'
 import { RoosterBrain, type Clip } from './brain'
+import { setColours } from '@/lib/brand-book'
 import { camPitchDeg, camYawDeg, roosterSize, stage, stallFrame } from '@/lib/stage'
 
 export type StageVariant = 'site' | 'poster' | 'sprite'
 
 const FOV = 26
 const DIST = 10.5
-const LOOK = new THREE.Vector3(0, 0.42, 0.05)
-const STALL_SPAN = 4.5 // how many metres of stall the frame width has to hold
+const LOOK = new THREE.Vector3(0.02, 0.62, 0.2)
+const STALL_SPAN = 4.75 // how many metres of stall the frame width has to hold
 const MODEL = '/site/models/rooster.glb'
+/** The rooster model is 0.5 m tall. In the stall it is the star, so it is drawn larger. */
+const BIG = 2.2
 const LOOPING: Clip[] = ['Idle', 'Run']
 
 function cameraPosition() {
@@ -77,7 +80,7 @@ function Scene({ variant, frozen }: { variant: StageVariant; frozen: boolean }) 
             }
             actions[clip.name as Clip] = action
         }
-        return { root, mixer, actions, height: box.max.y, head: root.getObjectByName('head') ?? null }
+        return { root, mixer, actions, height: box.max.y * BIG, head: root.getObjectByName('head') ?? null }
     }, [gltf])
 
     const run = useRef({ key: -1, current: null as THREE.AnimationAction | null, look: 0, lastY: 0, settle: 0, frames: 0 })
@@ -179,7 +182,7 @@ function Scene({ variant, frozen }: { variant: StageVariant; frozen: boolean }) 
         k.scale.setScalar(0.94 + 0.06 * s)
 
         const b = blob.current!
-        b.position.y = -brain.y + 0.006
+        b.position.y = -brain.y / BIG + 0.006
         ;(b.material as THREE.MeshBasicMaterial).opacity = 0.3 * d * (1 - brain.y * 1.2)
 
         // Head follows the pointer when the rooster is standing still
@@ -230,10 +233,11 @@ function Scene({ variant, frozen }: { variant: StageVariant; frozen: boolean }) 
 
     return (
         <>
-            <hemisphereLight args={['#fff6e6', '#e3b88f', 1.55]} />
+            <hemisphereLight args={[setColours.skyLight, setColours.bounceLight, 1.9]} />
             <directionalLight
-                position={[-3.8, 7, 5]}
-                intensity={2.25}
+                position={[2.4, 7.5, 6]}
+                intensity={1.95}
+                shadow-radius={5}
                 castShadow
                 shadow-mapSize={[2048, 2048]}
                 shadow-bias={-0.0005}
@@ -241,15 +245,15 @@ function Scene({ variant, frozen }: { variant: StageVariant; frozen: boolean }) 
             >
                 <orthographicCamera attach="shadow-camera" args={[-3.2, 3.2, 3.2, -3.2, 0.5, 22]} />
             </directionalLight>
-            <directionalLight position={[6, 3, 3]} intensity={0.45} />
+            <directionalLight position={[-6, 3, 4]} intensity={0.5} />
             <group ref={kitchen}>
                 <Kitchen frozen={frozen} />
             </group>
-            <group ref={holder}>
+            <group ref={holder} scale={BIG}>
                 <primitive object={rig.root} />
                 <mesh ref={blob} rotation={[-Math.PI / 2, 0, 0]} renderOrder={-1}>
                     <planeGeometry args={[0.62, 0.62]} />
-                    <meshBasicMaterial map={blobTex} transparent depthWrite={false} opacity={0} color="#3a0012" toneMapped={false} />
+                    <meshBasicMaterial map={blobTex} transparent depthWrite={false} opacity={0} color={setColours.shadow} toneMapped={false} />
                 </mesh>
             </group>
         </>
