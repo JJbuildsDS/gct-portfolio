@@ -61,6 +61,7 @@ server.listen(0, '127.0.0.1', async () =>
             await save(`${clip}-${String(i).padStart(2, '0')}.png`, { clip, yaw, time: seconds * i / (loops ? frames : frames - 1) * 0.999, ...box })
     }
     await save('still.png', { clip: 'Wave', yaw: 0.12, time: 0.7, width: 1000, height: 844, unit: 700, ground: 60 })
+    await save('poster.png', { clip: 'Idle', yaw: clips.Idle.yaw, time: 0, ...box, width: box.width * 2, height: box.height * 2, unit: box.unit * 2, ground: box.ground * 2 })
     await browser.close()
     server.close()
 
@@ -83,6 +84,8 @@ for clip in sys.argv[4:]:
     sheet.save(name, 'WEBP', quality=80, method=6, alpha_quality=80)
     print(name, sheet.size, f'{os.path.getsize(name) / 1024:.0f} KB')
 Image.open(f'{raw}/still.png').save(f'{out}/still.webp', 'WEBP', quality=84, method=6)
+Image.open(f'{raw}/poster.png').save(f'{out}/poster.webp', 'WEBP', quality=80, method=6)
+print('poster', f'{os.path.getsize(out + "/poster.webp") / 1024:.0f} KB')
 print('still', f'{os.path.getsize(out + "/still.webp") / 1024:.0f} KB')
 `, raw, out, String(columns), ...Object.keys(clips)], { stdio: 'inherit' })
 

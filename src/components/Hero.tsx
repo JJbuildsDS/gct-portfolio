@@ -13,7 +13,7 @@ const lines = [['The', 'masala'], ['your', 'brand', 'needs.']]
 /** The props, rendered in Blender by tools/site/render_set.py. The rooster runs in front of and behind them. */
 function HeroSet()
 {
-    const sizes = '(max-width: 767px) 62vw, 40vw'
+    const sizes = '(max-width: 767px) 45vw, 40vw'
     return (
         <div className="hero-set" aria-hidden="true">
             {(['kitchen', 'studio'] as const).map((name) => (
@@ -68,6 +68,9 @@ export function Hero()
                     </div>
                 </div>
                 <HeroSet />
+                {/* Phones: the rooster is there from the first paint, then the moving one takes over in the same spot. */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/gct/rooster/poster.webp" alt="" width={920} height={760} className="rooster-poster" fetchPriority="high" />
                 {/* Shown only when motion is reduced or scripts are off. */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="/gct/rooster/still.webp" alt="The Studio GCT rooster in its black sunglasses" width={1000} height={844} className="rooster-still" loading="lazy" />

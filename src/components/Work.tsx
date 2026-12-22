@@ -34,7 +34,7 @@ function ProjectBlock({ project, dark }: { project: Project; dark?: boolean })
                     </h3>
                     {(project.context || project.approach) && (
                         <div className={`grid gap-6 sm:grid-cols-2 lg:col-span-7 lg:col-start-6 ${body}`}>
-                            {project.context ? <p>{project.context}</p> : <span className="hidden sm:block" />}
+                            {project.context && <p>{project.context}</p>}
                             {project.approach && <p>{project.approach}</p>}
                         </div>
                     )}

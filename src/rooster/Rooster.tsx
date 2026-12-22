@@ -55,8 +55,11 @@ export function Rooster()
             return
         const onMove = (event: PointerEvent) =>
         {
-            if(event.pointerType === 'mouse')
-                brain.setPointer(event.clientX, event.clientY)
+            if(event.pointerType !== 'mouse')
+                return
+            brain.setPointer(event.clientX, event.clientY)
+            const over = brain.hits(event.clientX, event.clientY)
+            document.body.style.cursor = over ? 'pointer' : ''
         }
         const onClick = (event: MouseEvent) =>
         {
@@ -67,6 +70,7 @@ export function Rooster()
         window.addEventListener('click', onClick)
         return () =>
         {
+            document.body.style.cursor = ''
             window.removeEventListener('pointermove', onMove)
             window.removeEventListener('click', onClick)
         }

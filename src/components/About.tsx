@@ -26,9 +26,9 @@ export function About()
                 <h3 className="t-project mt-16 md:mt-24">How it works</h3>
                 <ol className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                     {about.steps.map((step, index) => (
-                        <li key={step.title} className="flex min-h-[200px] flex-col rounded-[24px] bg-white p-6">
+                        <li key={step.title} className="flex flex-col sm:min-h-[200px] rounded-[24px] bg-white p-6">
                             <span className="t-figure text-red">{String(index + 1).padStart(2, '0')}</span>
-                            <span className="mt-auto block pt-8 text-[20px] font-semibold leading-tight">{step.title}</span>
+                            <span className="mt-auto block pt-4 text-[20px] sm:pt-8 font-semibold leading-tight">{step.title}</span>
                             <span className="mt-1 block text-grey-600">{step.text}</span>
                         </li>
                     ))}

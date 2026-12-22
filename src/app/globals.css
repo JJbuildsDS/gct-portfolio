@@ -187,6 +187,11 @@ html.lenis, html.lenis body { height: auto; }
 .rooster-still { display: none; position: absolute; left: 50%; bottom: 70px; z-index: 6; height: calc(var(--unit) * 1.2); width: auto; max-width: none; transform: translateX(-50%); }
 @media (scripting: none) { .rooster-still { display: block; } }
 
+/* First frame for phones and tablets. Same box as a sprite frame: 460 by 380, rooster 288 tall, floor 34 up. */
+.rooster-poster { display: none; position: absolute; z-index: 6; left: 50%; bottom: calc(108px - var(--unit) * 34 / 288); width: calc(var(--unit) * 460 / 288); height: auto; max-width: none; transform: translateX(-50%); }
+[data-rooster] .rooster-poster { visibility: hidden; }
+@media (max-width: 1023px) and (scripting: enabled) and (prefers-reduced-motion: no-preference) { .rooster-poster { display: block; } }
+
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
         animation-duration: 0.001ms !important;

@@ -64,7 +64,7 @@ export class RoosterBrain
         this.hasAnim = true
         this.place = this.scrolledAway() ? 'page' : 'stage'
         this.scrollY = window.scrollY
-        this.run(this.place === 'stage' ? this.opening(-1) : this.arrive())
+        this.run(this.place === 'page' ? this.arrive() : this.compact ? this.opening(0) : this.opening(-1))
     }
 
     setPointer(x: number, y: number)
@@ -78,12 +78,16 @@ export class RoosterBrain
         return this.compact && this.place === 'page' && !this.leaving
     }
 
+    hits(x: number, y: number)
+    {
+        const p = this.pose
+        return p.visible && Math.abs(x - p.x) < p.height * 0.4 && y < p.y && y > p.y - p.height
+    }
+
     /** A click on the rooster earns a karate move. Returns true when it was hit. */
     poke(x: number, y: number)
     {
-        const p = this.pose
-        const hit = Math.abs(x - p.x) < p.height * 0.4 && y < p.y && y > p.y - p.height
-        if(!hit || this.busy)
+        if(!this.hits(x, y) || this.busy)
             return false
         const clips: ClipName[] = ['Karate_Chop', 'Karate_Kick', 'Karate_Punch']
         const clip = clips[Math.floor(Math.random() * clips.length)]
@@ -272,13 +276,17 @@ export class RoosterBrain
         yield* this.wait(0.35)
     }
 
-    private *opening(from: Side): Script
+    /** Runs in from a side, or starts in the middle where the phone poster stands. */
+    private *opening(from: Side | 0): Script
     {
         const size = this.stageHeight()
         this.pose.roundel = 0
         this.sx = from === -1 ? -size : this.stage.width + size
         this.depth = 0
-        yield* this.stageRun(this.stage.width * 0.5, 0, 1.1)
+        if(from === 0)
+            this.sx = this.stage.width * 0.5
+        else
+            yield* this.stageRun(this.stage.width * 0.5, 0, 1.1)
         yield* this.settle(0)
         yield* this.play('Wave')
         yield* this.show()
@@ -362,6 +370,16 @@ export class RoosterBrain
         this.leaving = true
         const size = this.stageHeight()
         const right = this.sx >= this.stage.width / 2
+        // A startled jump, then off.
+        this.face((right ? 1 : -1) * FACE_SIDE)
+        this.anim.loop('Run', 1.6)
+        for(let t = 0; t < 0.24; t += this.dt)
+        {
+            const k = t / 0.24
+            this.pose.hop = size * 0.9 * k * (1 - k)
+            yield
+        }
+        this.pose.hop = 0
         yield* this.stageRun(right ? this.stage.width + size : -size, this.depth, 2.6)
         this.side = 1
         this.place = 'page'

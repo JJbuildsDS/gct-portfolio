@@ -18,21 +18,20 @@ export function SpriteRooster({ brain }: { brain: RoosterBrain })
 {
     const layer = useRef<HTMLDivElement>(null)
     const figure = useRef<HTMLDivElement>(null)
-    const picture = useRef<HTMLDivElement>(null)
+    const picture = useRef<HTMLCanvasElement>(null)
     const shadow = useRef<HTMLDivElement>(null)
     const roundel = useRef<HTMLDivElement>(null)
 
     useEffect(() =>
     {
         const { sheets, columns, width, height, unit } = sprites
-        const loaded = new Set<SheetName>()
+        const loaded = new Map<SheetName, HTMLImageElement>()
         const load = async (name: SheetName) =>
         {
             const image = new Image()
             image.src = sheets[name].src
             await image.decode()
-            loaded.add(name)
-            return image
+            loaded.set(name, image)
         }
 
         let clip: SheetName = 'Idle'
@@ -44,7 +43,6 @@ export function SpriteRooster({ brain }: { brain: RoosterBrain })
         let raf = 0
         let last = performance.now()
         let stopped = false
-        const kept: HTMLImageElement[] = [] // holds the decoded sheets in memory
 
         const start = (name: ClipName, timeScale: number, playOnce: boolean) =>
         {
@@ -73,11 +71,13 @@ export function SpriteRooster({ brain }: { brain: RoosterBrain })
             const progress = once ? Math.min(time / sheet.seconds, 0.999) : (time / sheet.seconds) % 1
             const index = Math.floor(progress * sheet.frames)
             const key = `${clip}${index}`
-            if(key !== shown)
+            const image = loaded.get(clip)
+            const ctx = pic.getContext('2d')
+            if(key !== shown && image && ctx)
             {
                 shown = key
-                pic.style.backgroundImage = `url(${sheet.src})`
-                pic.style.backgroundPosition = `${-(index % columns) * width}px ${-Math.floor(index / columns) * height}px`
+                ctx.clearRect(0, 0, width, height)
+                ctx.drawImage(image, index % columns * width, Math.floor(index / columns) * height, width, height, 0, 0, width, height)
             }
             // Frames are filmed facing right.
             if(Math.abs(p.yaw) > 0.3)
@@ -95,11 +95,18 @@ export function SpriteRooster({ brain }: { brain: RoosterBrain })
             roundel.current.style.transform = `scale(${p.roundel})`
         }
 
-        Promise.all([load('Idle'), load('Run')]).then(async (images) =>
+        // The page itself comes first.
+        const pageLoaded = new Promise<void>((resolve) =>
+        {
+            if(document.readyState === 'complete')
+                resolve()
+            else
+                window.addEventListener('load', () => resolve(), { once: true })
+        })
+        pageLoaded.then(() => Promise.all([load('Idle'), load('Run')])).then(async () =>
         {
             if(stopped)
                 return
-            kept.push(...images)
             brain.setAnim({
                 loop: (name, timeScale = 1) => start(name, timeScale, false),
                 once: (name, timeScale = 1) => start(name, timeScale, true),
@@ -107,7 +114,7 @@ export function SpriteRooster({ brain }: { brain: RoosterBrain })
             last = performance.now()
             raf = requestAnimationFrame(frame)
             for(const name of ['Wave', 'Karate_Chop', 'Karate_Kick', 'Karate_Bow'] as const)
-                kept.push(await load(name))
+                await load(name)
         }).catch(() => {}) // without its sheets the page simply has no rooster
 
         return () =>
@@ -117,13 +124,13 @@ export function SpriteRooster({ brain }: { brain: RoosterBrain })
         }
     }, [brain])
 
-    const { width, height, unit, ground, columns } = sprites
+    const { width, height, unit, ground } = sprites
     return (
         <div ref={layer} className="pointer-events-none fixed inset-0 z-10 overflow-hidden" aria-hidden="true">
             <div ref={figure} className="absolute left-0 top-0 h-0 w-0 will-change-transform" style={{ visibility: 'hidden' }}>
                 <div ref={roundel} className="absolute rounded-full bg-red" style={{ width: unit * 1.24, height: unit * 1.24, left: unit * -0.62, top: unit * -1.1, transform: 'scale(0)' }} />
                 <div ref={shadow} className="absolute" style={{ width: unit * 0.98, height: unit * 0.16, left: unit * -0.49, top: unit * -0.08, background: 'radial-gradient(closest-side, rgb(0 0 0 / 0.38), rgb(0 0 0 / 0.16) 50%, transparent)' }} />
-                <div ref={picture} className="absolute" style={{ width, height, left: -width / 2, top: ground - height, backgroundSize: `${width * columns}px auto`, backgroundRepeat: 'no-repeat' }} />
+                <canvas ref={picture} width={width} height={height} className="absolute max-w-none" style={{ width, height, left: -width / 2, top: ground - height }} />
             </div>
         </div>
     )
