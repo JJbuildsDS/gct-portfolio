@@ -46,7 +46,7 @@ function FactTile({ c }: { c: Card }) {
                     {c.swatches ? (
                         <div className="grid flex-1 grid-cols-2 gap-2 pt-5">
                             {c.swatches.map((s) => (
-                                <span key={s} className="flex items-end rounded-xl p-3 font-tag text-[13px]" style={{ background: s, color: lum(s) > 0.5 ? '#0a0a0a' : '#faf1e0' }}>
+                                <span key={s} className="flex items-end rounded-xl p-3 font-tag text-[13px]" style={{ background: s, color: lum(s) > 0.5 ? 'var(--color-ink)' : 'var(--color-cream)' }}>
                                     {s}
                                 </span>
                             ))}
