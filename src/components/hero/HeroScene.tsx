@@ -20,7 +20,7 @@ import { palette, spices } from '@/lib/brand'
 import { getStage } from '@/lib/stage'
 import { Rooster, type RoosterHandle } from '../rooster/Rooster'
 import { createDirector, type Director } from './director'
-import { CAMERA_DIRECTION, CAMERA_DIRECTION_TIGHT, COUNTER, ROOSTER_SCALE } from './layout'
+import { CAMERA_DIRECTION, CAMERA_DIRECTION_TIGHT, COUNTER, STILL_TIME, ROOSTER_SCALE } from './layout'
 import { FloorShadow, SpiceSet, type SettleClock } from './SpiceSet'
 
 export interface HeroCaptureApi
@@ -125,7 +125,7 @@ function SpicePuff({ puff }: { puff: { time: number, x: number, z: number } })
         {
             const spread = 0.25 + p * 1.1
             dummy.position.set(puff.x + seed.x * spread, 0.08 + seed.up * Math.sin(p * Math.PI) * 0.7, puff.z + seed.z * spread)
-            dummy.scale.setScalar(seed.size * (1 - p) * 4)
+            dummy.scale.setScalar(seed.size * (1 - p) * Math.min(p * 8, 1) * 2.4)
             dummy.updateMatrix()
             mesh.setMatrixAt(i, dummy.matrix)
         })
@@ -148,7 +148,7 @@ function HeroRooster({ capture, captureTime, onDirector }: { capture: boolean, c
 {
     const handleRef = useRef<RoosterHandle | null>(null)
     const directorRef = useRef<Director | null>(null)
-    const state = useRef({ mode: 'loop' as RoosterMode, time: 0, phase: 0, from: { x: 0, z: 0, yaw: 0 }, run: 0 })
+    const state = useRef({ mode: 'loop' as RoosterMode, time: STILL_TIME, phase: 0, from: { x: 0, z: 0, yaw: 0 }, run: 0 })
     const puff = useRef({ time: -1, x: 0, z: 0 })
 
     const onReady = useCallback((handle: RoosterHandle) =>

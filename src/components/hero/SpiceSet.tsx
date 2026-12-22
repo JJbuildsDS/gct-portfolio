@@ -19,24 +19,30 @@ import * as shapes from './geometry'
 const WALL_Z = -COUNTER.halfDepth - 0.14
 const WALL_HEIGHT = 2.75
 
-/** Seconds since the set started to appear. Infinity means "already settled". */
+/** Seconds since the live set took over from the still. Infinity means "already settled". */
 export interface SettleClock
 {
     time: number
 }
 
-/** A prop that lands with a small overshoot when the set first appears. */
+/**
+ * A prop that hops off the counter and settles as the live set takes over. It
+ * starts exactly where the still shows it, so nothing blinks on load.
+ */
 function Pop({ order, clock, children, ...props }: { order: number, clock: SettleClock, children: ReactNode } & Record<string, unknown>)
 {
     const ref = useRef<THREE.Group>(null!)
     useFrame(() =>
     {
-        const t = Math.min(Math.max((clock.time - 0.15 - order * 0.045) / 0.6, 0), 1)
-        // back-out curve: goes a little past 1 and comes back
-        const c1 = 1.70158
-        const c3 = c1 + 1
-        const scale = t >= 1 ? 1 : t <= 0 ? 0.0001 : 1 + c3 * (t - 1) ** 3 + c1 * (t - 1) ** 2
-        ref.current.scale.setScalar(scale)
+        const t = Math.min(Math.max((clock.time - 0.55 - order * 0.05) / 0.72, 0), 1)
+        // Two bounces, the second one smaller, with a squash where it lands.
+        const first = t < 0.62
+        const p = first ? t / 0.62 : (t - 0.62) / 0.38
+        const height = 4 * p * (1 - p) * (first ? 0.34 : 0.07)
+        const squash = t > 0 && t < 1 ? Math.exp(-(((t - 0.62) / 0.06) ** 2)) * 0.1 : 0
+        const still = order < 2
+        ref.current.position.y = still ? 0 : height
+        ref.current.scale.set(1 + (still ? 0 : squash * 0.6), 1 - (still ? 0 : squash), 1 + (still ? 0 : squash * 0.6))
     })
     return (
         <group {...props}>

@@ -84,7 +84,12 @@ export function Hero()
         return () => clearTimeout(timer)
     }, [exited, mode])
 
-    const onSlow = useCallback(() => setStage({ mode: 'lite' }), [])
+    // A slow frame rate swaps the live set for the film, unless ?hero=live asks to keep it.
+    const onSlow = useCallback(() =>
+    {
+        if (new URLSearchParams(window.location.search).get('hero') !== 'live')
+            setStage({ mode: 'lite' })
+    }, [])
     const onFirstFrame = useCallback(() => setReady(true), [])
     const covered = (mode === 'live' && ready) || (mode === 'lite' && playing)
 
@@ -92,7 +97,7 @@ export function Hero()
         <section className="hero" ref={sectionRef} aria-label="Welcome">
             <div className="wrap hero-top">
                 <h1 className="display hero-line">
-                    <span>The masala</span> <span>your brand needs.</span>
+                    <span>The masala</span> <span>your brand <b>needs.</b></span>
                 </h1>
                 <p className="hero-note">{site.name}, Delhi. Branding, social media, film, live and campaigns.</p>
             </div>

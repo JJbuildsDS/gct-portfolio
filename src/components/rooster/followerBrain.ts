@@ -140,7 +140,7 @@ export class FollowerBrain
                     return f
                 }
                 // Let the hero rooster clear the set first.
-                if (this.modeTime > 0.62)
+                if (this.modeTime > 0.78)
                 {
                     f.x = -size
                     f.visible = true
@@ -194,8 +194,10 @@ export class FollowerBrain
                     this.strip = world.findStrip()
                     this.kicked = false
                     this.action = atEnd ? 'Wave' : this.strip ? 'Karate_Kick' : ACTIONS[this.actionCount % ACTIONS.length]
+                    // On a phone it stands over the text, so without a strip to kick it just steps aside.
+                    const quiet = width < 768 && !this.strip && !atEnd && this.actionCount > 0
                     this.actionCount++
-                    this.go('acting')
+                    this.go(quiet ? 'tucking' : 'acting')
                 }
                 break
 
@@ -227,7 +229,7 @@ export class FollowerBrain
                     this.go('following')
                     break
                 }
-                if (this.modeTime < 1.1)
+                if (this.modeTime < (width < 768 ? 0.3 : 1.1))
                 {
                     f.clip = 'Idle'
                     f.time = this.modeTime

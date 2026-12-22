@@ -70,8 +70,8 @@ function FollowerActor({ live }: { live: boolean })
         {
             world.width = document.documentElement.clientWidth
             world.height = window.innerHeight
-            world.size = Math.round(Math.min(Math.max(world.width * 0.115, 104), 178))
-            body.style.setProperty('--follower-size', `${world.size}px`)
+            world.size = Math.round(Math.min(Math.max(world.width * 0.135, 112), 210))
+            body.parentElement!.style.setProperty('--follower-size', `${world.size}px`)
             const nav = document.getElementById('site-nav')?.getBoundingClientRect()
             if (nav)
                 world.nav = { centre: nav.left + nav.width / 2, halfWidth: nav.width / 2, top: nav.top }
