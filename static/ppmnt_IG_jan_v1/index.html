@@ -118,14 +118,21 @@
   .empty { color: var(--muted); padding: 18px 16px; font-size: 14px; }
   .sbar button { flex: 1; min-height: 44px; border: 1px solid rgba(255,255,255,.6); border-radius: 22px; padding: 0 16px; font-size: 14px; font-weight: 600; color: #fff; }
   .sbar button i { font-style: normal; font-weight: 400; color: #C6F135; margin-left: 6px; }
-  .sheet { position: fixed; inset: 0; z-index: 80; background: rgba(0,0,0,.55); display: none; align-items: flex-end; justify-content: center; }
+  .sheet { position: fixed; left: 0; right: 0; top: 0; height: 100vh; height: 100dvh; z-index: 80; background: #0c0c0c; display: none; flex-direction: column; }
   .sheet.open { display: flex; }
-  .sh { width: 100%; max-width: 470px; max-height: 88vh; max-height: 88dvh; background: #fff; color: var(--fg); border-radius: 16px 16px 0 0; display: flex; flex-direction: column; }
-  .shh { display: flex; align-items: center; gap: 12px; padding: 14px 8px 10px 16px; }
-  .shh img { width: 44px; height: 56px; object-fit: cover; border-radius: 4px; background: #eee; }
-  .shh b { display: block; font-size: 16px; } .shh small { color: var(--muted); font-size: 13px; }
-  .shh button { margin-left: auto; padding: 12px; }
-  .thread { flex: 1; min-height: 70px; overflow-y: auto; padding: 0 16px 12px; border-top: 1px solid var(--line); }
+  .stage { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 8px 4px; }
+  .stage .fit { flex: 1 1 0; min-height: 0; width: 100%; position: relative; }
+  .stage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; cursor: pointer; }
+  .scrub button { flex: none; width: 40px; height: 36px; display: grid; place-items: center; }
+  .scrub { display: flex; align-items: center; gap: 10px; width: 100%; max-width: 420px; color: #fff; font-size: 12px; font-variant-numeric: tabular-nums; }
+  .scrub input { flex: 1; min-width: 0; height: 28px; accent-color: #C6F135; }
+  .captext { width: 100%; max-width: 420px; margin: auto; max-height: 100%; overflow-y: auto; background: #fff; border-radius: 10px; padding: 14px 16px; font-size: 15px; line-height: 1.45; white-space: pre-line; }
+  .sh { flex: none; width: 100%; max-height: 56%; background: #fff; color: var(--fg); border-radius: 14px 14px 0 0; display: flex; flex-direction: column; }
+  .shh { display: flex; align-items: center; gap: 2px; padding: 6px 4px 2px 4px; }
+  .shh div { flex: 1; min-width: 0; text-align: center; line-height: 1.3; }
+  .shh b { display: block; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .shh small { color: var(--muted); font-size: 12px; }
+  .shh button { flex: none; width: 44px; height: 44px; display: grid; place-items: center; } .shh button:disabled { opacity: .25; }
+  .thread { flex: 1; min-height: 44px; max-height: 24vh; overflow-y: auto; padding: 0 16px 8px; border-top: 1px solid var(--line); }
   .rd { font-size: 13px; font-weight: 600; padding: 14px 0 6px; }
   .rd span { font-weight: 400; color: var(--muted); }
   .nt { padding: 8px 0; font-size: 14px; line-height: 1.45; }
@@ -134,10 +141,10 @@
   .nt small button { color: #C01E5A; padding: 6px 8px; margin: -6px 0; }
   .fix { margin: 4px 0; padding: 10px 12px; border-radius: 8px; background: #EEF9D2; font-size: 14px; line-height: 1.45; }
   .fix b { display: block; }
-  .form { border-top: 1px solid var(--line); padding: 12px 16px calc(14px + env(safe-area-inset-bottom)); }
+  .form { border-top: 1px solid var(--line); padding: 8px 16px calc(8px + env(safe-area-inset-bottom)); }
   .form textarea, .form input { width: 100%; font: inherit; font-size: 16px; color: inherit; border: 1px solid #b5b5b5; border-radius: 8px; padding: 10px 12px; background: #fff; }
-  .form textarea { display: block; height: 84px; resize: none; }
-  .form .ln { display: flex; gap: 8px; margin-top: 8px; }
+  .form textarea { display: block; height: 66px; resize: none; }
+  .form .ln { display: flex; gap: 8px; margin-top: 4px; }
   .form .ln input { flex: 1; min-width: 0; }
   .form .go { flex: none; min-height: 44px; padding: 0 20px; border-radius: 8px; background: #D92568; color: #fff; font-weight: 600; text-align: center; }
   .form .go:disabled { opacity: .45; cursor: default; }
@@ -153,6 +160,19 @@
   .who input { width: 100%; font: inherit; font-size: 16px; color: inherit; border: 1px solid #b5b5b5; border-radius: 8px; padding: 12px; }
   .who button { width: 100%; min-height: 48px; margin-top: 10px; border-radius: 8px; background: #D92568; color: #fff; font-size: 16px; font-weight: 600; text-align: center; }
   .who button:disabled { opacity: .45; cursor: default; }
+  .sheet .chips { padding: 2px 16px 8px; }
+  /* phone keyboard open: keep the slide in view, show only what is needed to write */
+  .sheet.typing .shh, .sheet.typing .chips, .sheet.typing .thread, .sheet.typing .scrub { display: none; }
+  .sheet.typing .sh { max-height: none; }
+  @media (min-width: 860px) {
+    .sheet { flex-direction: row; }
+    .stage { padding: 24px 24px 16px; }
+    .sh { width: 400px; height: 100%; max-height: none; border-radius: 0; }
+    .shh { padding: 10px 8px 6px; }
+    .sheet .chips { flex-wrap: wrap; padding: 6px 16px 12px; }
+    .sheet .thread { max-height: none; }
+    .form { padding: 14px 16px 18px; } .form textarea { height: 120px; }
+  }
   .msg { font-size: 13px; color: #C01E5A; padding-top: 8px; } .msg:empty { display: none; }
   button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 </style>
@@ -213,8 +233,13 @@
   <div class="sbar"><button id="sfb"></button><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20s-7-4.4-9-8.6C1.6 8.2 3.6 5 6.8 5c2 0 3.3 1.1 5.2 3 1.9-1.9 3.2-3 5.2-3 3.2 0 5.2 3.2 3.8 6.4C19 15.6 12 20 12 20Z"/></svg><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg></div>
 </div></div>
 
-<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Feedback"><div class="sh">
-  <div class="shh"><img id="shi" alt=""><div><b id="sht"></b><small id="shs"></small></div><button id="shx" aria-label="Close feedback"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Feedback">
+  <div class="stage">
+    <div class="fit" id="fit"><video id="gv" muted loop playsinline preload="auto"></video><div class="captext" id="gc" hidden></div></div>
+    <div class="scrub" id="scrub"><button type="button" id="gp"></button><span id="gt">0:00</span><input type="range" id="gr" min="0" max="1" step="0.01" value="0" aria-label="Position in the video"></div>
+  </div>
+<div class="sh">
+  <div class="shh"><button type="button" id="shp" aria-label="Previous day"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button><div><b id="sht"></b><small id="shs"></small></div><button type="button" id="shn" aria-label="Next day"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button><button type="button" id="shx" aria-label="Close feedback"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
   <div class="chips" id="shc"></div>
   <div class="thread" id="thread" aria-live="polite"></div>
   <form class="form" id="form">
@@ -391,7 +416,7 @@ TABS.forEach(([t]) => document.getElementById(t).addEventListener('click', () =>
 
 // Feedback. One thread per slide, story and caption; a round is the version the note was left on.
 const BOARD = 'ppmnt_IG_jan_v1', $ = id => document.getElementById(id), sheet = $('sheet');
-let NOTES = [], online = null, target = null, atTime = null, wasPlaying = null, filter = 'open';
+let NOTES = [], online = null, target = null, atTime = null, filter = 'open';
 const drafts = {}; let me = '';
 const ls = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
 const mine = (() => { try { return JSON.parse(ls.get('gct_fb_mine')) || {}; } catch { return {}; } })();
@@ -436,9 +461,9 @@ function paint() {
 }
 function paintSheet() {
   const p = planOf(target), v = ver(target), story = target.endsWith('_story');
-  $('shi').src = pic(target.endsWith('_caption') ? p.s[0] : target);
   $('sht').textContent = p.title;
   $('shs').textContent = `${fDay(when(p.t))}, round ${v}`;
+  $('shp').disabled = PLAN.indexOf(p) === 0; $('shn').disabled = PLAN.indexOf(p) === PLAN.length - 1;
   $('shc').innerHTML = keysOf(p).map(k => `<button type="button" data-k="${k}" class="${k === target ? 'on' : ''}" aria-pressed="${k === target}">${label(k)}${openOn(k) ? `<em>${openOn(k)}</em>` : ''}</button>`).join('');
   let out = '';
   for (let r = 1; r <= v; r++) {
@@ -449,24 +474,63 @@ function paintSheet() {
   }
   $('thread').innerHTML = out || `<p class="empty" style="padding-left:0">No notes on this yet.</p>`;
   $('ftext').placeholder = `What should change on ${{ Story: 'this story', Caption: 'the caption', Post: 'this post' }[label(target)] || label(target).toLowerCase()}?`;
-  $('fatl').hidden = atTime == null || atTime.k !== target;
-  if (atTime) $('fatt').textContent = `About this moment, ${clock(atTime.s)} in the video`;
+  $('fatl').hidden = target.endsWith('_caption'); paintTime();
 }
-function pick(k) {
+// The slide or story being discussed stays on screen, whole, while the note is written.
+const gv = $('gv'); let dragging = false;
+function paintTime() {
+  const s = $('fat').checked && atTime != null ? atTime : gv.currentTime;
+  $('gt').textContent = clock(gv.currentTime);
+  if (!dragging && gv.duration) $('gr').value = gv.currentTime / gv.duration;
+  $('fatt').textContent = `About this moment, ${clock(s)} in the video`;
+}
+const paintPlay = () => { $('gp').innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="${gv.paused ? 'M7 4v16l13-8z' : 'M6 4h4v16H6zM14 4h4v16h-4z'}"/></svg>`; $('gp').setAttribute('aria-label', gv.paused ? 'Play' : 'Pause'); };
+const playG = () => { const pr = gv.play(); if (pr) pr.catch(() => {}); };
+gv.addEventListener('timeupdate', paintTime); gv.addEventListener('play', paintPlay); gv.addEventListener('pause', paintPlay); paintPlay();
+[gv, $('gp')].forEach(x => x.addEventListener('click', () => gv.paused ? playG() : gv.pause()));
+$('gr').addEventListener('input', () => { dragging = true; gv.pause(); if (gv.duration) gv.currentTime = Math.min(gv.duration - .05, $('gr').value * gv.duration); if ($('fat').checked) atTime = gv.currentTime; paintTime(); });
+$('gr').addEventListener('change', () => { dragging = false; });
+$('fat').addEventListener('change', () => { if ($('fat').checked) { gv.pause(); atTime = gv.currentTime; } else { atTime = null; playG(); } paintTime(); });
+function pick(k, from) {
   if (target) drafts[target] = $('ftext').value;
-  target = k; $('ftext').value = drafts[k] || ''; $('fmsg').textContent = ''; $('fat').checked = false;
+  const cap = k.endsWith('_caption'); target = k; atTime = null;
+  $('ftext').value = drafts[k] || ''; $('fmsg').textContent = ''; $('fat').checked = false;
+  gv.hidden = $('scrub').hidden = cap; $('gc').hidden = !cap;
+  if (cap) { gv.pause(); $('gc').textContent = planOf(k).cap; $('gc').scrollTop = 0; }
+  else {
+    gv.poster = pic(k); gv.src = vid(k);
+    if (from) gv.addEventListener('loadedmetadata', () => { gv.currentTime = from % gv.duration; }, { once: true });
+    playG();
+  }
   paintSheet(); $('thread').scrollTop = 1e6; ready();
+  const on = $('shc').querySelector('.on'); if (on) $('shc').scrollLeft = on.offsetLeft - ($('shc').clientWidth - on.offsetWidth) / 2;
 }
+function fitView() {
+  const v = window.visualViewport; if (!v || !target) return;
+  sheet.style.height = `${v.height}px`; sheet.style.top = `${v.offsetTop}px`;
+  sheet.classList.toggle('typing', document.activeElement === $('ftext') && innerWidth < 860 && v.height < 560);
+}
+if (window.visualViewport) ['resize', 'scroll'].forEach(e => visualViewport.addEventListener(e, fitView));
+$('ftext').addEventListener('focus', fitView); $('ftext').addEventListener('blur', () => setTimeout(fitView, 150));
+const step = d => { const i = PLAN.indexOf(planOf(target)) + d; if (PLAN[i]) pick(target.endsWith('_story') ? PLAN[i].st : target.endsWith('_caption') ? capKey(PLAN[i]) : PLAN[i].s[0]); };
+$('shp').addEventListener('click', () => step(-1)); $('shn').addEventListener('click', () => step(1));
 function openF(k, v) {
-  wasPlaying = v && !v.paused ? v : null;
-  atTime = v && v.duration ? { k, s: v.currentTime % v.duration } : null;
   if (v) v.pause();
-  sheet.classList.add('open'); document.body.style.overflow = 'hidden'; pick(k); refresh();
+  postsEl.querySelectorAll('video').forEach(x => x.pause());
+  sheet.classList.add('open'); document.body.style.overflow = 'hidden'; pick(k, v && v.duration ? v.currentTime : 0); fitView(); refresh();
 }
 function closeF() {
-  drafts[target] = $('ftext').value; target = null; sheet.classList.remove('open');
-  if (wasPlaying) { const pr = wasPlaying.play(); if (pr) pr.catch(() => {}); }
-  if (!feed.classList.contains('open') && !sEl.classList.contains('open')) document.body.style.overflow = '';
+  drafts[target] = $('ftext').value; const k = target, p = planOf(k); target = null;
+  sheet.classList.remove('open', 'typing'); gv.pause(); gv.removeAttribute('src'); gv.load();
+  if (sEl.classList.contains('open')) {
+    if (k.endsWith('_story') && PLAN.indexOf(p) !== si) show(PLAN.indexOf(p)); else { const pr = sv.play(); if (pr) pr.catch(() => {}); }
+  } else if (feed.classList.contains('open')) {
+    // land on the slide that was last being discussed
+    const i = POSTS.indexOf(p), post = $(`post-${i}`), s = p.s.indexOf(k);
+    if (!visible.has(post)) open(i);
+    if (s >= 0) { const t = post.querySelector('.track'); t.scrollLeft = s * t.clientWidth; }
+    setTimeout(() => visible.forEach(x => playIn(x, true)), 80);
+  } else document.body.style.overflow = '';
 }
 let sending = false;
 const ready = () => { $('fgo').disabled = sending || !$('ftext').value.trim() || !me; };
@@ -487,10 +551,10 @@ $('form').addEventListener('submit', async e => {
   const secret = Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join('');
   sending = true; ready(); $('fgo').textContent = 'Sending'; $('fmsg').textContent = '';
   try {
-    const { note } = await api('POST', { key: k, v: ver(k), name, text, secret, at: atTime && atTime.k === k && $('fat').checked ? atTime.s : null });
+    const { note } = await api('POST', { key: k, v: ver(k), name, text, secret, at: $('fat').checked ? atTime : null });
     mine[note.id] = secret; ls.set('gct_fb_mine', JSON.stringify(mine));
     NOTES.push(note); online = true; drafts[k] = '';
-    if (target === k) { $('ftext').value = ''; $('fat').checked = false; }
+    if (target === k) { $('ftext').value = ''; if ($('fat').checked) { $('fat').checked = false; atTime = null; playG(); } $('ftext').blur(); }
     paint(); $('thread').scrollTop = 1e6;
   } catch (err) { $('fmsg').textContent = why(err); }
   sending = false; $('fgo').textContent = 'Send'; ready();
@@ -514,11 +578,7 @@ $('thread').addEventListener('click', async e => {
 $('fchips').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (b) { filter = b.dataset.f; paint(); } });
 $('frows').addEventListener('click', e => {
   const b = e.target.closest('[data-note]'); if (!b) return;
-  const k = b.dataset.note, p = planOf(k);
-  if (k.endsWith('_story')) { openS(PLAN.indexOf(p)); return openF(k, sv); }
-  const i = POSTS.indexOf(p); open(i);
-  const post = $(`post-${i}`), s = Math.max(0, p.s.indexOf(k)), track = post.querySelector('.track');
-  track.scrollLeft = s * track.clientWidth; openF(k, null);
+  openF(b.dataset.note, null);
 });
 postsEl.addEventListener('click', e => {
   const b = e.target.closest('[data-fb]'); if (!b) return;
@@ -526,7 +586,6 @@ postsEl.addEventListener('click', e => {
 });
 $('sfb').addEventListener('click', () => openF(PLAN[si].st, sv));
 $('shx').addEventListener('click', closeF);
-sheet.addEventListener('click', e => { if (e.target === sheet) closeF(); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
 me = (ls.get('gct_fb_name') || '').trim(); $('fwho').textContent = me; if (!me) askName();
 paint(); refresh();
