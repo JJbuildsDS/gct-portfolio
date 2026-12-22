@@ -74,7 +74,7 @@ export function Hero() {
 
     const onReady = useCallback(() => setLiveReady(true), [])
     const onWeak = useCallback(() => {
-        if (stage.capture) return
+        if (stage.capture || stage.modeReason === 'forced by address') return
         setStage({ mode: 'lite', modeReason: 'low frame rate' })
         setLiveReady(false)
     }, [])
