@@ -22,7 +22,7 @@ export function Footer() {
                     <text x="500" y="104" textAnchor="middle" textLength="984" lengthAdjust="spacingAndGlyphs" fontSize="136">STUDIO GCT</text>
                 </svg>
             </div>
-            <div className="wrap flex flex-wrap items-center justify-between gap-3 pb-32 pt-6 text-[14px]">
+            <div className="wrap flex flex-wrap items-center justify-between gap-3 pb-44 pt-6 text-[14px] lg:pb-32">
                 <p>{studio.name}, {studio.place}</p>
                 <p><a className="underline underline-offset-4" href="#top">Back to top</a></p>
             </div>

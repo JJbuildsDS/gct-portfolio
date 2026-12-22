@@ -16,7 +16,21 @@ What is built:
 
 How to run it: `npm install`, `npm run build`, `npm run start`. For testing, add `?hero=live` or `?hero=lite` to the address to force a hero. `node tools/site/render_hero.mjs poster|loop|sprites` makes the pre-rendered files again after a change to the scene. `python3 tools/site/crop_media.py <slides folder>` cuts the media tiles from the deck.
 
-TESTED_BLOCK
+What was tested on 22 Dec 2026, all in headless Chromium with software graphics, against the production build on a local server:
+- Type check and `next build` pass, also from a clean clone. Vercel reports the branch preview as built. The preview address itself could not be opened from this environment.
+- Live 3D hero at 1024, 1280 and 1600 px wide: routine, jump on the first scroll, handover to the follower, return at the top. Stepped through frame by frame, so this says nothing about real speed.
+- Pre-rendered hero and the whole page at 1440 x 900 and in iPhone 13 emulation. First screen and one project at 360, 768, 1024 and 1920 px wide. No sideways overflow at any of them.
+- Tab order and visible focus over the first 14 stops. Reduced motion: poster only, no loop, no follower.
+- `/legacy` (its opening screen only), `/avantus`, `/avantus_v2` and `/pdf` opened in the browser. `/avantus_v3` and `/pepperpods_insta_dec26` answer with status 200.
+
+| Measured | First screen | Whole page |
+| --- | --- | --- |
+| Phone (iPhone 13 emulation) | 1,098 KB | 1,669 KB |
+| Desktop, live 3D | 1,248 KB, of which 127 KB is the rooster model and 494 KB is script | 1,819 KB |
+
+Largest Contentful Paint on the phone layout: 2.0 s with a simulated 1.6 Mbit/s connection, 150 ms delay and a processor slowed four times. This is a local simulation, not a real phone on 4G. Layout shift there: 0.035.
+
+Not tested: frame rate, any real phone or laptop, Safari, Firefox, screen readers, a full play through of `/legacy`.
 
 ## Where things stand
 

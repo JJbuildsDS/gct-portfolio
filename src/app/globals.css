@@ -390,7 +390,7 @@ body {
     background: color-mix(in srgb, var(--color-black) 16%, transparent);
 }
 
-.rooster-end { position: relative; min-height: 180px; }
+.rooster-end { position: relative; min-height: 24px; }
 @media (min-width: 1024px) { .rooster-end { min-height: 300px; } }
 .rooster-still { display: none; height: 200px; width: auto; }
 @media (min-width: 1024px) { .rooster-still { height: 300px; margin-inline: auto; } }

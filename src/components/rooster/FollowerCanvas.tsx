@@ -79,7 +79,7 @@ export function FollowerLights() {
 
 export default function FollowerCanvas({ puppet, running }: { puppet: RefObject<Puppet>; running: boolean }) {
     return (
-        <Canvas flat dpr={[1, 2]} frameloop={running ? 'always' : 'never'} gl={{ antialias: true, alpha: true }} camera={{ fov: FOV, near: 0.1, far: 20 }} style={{ width: '100%', height: '100%', pointerEvents: 'none' }} aria-hidden="true">
+        <Canvas flat dpr={[1, 2]} frameloop={running ? 'always' : 'never'} gl={{ antialias: true, alpha: true, preserveDrawingBuffer: true }} camera={{ fov: FOV, near: 0.1, far: 20 }} style={{ width: '100%', height: '100%', pointerEvents: 'none' }} aria-hidden="true">
             <Framing />
             <FollowerLights />
             <Suspense fallback={null}>
