@@ -62,5 +62,10 @@
     "@types/three": "^0.183.1",
     "tailwindcss": "^4.3.5",
     "typescript": "^5.9.3"
+  },
+  "overrides": {
+    "stats-gl": {
+      "three": "$three"
+    }
   }
 }
