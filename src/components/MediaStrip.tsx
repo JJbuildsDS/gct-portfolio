@@ -161,18 +161,18 @@ export function MediaStrip({ tiles, pending, label, dark }: { tiles: Tile[]; pen
         const handle: StripHandle = {
             el,
             lastKick: -Infinity,
-            boost()
+            boost(direction)
             {
                 if(reduced)
                     return
                 if(fine)
                 {
-                    velocity += 1500
-                    gsap.fromTo(trackEl, { skewX: -5 }, { skewX: 0, duration: 0.9, ease: 'elastic.out(1, 0.45)', overwrite: true })
+                    velocity += 1500 * direction
+                    gsap.fromTo(trackEl, { skewX: -5 * direction }, { skewX: 0, duration: 0.9, ease: 'elastic.out(1, 0.45)', overwrite: true })
                 }
                 else
                 {
-                    el.scrollBy({ left: Math.min(el.clientWidth * 0.7, 300), behavior: 'smooth' })
+                    el.scrollBy({ left: direction * Math.min(el.clientWidth * 0.7, 300), behavior: 'smooth' })
                 }
             },
         }

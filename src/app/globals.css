@@ -151,18 +151,19 @@ html.lenis, html.lenis body { height: auto; }
 }
 .tile img { display: block; height: 100%; width: auto; max-width: none; user-select: none; -webkit-user-drag: none; }
 
-/* Rooster sprites (phones, weak graphics). One sheet per clip, stepped with the Web Animations API. */
-.sprite {
-    background-repeat: no-repeat;
-    image-rendering: auto;
-    will-change: background-position;
+/* Hero headline: three rows on phones, two on wide screens. */
+.hero-line { font-size: min(12.4vw, 9.6svh); }
+.hero-row { display: flex; flex-wrap: wrap; column-gap: 0.26em; }
+.hero-note { margin-top: 14px; max-width: 30ch; font-size: 16px; line-height: 1.4; }
+@media (min-width: 48rem) {
+    .hero-line { font-size: min(7.6vw, 15svh, 148px); }
+    .hero-row { flex-wrap: nowrap; }
+    .hero-note { position: absolute; right: 0; top: 0.5em; margin: 0; max-width: 21ch; font-size: clamp(16px, 1.5vw, 22px); }
 }
 
-@keyframes rooster-breathe {
-    0%, 100% { transform: translateY(0) scale(1, 1); }
-    50% { transform: translateY(0.4%) scale(1.006, 0.992); }
-}
-.rooster-breathe { animation: rooster-breathe 3s ease-in-out infinite; transform-origin: 50% 90%; }
+/* The still rooster is for reduced motion and for browsers without scripts. */
+.rooster-still { display: none; position: absolute; left: 50%; bottom: 70px; height: 52%; width: auto; max-width: none; transform: translateX(-50%); }
+@media (scripting: none) { .rooster-still { display: block; } }
 
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
@@ -171,5 +172,5 @@ html.lenis, html.lenis body { height: auto; }
         transition-duration: 0.001ms !important;
         scroll-behavior: auto !important;
     }
-    .rooster-breathe { animation: none; }
+    .rooster-still { display: block; }
 }

@@ -10,6 +10,7 @@ export const brand = {
     cream50: '#FFFCF5',
     cream200: '#F2E6CF',
     black: '#0A0A0A', // Tandoor Black
+    bounce: '#D9A9A0', // light bounced off the red studio floor, used only by the 3D lights
 } as const
 
 export const site = {
@@ -18,5 +19,6 @@ export const site = {
     secondLine: 'Your CMO, on hand.',
     email: 'hello@studiogct.com',
     url: 'https://studiogct.com',
+    intro: 'A Delhi studio for branding, social media, film, live and campaigns.',
     description: 'Studio GCT is a Delhi studio for branding, social media, film, live and campaigns.',
 } as const
