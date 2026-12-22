@@ -13,7 +13,7 @@ export type HeroLayout = 'wide' | 'tall'
 
 const CAMERA: Record<HeroLayout, { fov: number; target: [number, number, number]; azimuth: number; elevation: number; distance: number }> = {
     wide: { fov: 26, target: [0.06, 1.42, 0], azimuth: 0.34, elevation: 0.25, distance: 12.7 },
-    tall: { fov: 30, target: [-0.1, 1.5, 0], azimuth: 0.36, elevation: 0.27, distance: 13.4 },
+    tall: { fov: 25, target: [0.02, 1.2, 0], azimuth: 0.36, elevation: 0.27, distance: 13.4 },
 }
 
 const ROOSTER_SCALE = 2.7
@@ -60,7 +60,7 @@ function Rig({ layout }: { layout: HeroLayout }) {
 /* ----------------------------------------------------------------- rooster */
 
 type Step =
-    | { kind: 'walk'; to: [number, number] }
+    | { kind: 'walk'; to: [number, number]; seconds?: number }
     | { kind: 'clip'; clip: RoosterClip | 'karate'; face?: [number, number] | 'camera' }
     | { kind: 'idle'; seconds: number; face?: [number, number] | 'camera' }
 
@@ -84,12 +84,15 @@ const ROUTINE: Step[] = [
     { kind: 'walk', to: HOME },
 ]
 
-/** The pre-rendered loop: the rooster stays at the front and the cycle is exactly LOOP_SECONDS long. */
+/** The pre-rendered loop: a short trip along the kerb and back. At 24 frames a second the cycle is exactly LOOP_SECONDS long. */
 const LOOP_SCRIPT: Step[] = [
-    { kind: 'idle', seconds: 3, face: 'camera' },
+    { kind: 'idle', seconds: 2, face: 'camera' },
     { kind: 'clip', clip: 'Wave', face: 'camera' },
-    { kind: 'idle', seconds: 3, face: 'camera' },
+    { kind: 'idle', seconds: 0.5, face: 'camera' },
+    { kind: 'walk', to: [0.55, 1.42], seconds: 1.25 },
     { kind: 'clip', clip: 'Karate_Kick', face: 'camera' },
+    { kind: 'idle', seconds: 1, face: 'camera' },
+    { kind: 'walk', to: HOME, seconds: 1.25 },
 ]
 
 function turnToward(current: number, target: number, amount: number) {
@@ -109,6 +112,8 @@ function HeroRooster({ layout, scripted }: { layout: HeroLayout; scripted: boole
         started: false,
         x: HOME[0],
         z: HOME[1],
+        fromX: HOME[0],
+        fromZ: HOME[1],
         y: 0,
         vy: 0,
         yaw: CAMERA[layout].azimuth,
@@ -216,7 +221,9 @@ function HeroRooster({ layout, scripted }: { layout: HeroLayout; scripted: boole
                 state.time = 0
                 if (step.kind === 'walk') {
                     handle.play('Run', { timeScale: 0.82 })
-                    state.duration = Infinity
+                    state.duration = step.seconds ?? Infinity
+                    state.fromX = state.x
+                    state.fromZ = state.z
                 }
                 else if (step.kind === 'clip') {
                     const clip = step.clip === 'karate' ? KARATE[state.karate++ % KARATE.length] : step.clip
@@ -233,7 +240,13 @@ function HeroRooster({ layout, scripted }: { layout: HeroLayout; scripted: boole
                 const dx = step.to[0] - state.x
                 const dz = step.to[1] - state.z
                 const distance = Math.hypot(dx, dz)
-                if (distance < 0.05) state.duration = 0
+                if (step.seconds) {
+                    const part = Math.min(1, state.time / step.seconds)
+                    state.yaw = turnToward(state.yaw, Math.atan2(step.to[0] - state.fromX, step.to[1] - state.fromZ), turn)
+                    state.x = state.fromX + (step.to[0] - state.fromX) * part
+                    state.z = state.fromZ + (step.to[1] - state.fromZ) * part
+                }
+                else if (distance < 0.05) state.duration = 0
                 else {
                     state.yaw = turnToward(state.yaw, Math.atan2(dx, dz), turn)
                     const stepLength = Math.min(distance, 1.25 * delta)

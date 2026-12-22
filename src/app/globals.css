@@ -149,28 +149,29 @@ body {
 
 /* ------------------------------------------------------------------ hero */
 
-.hero { height: 100svh; min-height: 620px; }
+.hero { height: 100svh; min-height: 690px; }
+@media (min-width: 768px) { .hero { min-height: 620px; } }
 
 .hero-title { font-size: clamp(34px, 10.6vw, 72px); line-height: 1.04; }
 
 /*
  * The hero stage: one fixed shape per layout, so poster, loop and live scene
- * line up exactly. Wide is 16:9 and centred under the headline. Tall is 4:5
- * and fills the phone width. The edges fade so video colour never shows a seam.
+ * line up exactly. Wide is 16:9 and centred under the headline. Tall is
+ * square and fills the phone width. The edges fade so video colour never shows a seam.
  */
 .hero-stage {
-    aspect-ratio: 4 / 5;
-    width: min(116vw, 62svh);
+    aspect-ratio: 1;
+    width: min(108vw, max(62svh, 420px));
     left: 50%;
-    bottom: 72px;
+    bottom: 56px;
     transform: translateX(-50%);
 }
 
 @media (min-width: 768px) {
-    .hero-title { font-size: min(5.9vw, 10.4svh, 104px); line-height: 1; }
+    .hero-title { font-size: min(5.9vw, 9.4svh, 104px); line-height: 1; }
     .hero-stage {
         aspect-ratio: 16 / 9;
-        width: min(104vw, calc((100svh - 128px) * 16 / 9));
+        width: min(104vw, calc((max(100svh, 620px) - 200px) * 16 / 9));
         bottom: 0;
     }
 }
@@ -264,7 +265,7 @@ body {
 .strip-tile img { width: 100%; height: 100%; object-fit: cover; }
 /* Small source images sit at a size close to their own, on the client's colour. */
 .strip-tile[data-fit="frame"] { aspect-ratio: max(1, var(--ratio)); display: grid; place-items: center; }
-.strip-tile[data-fit="frame"] img { width: auto; height: 82%; max-width: 90%; object-fit: contain; border-radius: 6px; }
+.strip-tile[data-fit="frame"] img { width: auto; height: min(82%, calc(var(--h) * 1.1)); max-width: 90%; object-fit: contain; border-radius: 6px; }
 .on-black .strip-tile { background: var(--color-grey-800); }
 
 @media (max-width: 767px) {
@@ -364,7 +365,7 @@ body {
 }
 .nav-action:hover { background: var(--color-red-600); }
 
-.perch { position: absolute; left: 0; pointer-events: none; opacity: 0; transition: opacity 240ms var(--ease-standard); }
+.perch { position: absolute; left: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 240ms var(--ease-standard); }
 .perch[data-on="1"] { opacity: 1; }
 .perch-sprite { width: 100%; height: 100%; background-image: url("/gct/rooster/sheet-small.webp"); background-repeat: no-repeat; }
 

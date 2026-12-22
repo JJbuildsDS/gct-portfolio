@@ -85,33 +85,18 @@
     "slide": 13
   },
   "pepper-mint/post-pick-your-zone": {
-    "w": 229,
-    "h": 285,
+    "w": 219,
+    "h": 275,
     "slide": 14
   },
   "pepper-mint/post-walk-in": {
-    "w": 229,
-    "h": 285,
+    "w": 218,
+    "h": 275,
     "slide": 14
   },
   "pepper-mint/reel-frame": {
     "w": 434,
     "h": 628,
-    "slide": 14
-  },
-  "pepper-mint/series-pick-your-zone": {
-    "w": 845,
-    "h": 213,
-    "slide": 14
-  },
-  "pepper-mint/birthday-1": {
-    "w": 170,
-    "h": 213,
-    "slide": 14
-  },
-  "pepper-mint/birthday-2": {
-    "w": 169,
-    "h": 213,
     "slide": 14
   },
   "brew-pods/cover": {
@@ -139,8 +124,13 @@
     "h": 628,
     "slide": 16
   },
-  "brew-pods/type": {
-    "w": 887,
+  "brew-pods/type-sentient": {
+    "w": 434,
+    "h": 304,
+    "slide": 16
+  },
+  "brew-pods/type-general-sans": {
+    "w": 433,
     "h": 304,
     "slide": 16
   },
@@ -196,7 +186,7 @@
   },
   "music-videos/shut-up": {
     "w": 433,
-    "h": 244,
+    "h": 185,
     "slide": 26
   },
   "music-videos/love-sex-dhokha": {
@@ -213,6 +203,11 @@
     "w": 433,
     "h": 244,
     "slide": 26
+  },
+  "pepper-mint/feed": {
+    "w": 500,
+    "h": 416,
+    "slide": 14
   },
   "avantus/cover-01": {
     "w": 640,

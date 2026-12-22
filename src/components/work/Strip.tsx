@@ -9,7 +9,7 @@ const DRIFT = 22 // px a second
 function TileView({ tile, hidden }: { tile: Tile; hidden?: boolean }) {
     const framed = tile.fit === 'frame'
     return (
-        <figure className="strip-tile" aria-hidden={hidden || undefined} data-fit={tile.fit ?? 'cover'} style={{ ['--ratio' as string]: tile.w / tile.h, background: framed ? tile.ground : undefined }}>
+        <figure className="strip-tile" aria-hidden={hidden || undefined} data-fit={tile.fit ?? 'cover'} style={{ ['--ratio' as string]: tile.w / tile.h, ['--h' as string]: `${tile.h}px`, background: framed ? tile.ground : undefined }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
                 src={`/gct/work/${tile.src}.webp`}

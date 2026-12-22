@@ -24,7 +24,7 @@ const base = process.argv[3] ?? 'http://localhost:3101'
 const CREAM = '#FAF1E0' // Malai Cream, src/lib/brand.ts
 const LAYOUTS = {
     wide: { poster: [1920, 1080], loop: [960, 540], bitrate: 27 },
-    tall: { poster: [1000, 1250], loop: [560, 700], bitrate: 28 },
+    tall: { poster: [1000, 1000], loop: [600, 600], bitrate: 28 },
 }
 
 const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] })
@@ -68,6 +68,7 @@ if (job === 'poster') {
 
 if (job === 'loop') {
     const FPS = 24
+    const OFFSET = 20 // Start where the poster was taken, standing at the front.
     await Promise.all(Object.entries(LAYOUTS).filter(([name]) => !only || only === name).map(async ([name, info]) => {
         const page = await openHero(name, info.loop)
         await page.evaluate((c) => { window.__cream = c }, CREAM)
@@ -79,9 +80,9 @@ if (job === 'loop') {
             '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-movflags', '+faststart', '-an', `${file}.mp4`], { stdio: ['pipe', 'inherit', 'inherit'] })
         const done = new Promise((resolve) => ffmpeg.on('close', resolve))
         // One full cycle to settle the mixer and the head turn, then record the next.
-        for (let i = 1; i <= total; i += 2) await page.evaluate((t) => window.__gctStep(t), i / FPS)
+        for (let i = 1; i < total + OFFSET; i++) await page.evaluate((t) => window.__gctStep(t), i / FPS)
         for (let i = 0; i < total; i++) {
-            const jpeg = await grab(page, seconds + i / FPS + 0.004, 'image/jpeg')
+            const jpeg = await grab(page, seconds + (i + OFFSET) / FPS, 'image/jpeg')
             if (!ffmpeg.stdin.write(Buffer.from(jpeg, 'base64'))) await new Promise((resolve) => ffmpeg.stdin.once('drain', resolve))
         }
         ffmpeg.stdin.end()

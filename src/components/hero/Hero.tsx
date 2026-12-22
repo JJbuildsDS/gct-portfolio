@@ -91,11 +91,11 @@ export function Hero() {
                 </a>
             </div>
 
-            <div className="wrap pointer-events-none relative z-10 mt-5 flex flex-col gap-3 md:mt-7 md:flex-row md:items-end md:justify-between md:gap-8" style={{ animation: 'hero-settle 600ms var(--ease-expressive) both' }}>
-                <h1 className="display hero-title max-w-[12ch] text-red md:max-w-none">
+            <div className="wrap pointer-events-none relative z-10 mt-4 flex flex-col gap-2 md:mt-6 md:flex-row md:items-start md:justify-between md:gap-8" style={{ animation: 'hero-settle 600ms var(--ease-expressive) both' }}>
+                <h1 className="display hero-title max-w-[12ch] text-red md:max-w-none md:shrink-0 md:whitespace-nowrap">
                     The masala your <br className="hidden md:block" />brand needs.
                 </h1>
-                <p className="max-w-[32ch] text-[16px] leading-[1.4] md:max-w-[24ch] md:pb-1 md:text-[18px]">{studio.heroLine}</p>
+                <p className="max-w-[36ch] text-[15px] leading-[1.35] md:max-w-[24ch] md:pt-2 md:text-[18px]">{studio.heroLine}</p>
             </div>
 
             {/* The stage keeps one shape per layout, so the poster, the loop and the live scene line up exactly. */}
@@ -125,7 +125,6 @@ export function Hero() {
                         aria-hidden="true"
                         tabIndex={-1}
                     >
-                        <source src={layout === 'tall' ? '/gct/hero/loop-tall.webm' : '/gct/hero/loop-wide.webm'} type="video/webm" />
                         <source src={layout === 'tall' ? '/gct/hero/loop-tall.mp4' : '/gct/hero/loop-wide.mp4'} type="video/mp4" />
                     </video>
                 )}

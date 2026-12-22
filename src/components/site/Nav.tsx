@@ -13,12 +13,14 @@ const LINKS = [
 ]
 
 const PERCH_H = 92
+const DUCK = PERCH_H * SPRITE.bodyH * 0.5
 const PERCH_W = Math.round((PERCH_H * SPRITE.cellW) / SPRITE.cellH)
 
 /**
  * Phones and tablets have no margin to run in, so there the rooster follows by
  * running along the top of the nav pill. Its place on the pill is how far down
- * the page the reader is.
+ * the page the reader is. When the reader stops he ducks behind the pill, so
+ * only his comb and shades show and he covers as little text as possible.
  */
 function Perch({ width }: { width: number }) {
     const node = useRef<HTMLDivElement>(null)
@@ -32,6 +34,7 @@ function Perch({ width }: { width: number }) {
         let left = false
         let shown = -1
         let waved = false
+        let duck = DUCK
         const tick = (now: number) => {
             frame = requestAnimationFrame(tick)
             const dt = Math.min(0.05, (now - last) / 1000)
@@ -40,7 +43,7 @@ function Perch({ width }: { width: number }) {
             const sprite = art.current
             if (!el || !sprite) return
             const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight)
-            const goal = Math.min(1, Math.max(0, window.scrollY / max)) * Math.max(0, width - PERCH_W * 0.5) 
+            const goal = Math.min(1, Math.max(0, window.scrollY / max)) * Math.max(0, width - PERCH_W * 0.5)
             const before = x
             x += (goal - x) * (1 - Math.exp(-dt * 7))
             const speed = Math.abs(x - before) / Math.max(dt, 0.001)
@@ -57,7 +60,9 @@ function Perch({ width }: { width: number }) {
                 if (time > 1.5) { waved = true; time = 0 }
             }
             else drawSprite(sprite, 'idle', time, false, PERCH_W, PERCH_H)
-            el.style.transform = `translate3d(${(x - PERCH_W * 0.25).toFixed(1)}px,0,0)`
+            const ducked = still > 0.9 && !(atEnd && !waved)
+            duck += ((ducked ? DUCK : 0) - duck) * (1 - Math.exp(-dt * (ducked ? 6 : 16)))
+            el.style.transform = `translate3d(${(x - PERCH_W * 0.25).toFixed(1)}px,${duck.toFixed(1)}px,0)`
             // The hero has its own rooster, so this one arrives once the hero has gone.
             const show = window.scrollY > window.innerHeight * 0.55 ? 1 : 0
             if (show !== shown) {
