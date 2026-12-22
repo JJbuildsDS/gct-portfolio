@@ -30,7 +30,7 @@ What was tested, all in headless Chromium with software graphics:
 - Page at 1440 x 900, 1200 x 760, 820 x 1180, 390 x 844, 360 x 740 and 844 x 390: no sideways overflow, no console errors. Hero alone also at 1920 x 1080, 1366 x 768, 2560 x 1300, 1024 x 768 and 1024 x 1366.
 - Exit, follow and return to the top on the live hero. Tab order, focus rings, arrow keys, buttons and dragging on a strip, the Contact link. Reduced motion.
 - Old routes opened in a browser: `/legacy` (starts and draws its first scene), `/avantus`, `/avantus_v2`, `/pdf`, `/pepperpods_insta_dec26`. The other two answer with their pages.
-- Load, production build served locally: phone emulation with 4G-like throttling and a 4x slower processor, largest paint 0.65 s, layout shift 0, about 720 KB in the first 7 seconds. Desktop with the live hero, about 940 KB. These are local numbers, not measurements of the real site.
+- Load, production build served locally: phone emulation with 4G-like throttling and a 4x slower processor, largest paint 0.65 s, layout shift 0, about 740 KB in the first 7 seconds. Desktop with the live hero, about 940 KB. These are local numbers, not measurements of the real site.
 
 Not tested: frame rate (software graphics cannot give one), any real phone or laptop, Safari, Firefox, the feel of the motion at full speed. `/legacy` was not driven beyond its first scene.
 
