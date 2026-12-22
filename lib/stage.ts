@@ -15,6 +15,8 @@ export const stage = {
     pokes: 0,
     /** True once the stage has drawn its first frame. */
     live: false,
+    /** Smooth scroll step. The stage calls it each frame once it is live. */
+    tick: null as null | ((timeMs: number) => void),
 }
 
 export const camYawDeg = 28
