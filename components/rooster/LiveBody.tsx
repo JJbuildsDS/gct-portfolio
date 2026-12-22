@@ -66,9 +66,11 @@ export default function LiveBody({ running, capture }: { running: boolean; captu
     return (
         <Canvas
             flat
-            dpr={capture ? 1 : [1, 2]}
+            dpr={capture ? 1 : [1.9, 3]}
             frameloop={capture || !running ? 'never' : 'always'}
             camera={{ fov: FOV, near: 0.1, far: 20, position: [0, CENTER + 0.3, d] }}
+            // The box is scaled and tilted by its parent, so measure it before transforms.
+            resize={{ offsetSize: true, scroll: false }}
             gl={{ antialias: true, alpha: true, preserveDrawingBuffer: capture }}
             aria-hidden
         >

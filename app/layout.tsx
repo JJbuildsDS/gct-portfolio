@@ -12,7 +12,8 @@ export const metadata: Metadata = {
     metadataBase: new URL(site.url),
     title: `${site.name}: ${site.heroLine}`,
     description: site.description,
-    openGraph: { title: site.name, description: site.description, url: site.url, siteName: site.name, type: 'website' },
+    openGraph: { title: site.name, description: site.description, url: site.url, siteName: site.name, type: 'website', images: [{ url: '/brand/share.jpg', width: 1200, height: 630, alt: 'The Studio GCT rooster in sunglasses on a cluttered studio table' }] },
+    twitter: { card: 'summary_large_image' },
     icons: { icon: '/brand/roundel.svg' },
 }
 

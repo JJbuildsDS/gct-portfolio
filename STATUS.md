@@ -9,9 +9,32 @@ Studio GCT portfolio website. Read this, `CREDITS.md` and `GAPS.md` at the start
 | 1. Study and direction | Done and approved by Jasraaj on 10 Dec 2026 |
 | 2A. Avatar sheets | Done and approved by Jasraaj on 14 Dec 2026, at 152 of 300 credits |
 | 2B. 3D characters | Round 2 was not accepted on 15 Dec 2026. Founder 1 rebuilt from scratch the same day (round 3), then again with only the Blender skills plugin's workflow (round 4), alone, for Jasraaj to check before the other two are made. Rooster kept. No cost so far. Round 4 was not accepted on 16 Dec 2026; founder 1 rebuilt again in code (round 5). Waiting for Jasraaj's check of the round 5 founder 1 |
-| 3. Hero | Not started |
-| 4. Portfolio | Not started |
-| 5. Mobile and launch | Not started |
+| 3. Hero | Rooster-only version built on this branch, 21 and 22 Dec 2026. Founders are left out for now, as Jasraaj asked on 21 Dec. Waiting for his review |
+| 4. Portfolio | Built on this branch with the media that exists (crops of the portfolio deck). Waiting for his review |
+| 5. Mobile and launch | Mobile hero, sprites and fallbacks built on this branch. Not promoted to production. Real devices not tested |
+
+## Rooster-only site, "cluttered studio desk" version
+
+Branch `claude/project-thread-0payg3`. One of five versions built side by side after Jasraaj's message of 21 Dec 2026: founders out, the rooster is the only character, it goes around the hero and follows the visitor as they scroll. No paid tool was used.
+
+What is on the branch:
+- Next.js 16 (App Router), React Three Fiber, GSAP, Lenis and Tailwind at the repo root. Old Vite site still builds, by `scripts/build-legacy.mjs`, into `public/legacy` (not committed) and is served at `/legacy`. `/avantus`, `/avantus_v2`, `/avantus_v3`, `/pdf`, `/peppermint_insta_dec26` and `/pepperpods_insta_dec26` keep their addresses through rewrites in `next.config.mjs`. Nothing was deleted.
+- Hero (`components/hero/`): one long table built in code, covered in studio and kitchen clutter, on a round Tikka Red rug. The rooster does a lap: idle, karate chop, along the table, down, around the back, a peek, back up, a wave. Its head follows the pointer. The clock shows Delhi time.
+- Exit and follow (`components/rooster/`): on the first scroll the rooster hops and runs off the nearest edge. It then leans in from the right edge beside each section heading, and runs along the rule above each project and the top edge of each media strip as the page scrolls, leaping between them. Landing on a strip gives it a shove. It never catches clicks or holds the scroll.
+- Project blocks (`components/work/`, copy in `content/`): tags, title, two columns, sideways strip, results only where the deck gives them.
+- Phones, tablets and weak graphics get the same scene as a poster and a short silent loop, and a sprite sheet of the same rooster model. Reduced motion gets the poster, no travelling rooster, no drifting strips.
+- `tools/site/capture.mjs` renders the posters, loops and sprite sheet from the live scene. `tools/site/crop_deck.py` cuts the project tiles from the deck.
+
+What was tested, all in headless Chromium with software graphics:
+- Clean clone, `npm ci`, `npm run build`: passes. The Vercel preview builds since commit 5f06bb7 (`outputDirectory` had to be named, the project default was not `.next`). The preview page itself could not be opened from the build container, because its network blocks vercel.app.
+- Page at 1440 x 900, 1200 x 760, 820 x 1180, 390 x 844, 360 x 740 and 844 x 390: no sideways overflow, no console errors. Hero alone also at 1920 x 1080, 1366 x 768, 2560 x 1300, 1024 x 768 and 1024 x 1366.
+- Exit, follow and return to the top on the live hero. Tab order, focus rings, arrow keys, buttons and dragging on a strip, the Contact link. Reduced motion.
+- Old routes opened in a browser: `/legacy` (starts and draws its first scene), `/avantus`, `/avantus_v2`, `/pdf`, `/pepperpods_insta_dec26`. The other two answer with their pages.
+- Load, production build served locally: phone emulation with 4G-like throttling and a 4x slower processor, largest paint 0.65 s, layout shift 0, about 720 KB in the first 7 seconds. Desktop with the live hero, about 940 KB. These are local numbers, not measurements of the real site.
+
+Not tested: frame rate (software graphics cannot give one), any real phone or laptop, Safari, Firefox, the feel of the motion at full speed. `/legacy` was not driven beyond its first scene.
+
+This branch goes against the repo's own `CLAUDE.md` and `PRD.md`, which forbid Next.js and React. The project instructions were followed instead and both files were left as they are (`GAPS.md` B1).
 
 ## Phase 1 outputs
 

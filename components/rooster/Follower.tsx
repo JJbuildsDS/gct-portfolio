@@ -4,7 +4,8 @@
 //
 // The page marks places it may stand with [data-perch]: the rule above every
 // project, the top edge of every media strip, the pill box in About and the
-// big wordmark in the footer. None of them has text on it. As the page scrolls
+// big wordmark in the footer. None of them has text on it. Beside each section
+// heading it leans in from the right edge of the window instead, larger. As the page scrolls
 // the rooster runs along the perch it is on, and when that perch leaves the
 // comfortable part of the window it leaps to the next one. It never catches
 // clicks and never holds the scroll. With reduced motion it does not appear.
@@ -28,6 +29,7 @@ const GAGS: { clip: Clip; dur: number; yaw: number }[] = [
     { clip: 'Karate_Chop', dur: 1.73, yaw: 0.9 },
 ]
 const SIDE = 1.35
+const LEAN = { tilt: -15, yaw: -0.45 }
 
 type Mode = 'away' | 'leap' | 'stand' | 'leave'
 
@@ -60,19 +62,24 @@ export default function Follower({ body }: { body: 'live' | 'sprite' | null }) {
             gag: -1,
             gags: 0,
             lift: 0,
+            lean: 0, // 0 standing on the page, 1 leaning in from the edge
         }
         let size = 0
+        let big = 1.9 // how much larger it is while leaning in
         const measure = () => {
             const w = window.innerWidth
             size = w >= 1024 ? 150 : w >= 768 ? 116 : 84
+            big = w >= 768 && w < 1024 ? 1.5 : 1.9
             el.style.width = `${size * BOX_W}px`
             el.style.height = `${size * BOX_H}px`
         }
         measure()
         window.addEventListener('resize', measure)
 
+        const leans = (p: HTMLElement | null) => p?.dataset.perch === 'lean'
         const spot = (p: HTMLElement) => {
             const r = p.getBoundingClientRect()
+            if (leans(p)) return { y: r.top, x: document.documentElement.clientWidth - size * 0.1 }
             const vh = window.innerHeight
             const k = Math.min(1, Math.max(0, (vh * 0.92 - r.top) / (vh * 0.72)))
             const pad = Math.min(size * 0.5, r.width / 2)
@@ -93,8 +100,8 @@ export default function Follower({ body }: { body: 'live' | 'sprite' | null }) {
             if (gone) {
                 for (const p of perches) {
                     const y = p.getBoundingClientRect().top
-                    if (y < size + 12 || y > vh - 24) continue
-                    const d = Math.abs(y - vh * 0.6) - (p === s.perch ? vh * 0.16 : 0)
+                    if (y < size * (leans(p) ? big : 1) + 12 || y > vh - 24) continue
+                    const d = Math.abs(y - vh * 0.6) - (p === s.perch ? vh * 0.16 : 0) - (leans(p) ? vh * 0.2 : 0)
                     if (d < score) {
                         score = d
                         best = p
@@ -106,8 +113,9 @@ export default function Follower({ body }: { body: 'live' | 'sprite' | null }) {
                 const to = spot(p)
                 if (s.mode === 'away') {
                     // Come in from the side the hero rooster left by, or the nearest edge.
-                    const side = s.gags === 0 ? stage.exitSide : to.x > vw / 2 ? 1 : -1
-                    s.x = side > 0 ? vw + size : -size
+                    const side = leans(p) ? 1 : s.gags === 0 ? stage.exitSide : to.x > vw / 2 ? 1 : -1
+                    s.x = side > 0 ? vw + size * (leans(p) ? 2 : 1) : -size
+                    s.lean = leans(p) ? 1 : 0
                     s.y = to.y
                     s.yaw = -side * SIDE
                 }
@@ -168,7 +176,7 @@ export default function Follower({ body }: { body: 'live' | 'sprite' | null }) {
                     // Caught up with the visitor: a wave or a chop, then idle.
                     s.settled += dt
                     if (s.gag < 0 && s.settled > 0.7 && s.settled < 1) {
-                        s.gag = s.gags++ % GAGS.length
+                        s.gag = leans(s.perch) ? 0 : s.gags++ % GAGS.length
                         s.settled = 1
                     }
                     if (s.gag >= 0) {
@@ -179,7 +187,7 @@ export default function Follower({ body }: { body: 'live' | 'sprite' | null }) {
                             clipTime = at
                             yaw = g.yaw
                         } else if (s.settled > 1 + g.dur + 6) {
-                            s.gag = s.gags++ % GAGS.length
+                            s.gag = leans(s.perch) ? 0 : s.gags++ % GAGS.length
                             s.settled = 1
                         }
                     }
@@ -195,6 +203,8 @@ export default function Follower({ body }: { body: 'live' | 'sprite' | null }) {
                 if (s.x < -size * 1.2 || s.x > vw + size * 1.2) s.mode = 'away'
             }
 
+            if (s.mode === 'stand' && leans(s.perch)) yaw = LEAN.yaw
+            s.lean = damp(s.lean, leans(s.perch) ? 1 : 0, 9, dt)
             s.yaw = dampAngle(s.yaw, yaw, 13, dt)
             follower.yaw = s.yaw
             follower.clip = clip
@@ -208,10 +218,10 @@ export default function Follower({ body }: { body: 'live' | 'sprite' | null }) {
             }
             if (visible) {
                 const py = s.y + window.scrollY - layer.current!.offsetTop
-                el.style.transform = `translate3d(${(s.x - (size * BOX_W) / 2).toFixed(1)}px,${(py - size * (BOX_H - FOOT) + size * 0.02 - s.lift).toFixed(1)}px,0)`
+                el.style.transform = `translate3d(${(s.x - (size * BOX_W) / 2).toFixed(1)}px,${(py - size * (BOX_H - FOOT) + size * 0.02 - s.lift).toFixed(1)}px,0) rotate(${(LEAN.tilt * s.lean).toFixed(2)}deg) scale(${(1 + (big - 1) * s.lean).toFixed(3)})`
                 const k = Math.max(0, 1 - s.lift / 90)
                 sh.style.transform = `translate(-50%, ${(s.lift).toFixed(1)}px) scale(${(0.5 + 0.5 * k).toFixed(3)})`
-                sh.style.opacity = `${(0.2 * k).toFixed(3)}`
+                sh.style.opacity = `${(0.2 * k * (1 - s.lean)).toFixed(3)}`
             }
         }
         gsap.ticker.add(tick)
@@ -226,7 +236,7 @@ export default function Follower({ body }: { body: 'live' | 'sprite' | null }) {
     if (reduced || !body) return null
     return (
         <div ref={layer} aria-hidden className="pointer-events-none absolute inset-0 z-30 overflow-clip">
-            <div ref={box} id="follower" className="absolute top-0 left-0 will-change-transform" style={{ visibility: 'hidden' }}>
+            <div ref={box} id="follower" className="absolute top-0 left-0 will-change-transform" style={{ visibility: 'hidden', transformOrigin: `50% ${((BOX_H - FOOT) / BOX_H) * 100}%` }}>
                 <div ref={shadow} className="absolute left-1/2 h-[5%] w-[34%] rounded-[50%] bg-ink opacity-20" style={{ bottom: `${(FOOT / BOX_H) * 100 - 2.5}%` }} />
                 <div className="absolute inset-0">{body === 'live' ? <LiveBody running={running} /> : <SpriteBody />}</div>
             </div>

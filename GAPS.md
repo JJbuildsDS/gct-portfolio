@@ -1,6 +1,6 @@
 # GAPS.md
 
-Missing facts, conflicts and things only Jasraaj can supply or run. Nothing listed here goes on the site until it is closed. Last updated 14 Dec 2026, at the end of Phase 2B.
+Missing facts, conflicts and things only Jasraaj can supply or run. Nothing listed here goes on the site until it is closed. Last updated 22 Dec 2026, with the rooster-only site, "cluttered studio desk" version (section H).
 
 This repo is public. Items that involve personal details are described without names here. The named version is in the Phase 1 report to Jasraaj.
 
@@ -128,6 +128,24 @@ Checks for Jasraaj, on his own laptop and phone. The full steps are the seven it
 | G10 | The rooster's four karate clips (chop, kick, punch, bow) are new and not yet placed in any scene. Where they play (hero, pop-ins) is not decided | Decide in Phase 3 or 4 |
 | G11 | Round 2 raised the four models from 1,715 KB to 2,474 KB, still under the 5 MB hero budget before the table and props | Check the full hero payload in Phase 3 |
 
+## H. Rooster-only site, "cluttered studio desk" version
+
+| # | Gap | What would close it |
+| --- | --- | --- |
+| H1 | Every project tile is a crop of the portfolio deck, so images are small and soft on large screens. The media folder and the videos (D1) are still missing | Upload both |
+| H2 | Ekaya Decors shows its logo only | Post images or the calendar |
+| H3 | OMNIYAT shows one reel cover from the deck. The other tiles are drawn from the deck's figures | Post images, April 2025 to April 2026 only |
+| H4 | German Embassy Christmas Carnival is not on the page, because nothing was supplied (D2) | Media and a short description |
+| H5 | Music video view counts are left off. The deck's total and its rows do not match and could not be re-checked (D5) | The correct counts and links |
+| H6 | The Gully Labs x Royal Enfield tiles show both brands' marks as part of the finished campaign art | A yes to show them |
+| H7 | Sharper Pepper Pods and Pepper Mint posts exist in this repo as December previews, not used here because they were not approved for the portfolio | Yes or no |
+| H8 | Avantus and Ekaya are shown "for now", as Jasraaj said on 21 Dec. AHS stays off | A final yes or no before launch |
+| H9 | `/legacy` writes the full name out in its title and copy (A14) | Say if `/legacy` should change |
+| H10 | No real frame rate, no real device, no Safari or Firefox | Jasraaj opens the preview on his laptop and phone |
+| H11 | The client logo row from the deck is not on the page: the logos are low resolution (C6) | Vector logos and a yes for each |
+
 ## Recommended next step
+
+Jasraaj looks at the rooster site preview on his own laptop and phone (H10), then uploads the media folder (D1, H1). Earlier note, kept for the record:
 
 Jasraaj's check of the from-scratch founder 1 (G12). Earlier: Jasraaj's approval of the round 2 founders and the rooster's karate clips (G2), or a yes to the Figma Weave test (G1). E5, E6, E8 and E9 can be answered at the same time. A9 (sticker set), D1 (media upload) and B1 (the `CLAUDE.md` conflict) are still needed before Phases 3 and 4.
