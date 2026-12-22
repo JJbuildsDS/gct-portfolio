@@ -161,7 +161,7 @@ html.lenis, html.lenis body { height: auto; }
 /* phones on their side: words on the left, set on the right */
 @media (max-width: 1023px) and (orientation: landscape) and (max-height: 600px) {
     .hero { flex-direction: row; min-height: 300px; padding-top: 0; }
-    .hero-top { flex: 0 0 42%; margin: 0; padding-top: 28px; }
+    .hero-top { flex: 0 0 42%; justify-content: flex-start; margin: 0; padding-top: 28px; }
     .hero-line { font-size: clamp(24px, min(5vw, 13svh), 56px); }
     .hero-stage { margin: 0; }
 }

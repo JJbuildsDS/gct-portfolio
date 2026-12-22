@@ -127,7 +127,7 @@ export function PageMotion()
                 gsap.from(drops, {
                     y: -260,
                     rotation: () => gsap.utils.random(-70, 70),
-                    opacity: 0,
+                    scale: 0,
                     duration: 1.1,
                     ease: 'bounce.out',
                     stagger: 0.09,
