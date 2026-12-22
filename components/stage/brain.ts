@@ -190,17 +190,18 @@ export class RoosterBrain {
         const feet = restY + size * 0.4
         let want: 1 | -1 = 1
         let via: HTMLElement | null = null
+        let nearest = Infinity
         for (const el of this.bands) {
             const b = el.getBoundingClientRect()
             const before = el.dataset.to === 'left' ? 1 : -1
-            if (b.top + b.height * 0.35 < feet) {
-                want = before > 0 ? -1 : 1
+            // Cross on whichever band is nearest: the last one passed or the next one up.
+            const gap = Math.abs(b.top + b.height / 2 - feet)
+            if (gap < nearest) {
+                nearest = gap
                 via = el
-            } else {
-                if (want !== this.side && !via) via = el
-                if (this.side !== before && want === before) via = el
-                break
             }
+            if (b.top + b.height * 0.35 < feet) want = before > 0 ? -1 : 1
+            else break
         }
         if (want === this.side && !this.crossing) return false
         if (want !== this.side) {
