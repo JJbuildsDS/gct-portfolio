@@ -98,21 +98,21 @@ const ic=(d,w=26)=>`<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="no
 const I={heart:'<path d="M12 20.5S3 15 3 8.8A4.8 4.8 0 0 1 12 6.500 4.800 4.800 0 0 1 21 8.800C21 15 12 20.500 12 20.500Z"/>',com:'<path d="M20.500 16.700A9.500 9.500 0 1 0 17 20.200l4 1Z"/>',send:'<path d="M21 3 10 14M21 3l-7 18-4-7-7-4Z"/>',save:'<path d="M5 3h14v18l-7-6.500L5 21Z"/>',dots:'<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/>',home:'<path d="M3 10.500 12 3l9 7.500V21h-6v-6H9v6H3Z" fill="currentColor"/>',reel:'<rect x="3" y="3" width="18" height="18" rx="5"/><path d="m10 8.500 6 3.500-6 3.500Z"/>',find:'<circle cx="11" cy="11" r="7.500"/><path d="m21 21-4.500-4.500"/>',x:'<path d="M5 5l14 14M19 5 5 19"/>',chev:'<path d="m9 5 7 7-7 7"/>'};
 const WA=c=>`<svg width="20" height="20" viewBox="0 0 24 24" fill="${c}"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>`;
 const ME='<svg viewBox="0 0 24 24" class="me"><circle cx="12" cy="12" r="12" fill="#dbdbdb"/><circle cx="12" cy="9.500" r="4" fill="#fff"/><path d="M4.500 21.300a7.800 7.800 0 0 1 15 0A12 12 0 0 1 12 24a12 12 0 0 1-7.500-2.700Z" fill="#fff"/></svg>';
-const more='\n\nQuote ke liye WhatsApp karein: 99105 95711\nPeppermint, Hotel Tushar Elegant, Kavi Nagar, Ghaziabad';
+const more='\n\nQuote ke liye WhatsApp karein: 99585 81717\nPeppermint, Hotel Tushar Elegant, Kavi Nagar, Ghaziabad';
 const ADS=[
 {alt:'Party aapki. Tension humari.',c:'Decor, cake, games aur guests ka khana, sab hum sambhalenge. Aap bas party enjoy karo. 🎂',m:'\n\nSoft play, VR games, arcade aur bowling, sab ek hi jagah.'},
 {alt:'Guest list aapki. Venue bhi aapka.',c:'Birthday pe poora Peppermint sirf aapke guests ke liye. 🎉',m:'\n\nBachchon ke liye 4 play zones. Decor, cake aur khane ka intezaam bhi ho jayega.'},
 {alt:'Ek party. Chaar zone.',c:'Soft play, VR games, arcade aur bowling. Ek hi birthday mein chaaron! 🎮',m:'\n\nParty host games karwayega, aur aap photos lena.'},
 {alt:'Birthday aane wala hai? Date lock karo.',c:'Party ki date, guests aur bachche ki age WhatsApp karo. Quote hum bhej denge. 🎈',m:'\n\nDecor, cake, khana, party host aur digital invites, sab ho jayega.'}];
 const acts=`<div class="acts"><button data-like aria-label="Like">${ic(I.heart)}</button><button aria-label="Comment">${ic(I.com)}</button><button aria-label="Share">${ic(I.send)}</button><button aria-label="Save">${ic(I.save)}</button></div>`;
-const ad=(a,i)=>`<article id="ad${i}"><div class="ph"><img src="${B}avatar.webp" alt=""><div><b>peppermintghaziabad</b><small>Sponsored</small></div>${ic(I.dots,22)}</div><img class="pic" src="${B}v9_ad${i+1}_feed.webp" alt="${a.alt}"><button class="cta" data-cta>${WA('currentColor')}<span>Send message</span>${ic(I.chev,18)}</button>${acts}<p class="cap"><b>peppermintghaziabad</b> ${a.c}<button data-more="${i}">... more</button></p></article>`;
+const ad=(a,i)=>`<article id="ad${i}"><div class="ph"><img src="${B}avatar.webp" alt=""><div><b>peppermintghaziabad</b><small>Sponsored</small></div>${ic(I.dots,22)}</div><img class="pic" src="${B}v10_ad${i+1}_feed.webp" alt="${a.alt}"><button class="cta" data-cta>${WA('currentColor')}<span>Send message</span>${ic(I.chev,18)}</button>${acts}<p class="cap"><b>peppermintghaziabad</b> ${a.c}<button data-more="${i}">... more</button></p></article>`;
 $('#topIc').innerHTML=ic(I.heart);
 $('#nav').innerHTML=[I.home,I.reel,I.send,I.find].map(d=>ic(d)).join('')+ME;
 $('#sfoot').innerHTML=ic(I.heart)+ic(I.send);$('#sx').innerHTML=ic(I.x);$('.scta').innerHTML=WA('#25D366')+'Send message';
 $('#scroll').innerHTML=`<div class="tray"><div class="you">${ME}<span>Your story</span></div><button data-open><span class="ring" style="margin:0"><img src="${B}avatar.webp" alt=""></span><span>peppermintghaziabad</span></button></div>`+ADS.map((a,i)=>ad(a,i)).join('');
 let mode='feed',cur=0,t=0,last=0,hold=false,jump=0;const DUR=6000;
 const mark=()=>{$$('#mode button').forEach(b=>{const o=b.dataset.m===mode;b.classList.toggle('on',o);b.setAttribute('aria-pressed',o)});$$('#ads button').forEach((b,i)=>{b.classList.toggle('on',i===cur);b.setAttribute('aria-pressed',i===cur)});history.replaceState(null,'','#'+mode+(cur+1))};
-const story=i=>{cur=i;t=0;$('#sImg').src=B+`v9_ad${i+1}_story.webp`;$('#sImg').alt=ADS[i].alt;$$('.bars i').forEach((b,k)=>b.style.setProperty('--p',k<i?'100%':'0%'));mark()};
+const story=i=>{cur=i;t=0;$('#sImg').src=B+`v10_ad${i+1}_story.webp`;$('#sImg').alt=ADS[i].alt;$$('.bars i').forEach((b,k)=>b.style.setProperty('--p',k<i?'100%':'0%'));mark()};
 const feed=i=>{cur=i;jump=Date.now();const s=$('#scroll');s.scrollTop+=$('#ad'+i).getBoundingClientRect().top-s.getBoundingClientRect().top;mark()};
 const go=(m,i)=>{mode=m;$('#st').classList.toggle('on',m==='story');$('#phone').classList.toggle('dark',m==='story');m==='story'?story(i):feed(i)};
 const next=()=>cur<3?story(cur+1):go('feed',0),prev=()=>story(Math.max(0,cur-1));
@@ -122,14 +122,14 @@ $('#sx').onclick=()=>go('feed',cur);
 let down=0;$$('.zone').forEach(z=>{z.onpointerdown=()=>{hold=true;down=Date.now()};z.onpointerup=z.onpointercancel=z.onpointerleave=()=>hold=false;z.onclick=()=>{if(down&&Date.now()-down>350){down=0;return}down=0;z.classList.contains('zl')?prev():next()};z.oncontextmenu=e=>e.preventDefault()});
 document.onkeydown=e=>{if(mode!=='story')return;if(e.key==='ArrowRight')next();if(e.key==='ArrowLeft')prev();if(e.key==='Escape')go('feed',cur)};
 let tt;$('#phone').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-if('cta' in b.dataset){const x=$('#toast');x.textContent='In the live ad, this opens a WhatsApp chat with 99105 95711.';x.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>x.classList.remove('on'),2800)}
+if('cta' in b.dataset){const x=$('#toast');x.textContent='In the live ad, this opens a WhatsApp chat with 99585 81717.';x.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>x.classList.remove('on'),2800)}
 if('like' in b.dataset)b.classList.toggle('liked');
 if('open' in b.dataset)go('story',0);
 if(b.dataset.more){const a=ADS[b.dataset.more];b.replaceWith(a.m+more)}});
 const io=new IntersectionObserver(es=>es.forEach(e=>{const c=e.target;clearTimeout(c._t);if(e.isIntersecting)c._t=setTimeout(()=>c.classList.add('hot'),900)}),{threshold:1});$$('.cta').forEach(c=>io.observe(c));
 $('#scroll').addEventListener('scroll',()=>{if(mode!=='feed'||Date.now()-jump<300)return;const m=$('#scroll').getBoundingClientRect(),y=m.top+m.height/2;let k=0;ADS.forEach((a,i)=>{if($('#ad'+i).getBoundingClientRect().top<y)k=i});if(k!==cur){cur=k;mark()}},{passive:true});
 const tick=n=>{const d=Math.min(100,n-last);last=n;if(mode==='story'&&!hold&&$('#sImg').complete){t+=d;$$('.bars i')[cur].style.setProperty('--p',Math.min(100,t/DUR*100)+'%');if(t>=DUR)next()}requestAnimationFrame(tick)};requestAnimationFrame(tick);
-ADS.forEach((a,i)=>{new Image().src=B+`v9_ad${i+1}_story.webp`});
+ADS.forEach((a,i)=>{new Image().src=B+`v10_ad${i+1}_story.webp`});
 const h=location.hash.match(/^#(feed|story)([1-4])$/);h?go(h[1],h[2]-1):mark();
 </script>
 </body>
