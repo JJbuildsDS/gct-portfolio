@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Private page · Studio GCT</title><link rel="icon" href="/caf_strip/lib/mark.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700&family=Instrument+Sans:wght@400..700&display=swap">
+<style>*{box-sizing:border-box}body{margin:0;min-height:100svh;background:#C40042;color:#FAF1E0;font:400 19px/1.5 "Instrument Sans",Arial,sans-serif;display:grid;align-items:center;overflow:hidden;position:relative}
+.top{position:absolute;left:max(5vw,20px);top:26px;display:flex;gap:10px;align-items:center;font:700 18px/1 Unbounded,sans-serif}form{position:relative;z-index:1;margin:100px max(5vw,20px) 60px;max-width:min(440px,calc(100vw - 40px))}h1{font:700 clamp(34px,4.4vw,64px)/1.06 Unbounded,"Arial Black",sans-serif;letter-spacing:-.02em;margin:0 0 26px}
+label{display:block;font-weight:600;margin-bottom:8px}.f{display:flex;gap:10px}input{flex:1;min-width:0;height:54px;padding:0 18px;border:0;border-radius:12px;background:#FAF1E0;color:#0A0A0A;font:inherit}button{height:54px;padding:0 26px;border:0;border-radius:27px;background:#0A0A0A;color:#FAF1E0;font:600 18px/1 "Instrument Sans",sans-serif;cursor:pointer}#show{background:none;padding:0;height:44px;text-decoration:underline;text-underline-offset:.2em}
+:focus-visible{outline:3px solid #F2B705;outline-offset:3px}p{margin:10px 0 0;min-height:1.5em;font-weight:600}.sun{position:absolute;right:3vw;bottom:-12vh;width:min(46vw,90vh);aspect-ratio:1;border-radius:50%;background:#F2B705}.bird{position:absolute;right:-3vw;bottom:-3vh;width:min(58vw,112vh)}small{position:absolute;left:max(5vw,20px);bottom:18px;z-index:2;font-size:14px;max-width:46vw}small a{color:inherit}[hidden]{display:none!important}
+@media(max-width:760px){body{align-items:start}small{bottom:auto;top:392px;max-width:none}form{margin-top:110px}.sun{width:86vw;right:-10vw;bottom:-16vw}.bird{width:104vw;right:-16vw;bottom:-6vw}}</style></head>
+<body data-page="share"><div class="top"><img src="/caf_strip/lib/rooster.png" width="50" height="50" alt="">Studio GCT</div>
+<form hidden><h1>This page is private</h1><label for="pw">Password</label><div class="f"><input id="pw" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" required><button>Open</button></div><button type="button" id="show">Show password</button><p role="status" id="msg"></p></form>
+<div class="sun"></div><img class="bird" src="/caf_strip/lib/lock-rooster-2.webp" alt="">
+<script>
+// The pages are stored encrypted (AES-GCM). The password is never stored here, it only makes the key that opens them.
+window.caf=(()=>{const K='caf_strip_key',b=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));let raw=window.cafRaw||null;try{raw=raw||sessionStorage.getItem(K)}catch(e){}
+return{has:()=>!!raw,forget(){raw=window.cafRaw=null;try{sessionStorage.removeItem(K)}catch(e){}},
+async key(p){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveBits']),r=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:b('lmPIxyiVpxWc0UUChtgsOg=='),iterations:3000000},k,256);raw=window.cafRaw=btoa(String.fromCharCode(...new Uint8Array(r)));try{sessionStorage.setItem(K,raw)}catch(e){}},
+async open(n){const q=await fetch('/caf_strip_v2/data/'+n+'.enc');if(!q.ok)throw Error('missing');const d=new Uint8Array(await q.arrayBuffer()),k=await crypto.subtle.importKey('raw',b(raw),'AES-GCM',false,['decrypt']),z=await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12)},k,d.slice(12));return new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).text()}}})();
+window.openPage=n=>caf.open(n);
+(()=>{const f=document.forms[0],m=document.getElementById('msg'),pw=document.getElementById('pw'),name=document.body.dataset.page;
+const show=async()=>{const h=await openPage(name);document.open();document.write(h);document.close()};
+f.onsubmit=async e=>{e.preventDefault();m.textContent='Opening the page';try{await caf.key(pw.value.trim());await show()}catch(x){caf.forget();m.textContent=x.name==='OperationError'?'That password did not work. Please check it and try again.':'The page could not load. Please check your connection, or update your browser.';if(x.name==='OperationError')pw.select()}};
+document.getElementById('show').onclick=e=>{const s=pw.type==='password';pw.type=s?'text':'password';e.target.textContent=s?'Hide password':'Show password'};
+if(caf.has())show().catch(()=>{caf.forget();f.hidden=false});else{f.hidden=false;if(innerWidth>760)pw.focus()}})();
+</script></body></html>
