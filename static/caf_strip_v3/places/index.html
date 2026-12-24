@@ -11,12 +11,14 @@ label{display:block;font-weight:600;margin-bottom:8px}.f{display:flex;gap:10px}i
 <div class="sun"></div><img class="bird" src="/caf_strip_v3/lib/lock-rooster-3.webp" alt="">
 <script>
 // The pages are stored encrypted (AES-GCM). The password is never stored here, it only makes the key that opens them.
-window.caf=(()=>{const K='caf_strip_key',b=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));let raw=window.cafRaw||null;try{raw=raw||sessionStorage.getItem(K)}catch(e){}
-return{has:()=>!!raw,forget(){raw=window.cafRaw=null;try{sessionStorage.removeItem(K)}catch(e){}},
-async key(p){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveBits']),r=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:b('lmPIxyiVpxWc0UUChtgsOg=='),iterations:3000000},k,256);raw=window.cafRaw=btoa(String.fromCharCode(...new Uint8Array(r)));try{sessionStorage.setItem(K,raw)}catch(e){}},
-async open(n){const q=await fetch('/caf_strip_v3/data/'+n+'.enc');if(!q.ok)throw Error('missing');const d=new Uint8Array(await q.arrayBuffer()),k=await crypto.subtle.importKey('raw',b(raw),'AES-GCM',false,['decrypt']),z=await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12)},k,d.slice(12));return new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).text()}}})();
+window.caf=(()=>{const K='caf_strip_key',b=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),got={},keys={};let raw=window.cafRaw||null;try{raw=raw||sessionStorage.getItem(K)}catch(e){}
+const get=n=>got[n]||(got[n]=fetch('/caf_strip_v3/data/'+n+'.enc').then(q=>{if(!q.ok)throw Error('missing');return q.arrayBuffer()}).catch(e=>{delete got[n];throw e}));
+const make=p=>keys[p]||(keys[p]=(async()=>{const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveBits']),r=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:b('lmPIxyiVpxWc0UUChtgsOg=='),iterations:3000000},k,256);return btoa(String.fromCharCode(...new Uint8Array(r)))})());
+return{has:()=>!!raw,pre:n=>{get(n).catch(()=>{})},make:p=>{make(p).catch(()=>{})},forget(){raw=window.cafRaw=null;try{sessionStorage.removeItem(K)}catch(e){}},
+async key(p){raw=window.cafRaw=await make(p);try{sessionStorage.setItem(K,raw)}catch(e){}},
+async open(n){const d=new Uint8Array(await get(n)),k=await crypto.subtle.importKey('raw',b(raw),'AES-GCM',false,['decrypt']),z=await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12)},k,d.slice(12));return new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).text()}}})();
 window.openPage=n=>caf.open(n);
-(()=>{const f=document.forms[0],m=document.getElementById('msg'),pw=document.getElementById('pw'),name=document.body.dataset.page;
+(()=>{const f=document.forms[0],m=document.getElementById('msg'),pw=document.getElementById('pw'),name=document.body.dataset.page;caf.pre(name);let tm=0;pw.addEventListener('input',()=>{clearTimeout(tm);const v=pw.value.trim();if(v.length>7)tm=setTimeout(()=>caf.make(v),250)});if(name==='main')setTimeout(()=>{caf.pre('pics');for(const u of ['/caf_strip_v3/lib/rooster3d-v3.min.js','/caf_strip/lib/rooster-gct.glb'])fetch(u).catch(()=>{})},600);
 const show=async()=>{const h=await openPage(name);document.open();document.write(h);document.close()};
 f.onsubmit=async e=>{e.preventDefault();m.textContent='Opening the page';try{await caf.key(pw.value.trim());await show()}catch(x){caf.forget();m.textContent=x.name==='OperationError'?'That password did not work. Please check it and try again.':'The page could not load. Please check your connection, or update your browser.';if(x.name==='OperationError')pw.select()}};
 document.getElementById('show').onclick=e=>{const s=pw.type==='password';pw.type=s?'text':'password';e.target.textContent=s?'Hide password':'Show password'};
