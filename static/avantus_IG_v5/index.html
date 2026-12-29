@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Avantus · Instagram versions preview · Studio GCT</title>
+<style>
+  :root { --bg: #fff; --fg: #0c0c0c; --muted: #737373; --line: #dbdbdb; --btn: #efefef; --blue: #0095f6; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #f2f2f2; color: var(--fg); font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  svg { display: block; }
+  .app { max-width: 470px; min-height: 100vh; margin: 0 auto; background: var(--bg); position: relative; }
+  .note { background: #CA2058; color: #fff; font-size: 11px; letter-spacing: .04em; text-align: center; padding: 6px 12px; }
+  .top { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; }
+  .top b { font-size: 18px; font-weight: 700; }
+  .prof { display: flex; align-items: center; gap: 22px; padding: 6px 16px 10px; }
+  .avatar { width: 86px; height: 86px; border-radius: 50%; background: #000; display: grid; place-items: center; flex: none; }
+  .avatar img { width: 64px; }
+  .name { font-weight: 600; font-size: 15px; margin-bottom: 6px; }
+  .stats { display: flex; gap: 22px; }
+  .stats b { display: block; font-size: 16px; font-weight: 600; }
+  .stats span { font-size: 13px; }
+  .bio { padding: 0 16px 12px; font-size: 14px; line-height: 1.38; }
+  .bio a { color: #00376b; text-decoration: none; font-weight: 600; }
+  .btns { display: flex; gap: 6px; padding: 0 16px 14px; }
+  .btns span { flex: 1; text-align: center; background: var(--btn); border-radius: 8px; padding: 7px 0; font-weight: 600; font-size: 14px; }
+  .btns .f { background: var(--blue); color: #fff; }
+  .tabs { display: flex; border-bottom: 1px solid var(--line); }
+  .tabs div { flex: 1; display: flex; justify-content: center; padding: 10px 0; opacity: .5; }
+  .tabs .on { opacity: 1; border-bottom: 1px solid #000; margin-bottom: -1px; }
+  .vname { font-size: 20px; line-height: 1.2; font-weight: 600; padding: 30px 16px 12px; scroll-margin-top: 0; }
+  #grids section + section { border-top: 14px solid #e9e5e3; margin-top: 34px; }
+  .tile:focus-visible { outline: 3px solid var(--blue); outline-offset: -3px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+  .tile { position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: #eee; }
+  .tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .tile svg { position: absolute; top: 5px; right: 5px; filter: drop-shadow(0 0 2px rgba(0,0,0,.6)); }
+  .foot { color: var(--muted); font-size: 12px; text-align: center; padding: 22px 16px 40px; line-height: 1.6; }
+  /* feed */
+  .feed { position: fixed; inset: 0; z-index: 40; background: rgba(0,0,0,.6); display: none; }
+  .feed.open { display: block; }
+  .feed .col { max-width: 470px; height: 100%; margin: 0 auto; background: var(--bg); overflow-y: auto; color: var(--fg); }
+  .fhead { position: sticky; top: 0; z-index: 5; background: var(--bg); display: flex; align-items: center; gap: 14px; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  .fhead div { line-height: 1.15; }
+  .fhead small { color: var(--muted); font-size: 12px; }
+  .post { border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+  .ph { display: flex; align-items: center; gap: 10px; padding: 10px 12px; }
+  .mini { width: 32px; height: 32px; border-radius: 50%; background: #000; display: grid; place-items: center; }
+  .mini img { width: 24px; }
+  .ph b { font-size: 14px; font-weight: 600; }
+  .car { position: relative; }
+  .track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .track::-webkit-scrollbar { display: none; }
+  .track img { flex: none; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; scroll-snap-align: start; display: block; background: #eee; }
+  .count { position: absolute; color: #fff; top: 12px; right: 12px; background: rgba(0,0,0,.65); border-radius: 12px; font-size: 12px; padding: 3px 9px; }
+  .arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 30px; height: 30px; border-radius: 50%; background: rgba(255,255,255,.9); box-shadow: 0 1px 4px rgba(0,0,0,.15); display: grid; place-items: center; }
+  .arrow.l { left: 10px; } .arrow.r { right: 10px; }
+  .arrow[hidden] { display: none; }
+  @media (hover: none) { .arrow { display: none; } }
+  .acts { display: flex; align-items: center; gap: 16px; padding: 10px 12px 6px; }
+  .acts .sp { flex: 1; }
+  .dots { position: absolute; left: 50%; transform: translateX(-50%); display: flex; gap: 4px; }
+  .dots i { width: 6px; height: 6px; border-radius: 50%; background: #c7c7c7; }
+  .dots i.on { background: var(--blue); }
+  .cap { white-space: pre-line; padding: 2px 12px; font-size: 14px; line-height: 1.4; }
+  .cap b { font-weight: 600; margin-right: 5px; }
+  .when { padding: 6px 12px 0; color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .03em; }
+</style>
+</head>
+<body style="color:#0c0c0c">
+<div class="app">
+  <div class="note">DESIGN PREVIEW BY STUDIO GCT · NOT A LIVE PAGE</div>
+  <div class="top">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m15 5-7 7 7 7"/></svg>
+    <b>avantus.global</b>
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </div>
+  <div class="prof">
+    <div class="avatar"><img src="/avantus_IG_v5/img1/wordmark.svg" alt="Avantus"></div>
+    <div>
+      <div class="name">AVANTUS</div>
+      <div class="stats"><div><b>21</b><span>posts</span></div><div><b>–</b><span>followers</span></div><div><b>–</b><span>following</span></div></div>
+    </div>
+  </div>
+  <div class="bio">Brand to Revenue, Engineered.<br>Full-funnel growth stack · AI-powered<br>The Art of Engineered Growth<br>India | UAE<br><a href="https://www.weareavantus.com" target="_blank" rel="noopener">weareavantus.com</a></div>
+  <div class="btns"><span class="f">Follow</span><span>Message</span><span>Contact</span></div>
+  <div class="tabs">
+    <div class="on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg></div>
+    <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 8h18M8 3l3 5M14 3l3 5"/><path d="m10 12 5 3-5 3z"/></svg></div>
+    <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 4h16v13H14l-2 3-2-3H4z"/><circle cx="12" cy="9" r="2.4"/><path d="M8 15c1-2 7-2 8 0"/></svg></div>
+  </div>
+  <div id="grids"></div>
+  <p class="foot">Seven versions of the same three posts. Tap any post to swipe through the carousel.<br>Photography is placeholder stock for layout review. Figures are taken from Avantus case studies and weareavantus.com.</p>
+</div>
+
+<div class="feed" id="feed"><div class="col" id="col">
+  <div class="fhead">
+    <button id="close" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m15 5-7 7 7 7"/></svg></button>
+    <div><small>AVANTUS.GLOBAL</small><br><b id="fname">Posts</b></div>
+  </div>
+  <div id="posts"></div>
+</div></div>
+
+<script>
+const VERSIONS = [
+ {
+  "k": "sunlit-monument",
+  "name": "Sunlit Monument",
+  "cap": {
+   "01": "You wrote to them. They never replied.\n\nMind IT Systems had leads like that, so Avantus AI phoned them. It qualified each lead on the call, checked the sales rep’s calendar, booked the meeting and sent the invite. In English, Arabic, Hindi, Russian or Mandarin.\n\nAbout $10M in sales pipeline, in 6 months.\n\nLeads gone quiet? weareavantus.com",
+   "04": "Your users don’t quit. They trip on one step.\n\nOn eBullion, a gold and silver investing app, that step was the ID check (KYC). Avantus found it, then redesigned the ID check and the first purchase to take the friction out.\n\n3.4x onboarding completion after the redesign.\n\nWhich step do your users trip on? Let’s find it: weareavantus.com",
+   "06": "Google brings volume. Meta brings it cheaper.\n\nFor The Tamarind Tree in Bengaluru, Google search catches people already looking for a venue: about 85 enquiries a week, at about Rs 270 to 280 each. Meta reaches people still discovering: 15 to 19 a week, at Rs 70 to 110 each.\n\nAvantus manages both every week and shifts the budget by channel and city.\n\nBuild your growth system with Avantus: weareavantus.com"
+  },
+  "alt": {
+   "01": [
+    "Your leads went quiet. Our AI called them. | AI calling for Mind IT Systems",
+    "You wrote to them. They never replied. | Mind IT Systems had leads like this.",
+    "So Avantus AI calls leads in five languages. [in the windows: Hello / مرحبا / नमस्ते / Алло / 你好]",
+    "Our AI qualifies leads, then books the meeting. | Straight into the sales rep’s calendar. [on the wall: Mon Tue Wed Thu Fri, dates 7 to 25]",
+    "In 6 months, AI calls built a pipeline. | About $10M, for Mind IT Systems. [in stone: $10M]",
+    "Leads gone quiet? Let Avantus call them. | weareavantus.com"
+   ],
+   "04": [
+    "Your users don’t quit. They trip on one step. | How Avantus fixed it for eBullion",
+    "On the eBullion gold app, users stopped here. [on the block: ID check (KYC)]",
+    "Avantus found the one step that stopped users.",
+    "Avantus redesigned it, so people walk through. | eBullion’s ID check (KYC), with less friction.",
+    "3.4x | onboarding completion for eBullion, after our redesign. [under the stacks: Before / After]",
+    "Which step do your users trip on? | Let’s find it: weareavantus.com"
+   ],
+   "06": [
+    "Google brings volume. Meta brings it cheaper. | For The Tamarind Tree, Bengaluru [logos: Google, Meta]",
+    "Google catches people already searching. | About 85 enquiries a week for The Tamarind Tree. [logo: Google]",
+    "Meta reaches people still discovering. | The Tamarind Tree: Rs 70 to 110 an enquiry. On Google, about Rs 270 to 280. [logo: Meta]",
+    "Every week, Avantus moves the budget. | Between Google and Meta, city by city. [logos: Google, Meta]",
+    "“Saw a clear uptick in bookings during peak season.” | Ranjeeth, CMO, The Tamarind Tree",
+    "Build your growth system with Avantus. | weareavantus.com"
+   ]
+  }
+ },
+ {
+  "k": "macro",
+  "name": "Macro",
+  "cap": {
+   "01": "Your leads went quiet. Our AI called them.\n\nFor Mind IT Systems, Avantus AI rings the prospects who don’t reply. It qualifies the lead on the call, checks the sales rep’s calendar, books the meeting and logs the transcript to the CRM. In English, Arabic, Hindi, Russian or Mandarin.\n\nAbout $10M in sales pipeline, in 6 months.\n\nLeads gone quiet? Let Avantus call them: weareavantus.com",
+   "04": "Your users don’t quit. They trip on one step.\n\nOn eBullion, a gold and silver investing app in India, the path was ad click, sign-up, ID check (KYC), first purchase. Users fell off at the ID check. Avantus redesigned it, and the first purchase too.\n\n3.4x onboarding completion after the redesign.\n\nWhich step do your users trip on? weareavantus.com",
+   "06": "Google brings volume. Meta brings it cheaper.\n\nFor The Tamarind Tree in Bengaluru, Google brings about 85 enquiries a week, at about Rs 270 to 280 each. Meta brings 15 to 19, at Rs 70 to 110 each. Avantus shifts the budget between them every week.\n\n“Saw a clear uptick in bookings during peak season.” Ranjeeth, CMO, The Tamarind Tree\n\nWeigh your next rupee with Avantus: weareavantus.com"
+  },
+  "alt": {
+   "01": [
+    "Your leads went quiet. Our AI called them. / AI calling for Mind IT Systems",
+    "No reply? Avantus AI picks up the phone. / For Mind IT Systems, quiet leads got a call.",
+    "Avantus AI qualifies leads in five languages. / English, Arabic, Hindi, Russian and Mandarin",
+    "Then Avantus AI books the meeting.",
+    "About $10M / in sales pipeline for Mind IT Systems, from AI calls, in 6 months.",
+    "Leads gone quiet? Let Avantus call them. / weareavantus.com"
+   ],
+   "04": [
+    "Your users don’t quit. They trip on one step. / How Avantus fixed it for eBullion",
+    "On eBullion’s gold app, users fell off at one step. / On the steps: Ad click. Sign-up. ID check (KYC). First purchase.",
+    "Avantus found the snag: the ID check (KYC).",
+    "Avantus redesigned eBullion’s ID check.",
+    "eBullion’s onboarding completion, after our redesign. / In gold: 3.4x",
+    "Which step do your users trip on? Let’s find it. / weareavantus.com"
+   ],
+   "06": [
+    "Google brings volume. Meta brings it cheaper. / For The Tamarind Tree, Bengaluru / On the plaques: Google. Meta.",
+    "Google brings about 85 enquiries a week. / For The Tamarind Tree, a Bengaluru venue.",
+    "Meta enquiries cost Rs 70 to 110 each. / The Tamarind Tree pays about Rs 270 to 280 for each Google enquiry.",
+    "Every week, Avantus shifts budget between Google and Meta. / On the dial: Google. Meta.",
+    "“Saw a clear uptick in bookings during peak season.” / Ranjeeth, CMO, The Tamarind Tree",
+    "Weigh your next rupee with Avantus. / weareavantus.com"
+   ]
+  }
+ },
+ {
+  "k": "glass-and-light",
+  "name": "Glass and Light",
+  "cap": {
+   "01": "Your leads went quiet. That doesn’t mean they said no.\n\nFor Mind IT Systems, Avantus AI phones the prospects who don’t reply. It qualifies them on the call, checks the sales rep’s calendar, books the meeting and sends the invite. In English, Arabic, Hindi, Russian or Mandarin.\n\nAbout $10M in sales pipeline, in 6 months.\n\nLeads gone quiet? weareavantus.com",
+   "04": "Your users don’t quit. They trip on one step.\n\nOn eBullion, a gold and silver investing app in India, people clicked the ad, signed up, then fell off at the ID check (KYC). Avantus redesigned the ID check and the first purchase to take out the friction.\n\n3.4x onboarding completion after the redesign.\n\nWhich step do your users trip on? Find it with us: weareavantus.com",
+   "06": "Google brings volume. Meta brings it cheaper.\n\nFor The Tamarind Tree in Bengaluru, Google catches people already searching: about 85 enquiries a week, at about Rs 270 to 280 each. Meta reaches people still discovering: 15 to 19 a week, at Rs 70 to 110 each. Avantus shifts the budget between them every week.\n\n“Saw a clear uptick in bookings during peak season.” Ranjeeth, CMO, The Tamarind Tree\n\nSee what your ad spend brings you: weareavantus.com"
+  },
+  "alt": {
+   "01": [
+    "Your leads went quiet. Our AI called them. | AI calling by Avantus for Mind IT Systems",
+    "A lead that stops replying is hard to read. | Mind IT Systems had quiet leads too.",
+    "So Avantus AI calls leads. | It speaks English, Arabic, Hindi, Russian and Mandarin, and qualifies the lead.",
+    "Our AI books the meeting. | Straight into the sales rep’s calendar. | [on the glass calendar tiles: 8, 9, 10, 11, 1(2), (1)5, 16, 17 in crimson, 18, 19, 23, 24, 25, 26]",
+    "About | $10M | in sales pipeline for Mind IT Systems, in 6 months of AI calls.",
+    "Leads gone quiet? Let Avantus AI call them. | weareavantus.com"
+   ],
+   "04": [
+    "Your users don’t quit. They trip on one step. | How Avantus fixed it for eBullion",
+    "eBullion’s users fell off at the ID check (KYC). | Ad click | Sign-up | ID check (KYC) | First purchase",
+    "Avantus made the ID check clear. | For eBullion: a redesign with less friction. | [on the card, seen through reeded glass: ID check]",
+    "Now the ID check carries users up. | More eBullion users pass the check and buy.",
+    "3.4x | onboarding completion for eBullion, after our ID check redesign. | Before | After",
+    "Which step do your users trip on? | Find it with us: weareavantus.com"
+   ],
+   "06": [
+    "Google brings volume. Meta brings it cheaper. | Ads by Avantus for The Tamarind Tree | [Google logo] | [Meta logo]",
+    "Google catches people already searching. | About 85 enquiries a week for The Tamarind Tree, Bengaluru. | [the word Google in the headline is the Google logo]",
+    "Meta reaches people still discovering. | The Tamarind Tree: Rs 70 to 110 an enquiry. On Google, about Rs 270 to 280. | [Meta logo]",
+    "Every week, Avantus moves the budget. | Between Google and Meta, city by city. | [Google logo] | [Meta logo]",
+    "“Saw a clear uptick in bookings during peak season.” | Ranjeeth, CMO, The Tamarind Tree",
+    "See what your ad spend brings you. | weareavantus.com"
+   ]
+  }
+ },
+ {
+  "k": "miniature-world",
+  "name": "Miniature World",
+  "cap": {
+   "01": "Some leads just stop replying.\n\nFor Mind IT Systems, Avantus AI phoned them. It qualified each lead on the call, checked the sales rep’s calendar, booked the meeting and sent the invite. In English, Arabic, Hindi, Russian or Mandarin.\n\nAbout $10M in sales pipeline, in 6 months.\n\nLeads gone quiet? weareavantus.com",
+   "04": "Your users don’t quit. They trip on one step.\n\nAt eBullion, a gold and silver investing app, that step was the ID check (KYC). It stood there like a wall. Avantus redesigned it, and the first purchase after it, with less friction.\n\n3.4x onboarding completion after the redesign.\n\nWhich step trips your users? Let’s find it: weareavantus.com",
+   "06": "Google brings volume. Meta brings it cheaper.\n\nFor The Tamarind Tree in Bengaluru, Google catches people already searching: about 85 enquiries a week, at about Rs 270 to 280 each. Meta reaches people still discovering: 15 to 19 a week, at Rs 70 to 110 each.\n\n“Saw a clear uptick in bookings during peak season.” Ranjeeth, CMO, The Tamarind Tree\n\nLet’s tie every ad rupee to revenue: weareavantus.com"
+  },
+  "alt": {
+   "01": [
+    "Your leads went quiet. Our AI called them. AI calling for Mind IT Systems",
+    "Some leads just stop replying. It happened at Mind IT Systems too.",
+    "Avantus AI calls leads in five languages. (On the dial: hello in English, Arabic, Hindi, Russian and Mandarin)",
+    "Avantus AI books the meeting. Straight into the sales rep's calendar. (On the calendar: 3 4 5 6 10 11 12 13 17 18)",
+    "AI calls built a sales pipeline of about $10M for Mind IT Systems, in 6 months.",
+    "Quiet leads? Let our AI call them. weareavantus.com"
+   ],
+   "04": [
+    "Your users don't quit. They trip on one step. How Avantus fixed it for eBullion",
+    "On eBullion, users fell at the ID check (KYC). eBullion is a gold and silver investing app. (On the steps: Ad click, Sign-up, ID check (KYC), First purchase)",
+    "Avantus found the one step that stopped users. (On the card: ID check (KYC))",
+    "Avantus redesigned it, from wall to ramp. eBullion’s ID check (KYC), with less friction. (On the card: ID check (KYC))",
+    "3.4x onboarding completion for eBullion, after our redesign. (On the plinths: Before, After)",
+    "Which step trips your users? Let's find it. weareavantus.com"
+   ],
+   "06": [
+    "Google brings volume. Meta brings it cheaper. For The Tamarind Tree, Bengaluru",
+    "Google catches people already searching. About 85 enquiries a week for The Tamarind Tree.",
+    "Meta reaches people still discovering. The Tamarind Tree pays Rs 70 to 110 an enquiry. On Google, about Rs 270 to 280.",
+    "Every week, Avantus moves budget between Google and Meta. (On the blocks: Google, Meta)",
+    "100+ enquiries a week for The Tamarind Tree. In 2024, at this Bengaluru venue.",
+    "Let's tie every ad rupee to revenue. weareavantus.com"
+   ]
+  }
+ },
+ {
+  "k": "one-line",
+  "name": "One Line",
+  "cap": {
+   "01": "Some leads don’t say no. They just stop replying.\n\nFor Mind IT Systems, those leads got a phone call from Avantus AI. It qualifies them on the call, checks the sales rep’s calendar, books the meeting and sends the invite. In English, Arabic, Hindi, Russian or Mandarin.\n\nAbout $10M in sales pipeline, in 6 months.\n\nWho went quiet on you? Tell us at weareavantus.com",
+   "04": "They clicked the ad. They signed up. Then came the ID check.\n\nThat was the step where eBullion, a gold and silver investing app, was losing users. Avantus found it, then redesigned the ID check (KYC) and the first purchase to take out the friction.\n\n3.4x onboarding completion after our redesign.\n\nWhich step do your users trip on? Let’s find it: weareavantus.com",
+   "06": "One brings more enquiries. The other brings them for less.\n\nFor The Tamarind Tree in Bengaluru, Google brings about 85 enquiries a week, at about Rs 270 to 280 each. Meta brings 15 to 19, at Rs 70 to 110 each. Google catches people already searching. Meta reaches people still discovering.\n\nAvantus manages both every week and shifts the budget by channel and city.\n\nWant more enquiries? weareavantus.com"
+  },
+  "alt": {
+   "01": [
+    "Your leads went quiet. Our AI called them. AI calling by Avantus for Mind IT Systems",
+    "No reply? Avantus AI calls leads in five languages. Hello / مرحبا / नमस्ते / Алло / 你好",
+    "Leads pick up. Our AI qualifies them on the call.",
+    "Our AI books the meeting and sends the invite.",
+    "About $10M in sales pipeline for Mind IT Systems, from our AI calls, in 6 months.",
+    "Who went quiet on you? Let our AI call them. weareavantus.com"
+   ],
+   "04": [
+    "Your users don’t quit. They trip on one step. Avantus for eBullion, a gold investing app",
+    "eBullion’s app lost users at one step: the ID check. [steps] Ad click / Sign-up / ID check (KYC) / First purchase",
+    "Avantus finds the knot: the step where users stop.",
+    "Then Avantus redesigned the ID check (KYC). For eBullion, with an easier first purchase.",
+    "3.4x onboarding completion for eBullion, after our redesign. [blocks] Before / After",
+    "Which step do your users trip on? Let’s find it. weareavantus.com"
+   ],
+   "06": [
+    "Google brings volume. Meta brings it cheaper. Avantus for The Tamarind Tree, Bengaluru [bags] Google / Meta",
+    "Google catches people already searching. The Tamarind Tree: about 85 enquiries a week",
+    "Meta reaches people still discovering. The Tamarind Tree pays less than on Google [tag] Rs 70 to 110 an enquiry",
+    "Every week, Avantus shifts budget between Google and Meta.",
+    "“Saw a clear uptick in bookings during peak season.” Ranjeeth, CMO, The Tamarind Tree",
+    "Want more enquiries? Let’s open the doors. weareavantus.com"
+   ]
+  }
+ },
+ {
+  "k": "colour-field",
+  "name": "Colour-field Editorial",
+  "cap": {
+   "01": "Your leads went quiet. Our AI called them.\n\nFor Mind IT Systems, Avantus AI rings the leads who don’t reply. It qualifies them on the call, checks the sales rep’s calendar, books the meeting and sends the invite. In English, Arabic, Hindi, Russian or Mandarin.\n\nAbout $10M in sales pipeline, in 6 months.\n\nGot leads that went quiet? weareavantus.com",
+   "04": "Your users don’t quit. They trip on one step.\n\nFor eBullion, a gold and silver investing app in India, that step was the ID check (KYC). Avantus redesigned it, along with the first purchase.\n\n3.4x onboarding completion after the redesign.\n\nWhich step trips your users? Let’s find it: weareavantus.com",
+   "06": "About 85 enquiries a week from Google. Cheaper ones from Meta.\n\nFor The Tamarind Tree in Bengaluru, Google enquiries cost about Rs 270 to 280 each and come from people already searching. Meta brings 15 to 19 a week, at Rs 70 to 110 each, from people still discovering.\n\nAvantus manages both every week and shifts the budget by channel and city.\n\nLet’s get your phone ringing: weareavantus.com"
+  },
+  "alt": {
+   "01": [
+    "Your leads went quiet. Our AI called them. | Avantus AI calling, for Mind IT Systems",
+    "No reply? Our AI picks up the phone.",
+    "Avantus AI calls leads in five languages. | English Arabic Hindi Russian Mandarin",
+    "Avantus AI books the meeting. | Straight into your sales rep’s calendar. | On the calendar: M T W T F, Booked",
+    "$10M (the 1 is the handset, the 0 is the dial) | About $10M in sales pipeline in 6 months, for Mind IT Systems.",
+    "Leads gone quiet? Let Avantus AI call them. | weareavantus.com"
+   ],
+   "04": [
+    "Your users don’t quit. They trip on one step. | For eBullion, a gold app",
+    "eBullion’s new users fell at the ID check. | eBullion is a gold and silver investing app. | Ad click | Sign-up | ID check (KYC) | First purchase",
+    "Avantus found the one step where users dropped off.",
+    "Avantus redesigned the ID check. | For eBullion, along with the first purchase.",
+    "3.4x | onboarding completion for eBullion, after our redesign. | Before | After",
+    "Which step trips your users? Let’s find it. | weareavantus.com"
+   ],
+   "06": [
+    "[Google logo] brings volume. [Meta logo] brings it cheaper. | For The Tamarind Tree, Bengaluru | [Google logo] | [Meta logo]",
+    "[Google logo] brings about | 85 | enquiries a week for The Tamarind Tree, Bengaluru.",
+    "A Meta enquiry costs far less. | On the tags: [Google logo] About Rs 270 to 280, [Meta logo] Rs 70 to 110 | Cost per enquiry for The Tamarind Tree",
+    "Every week, Avantus moves the budget. | On the dial: [Google logo] [Meta logo]",
+    "“Saw a clear uptick in bookings during peak season.” | Ranjeeth, CMO, The Tamarind Tree",
+    "Let’s get your phone ringing. | weareavantus.com"
+   ]
+  }
+ },
+ {
+  "k": "film-stills",
+  "name": "Film Stills",
+  "cap": {
+   "01": "Every lead that goes quiet leaves an empty seat.\n\nMind IT Systems, an enterprise IT consulting firm, had leads who stopped replying. Avantus AI phoned them. It qualified each lead on the call, checked the sales rep’s calendar, booked the meeting and sent the invite.\n\nAbout $10M in sales pipeline, in 6 months.\n\nLeads gone quiet? weareavantus.com",
+   "04": "Your users don’t quit. They trip on one step.\n\nOn eBullion, a gold and silver investing app in India, that step was the ID check (KYC). Avantus found it, then redesigned the ID check and the first purchase.\n\n3.4x onboarding completion after the redesign.\n\nWhich step do your users trip on? weareavantus.com",
+   "06": "Two channels, two jobs.\n\nGoogle finds people already searching: about 85 enquiries a week for The Tamarind Tree in Bengaluru, at about Rs 270 to 280 each.\nMeta finds people still discovering: 15 to 19 a week, at Rs 70 to 110 each.\n\nAvantus manages both every week and shifts the budget by channel and city.\n\nWhere should your next customer come from? Ask us: weareavantus.com"
+  },
+  "alt": {
+   "01": [
+    "Your leads went quiet. Our AI called them. | Avantus AI calling, for Mind IT Systems",
+    "Every lead that goes quiet leaves an empty seat. | Mind IT Systems had leads like that.",
+    "Then Avantus AI calls in five languages. | English, Arabic, Hindi, Russian and Mandarin.",
+    "Avantus AI books the meeting. | Invite sent.",
+    "About $10M | in sales pipeline for Mind IT Systems, from AI calls, in 6 months.",
+    "Leads gone quiet? Let our AI call them. | Consider this your invitation. | weareavantus.com"
+   ],
+   "04": [
+    "Your users don’t quit. They trip on one step.",
+    "On eBullion’s gold app, users tripped on the ID check (KYC).",
+    "Avantus found where eBullion’s users were dropping out.",
+    "So Avantus redesigned the ID check (KYC).",
+    "3.4x | onboarding completion for eBullion, after our redesign.",
+    "Which step do your users trip on? | Let Avantus find it. | weareavantus.com"
+   ],
+   "06": [
+    "Google brings volume. Meta brings it cheaper. | For The Tamarind Tree, Bengaluru",
+    "Google finds people already searching. | About 85 enquiries a week for The Tamarind Tree.",
+    "Meta finds people still discovering. | For The Tamarind Tree, Rs 70 to 110 an enquiry. Google: about Rs 270 to 280.",
+    "Every week, Avantus moves the budget. | Between Google and Meta, city by city.",
+    "“Saw a clear uptick in bookings during peak season.” | Ranjeeth, CMO, The Tamarind Tree",
+    "This seat is for your next customer. | Let Avantus bring them in. | weareavantus.com"
+   ]
+  }
+ }
+];
+// Newest first, as the profile shows them.
+const ORDER = ['06', '04', '01'];
+const src = (k, n, s) => `/avantus_IG_v5/img1/${k}-${n}-${s}.webp`;
+const esc = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const multi = '<svg width="13" height="13" viewBox="0 0 24 24" fill="#fff"><path d="M8 2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm-4 4v14a2 2 0 0 0 2 2h14v-2H6V6Z"/></svg>';
+const ic = d => `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const heart = ic('<path d="M12 20s-7-4.4-9-8.6C1.6 8.2 3.6 5 6.8 5c2 0 3.3 1.1 5.2 3 1.9-1.9 3.2-3 5.2-3 3.2 0 5.2 3.2 3.8 6.4C19 15.6 12 20 12 20Z"/>');
+const chat = ic('<path d="M20 12a8 8 0 1 1-3.2-6.4A8 8 0 0 1 20 12Zm0 0v8l-3.5-2.2"/>');
+const send = ic('<path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/>');
+const save = ic('<path d="M6 3h12v18l-6-5-6 5z"/>');
+const chevron = d => `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.6" stroke-linecap="round"><path d="${d}"/></svg>`;
+
+document.getElementById('grids').innerHTML = VERSIONS.map((v, j) => `<section id="${v.k}"><h2 class="vname">${j + 1}. ${v.name}</h2><div class="grid">${ORDER.map((n, i) => `<button class="tile" data-v="${j}" data-i="${i}" aria-label="${v.name}, open post ${n}"><img src="${src(v.k, n, 1)}" alt="" loading="${j < 2 ? 'eager' : 'lazy'}">${multi}</button>`).join('')}</div></section>`).join('');
+
+const postsEl = document.getElementById('posts'), feed = document.getElementById('feed'), col = document.getElementById('col');
+const renderFeed = v => {
+  postsEl.innerHTML = ORDER.map((n, i) => `
+  <article class="post" id="post-${i}">
+    <div class="ph"><span class="mini"><img src="/avantus_IG_v5/img1/wordmark.svg" alt=""></span><b>avantus.global</b></div>
+    <div class="car">
+      <div class="track">${v.alt[n].map((a, s) => `<img src="${src(v.k, n, s + 1)}" alt="${esc(a)}" loading="lazy">`).join('')}</div>
+      <span class="count">1/6</span>
+      <button class="arrow l" hidden aria-label="Previous">${chevron('m15 5-7 7 7 7')}</button>
+      <button class="arrow r" aria-label="Next">${chevron('m9 5 7 7-7 7')}</button>
+    </div>
+    <div class="acts" style="position:relative">${heart}${chat}${send}<span class="sp"></span><div class="dots">${'<i></i>'.repeat(6)}</div>${save}</div>
+    <p class="cap"><b>avantus.global</b>${esc(v.cap[n])}</p>
+    <p class="when">Post ${n}</p>
+  </article>`).join('');
+  postsEl.querySelectorAll('.post').forEach(post => {
+    const track = post.querySelector('.track'), count = post.querySelector('.count');
+    const dots = post.querySelectorAll('.dots i'), l = post.querySelector('.arrow.l'), r = post.querySelector('.arrow.r');
+    const update = () => {
+      const w = track.clientWidth, i = w ? Math.round(track.scrollLeft / w) : 0;
+      count.textContent = `${i + 1}/6`;
+      dots.forEach((d, k) => d.classList.toggle('on', k === i));
+      l.hidden = i === 0; r.hidden = i === 5;
+    };
+    track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+    l.onclick = () => track.scrollBy({ left: -track.clientWidth, behavior: 'smooth' });
+    r.onclick = () => track.scrollBy({ left: track.clientWidth, behavior: 'smooth' });
+    update();
+  });
+};
+let opener = null;
+document.getElementById('grids').addEventListener('click', e => {
+  const t = e.target.closest('.tile'); if (!t) return;
+  const v = VERSIONS[+t.dataset.v]; opener = t;
+  renderFeed(v); document.getElementById('fname').textContent = v.name;
+  feed.classList.add('open'); document.body.style.overflow = 'hidden';
+  col.scrollTop = document.getElementById('post-' + t.dataset.i).offsetTop - document.querySelector('.fhead').offsetHeight;
+  history.pushState({ feed: 1 }, '');
+  document.getElementById('close').focus({ preventScroll: true });
+});
+// The phone's back button closes the open post, as in the app.
+const hide = () => { if (!feed.classList.contains('open')) return; feed.classList.remove('open'); document.body.style.overflow = ''; if (opener) opener.focus({ preventScroll: true }); };
+window.addEventListener('popstate', hide);
+const close = () => { if (feed.classList.contains('open')) history.back(); };
+document.getElementById('close').onclick = close;
+document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+</script>
+</body>
+</html>
