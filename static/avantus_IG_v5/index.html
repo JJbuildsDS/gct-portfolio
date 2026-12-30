@@ -33,6 +33,8 @@
   .vname { font-size: 20px; line-height: 1.2; font-weight: 600; padding: 30px 16px 12px; scroll-margin-top: 0; }
   #grids section + section { border-top: 14px solid #e9e5e3; margin-top: 34px; }
   .tile:focus-visible { outline: 3px solid var(--blue); outline-offset: -3px; }
+  #lead .post { border-bottom: 0; padding-bottom: 0; }
+  #lead .when { display: none; }
   .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
   .tile { position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: #eee; }
   .tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -81,7 +83,7 @@
     <div class="avatar"><img src="/avantus_IG_v5/img1/wordmark.svg" alt="Avantus"></div>
     <div>
       <div class="name">AVANTUS</div>
-      <div class="stats"><div><b>21</b><span>posts</span></div><div><b>–</b><span>followers</span></div><div><b>–</b><span>following</span></div></div>
+      <div class="stats"><div><b>22</b><span>posts</span></div><div><b>–</b><span>followers</span></div><div><b>–</b><span>following</span></div></div>
     </div>
   </div>
   <div class="bio">Brand to Revenue, Engineered.<br>Full-funnel growth stack · AI-powered<br>The Art of Engineered Growth<br>India | UAE<br><a href="https://www.weareavantus.com" target="_blank" rel="noopener">weareavantus.com</a></div>
@@ -92,7 +94,7 @@
     <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 4h16v13H14l-2 3-2-3H4z"/><circle cx="12" cy="9" r="2.4"/><path d="M8 15c1-2 7-2 8 0"/></svg></div>
   </div>
   <div id="grids"></div>
-  <p class="foot">Seven versions of the same three posts. Tap any post to swipe through the carousel.<br>Photography is placeholder stock for layout review. Figures are taken from Avantus case studies and weareavantus.com.</p>
+  <p class="foot">Pantheon post: website screens from Avantus’s case study, tower is an illustration.<br>Below it, seven versions of the same three posts. Tap any post to swipe through the carousel.<br>Photography in those is placeholder stock for layout review. Figures are taken from Avantus case studies and weareavantus.com.</p>
 </div>
 
 <div class="feed" id="feed"><div class="col" id="col">
@@ -351,6 +353,24 @@ const VERSIONS = [
   }
  }
 ];
+// The Pantheon post sits above the seven versions, open and ready to swipe.
+const PANTHEON = {
+ "k": "pantheon",
+ "name": "Pantheon website",
+ "cap": {
+  "07": "How do you sell a home that isn’t built yet?\n\nFor Pantheon, a Dubai developer, Avantus built a website that answers a buyer’s questions in order. What’s it like there? How far is it? Can I afford it? Then they reserve it on the same site.\n\nSelling something people can’t see yet? weareavantus.com"
+ },
+ "alt": {
+  "07": [
+   "Selling a home that isn’t built yet. The website Avantus built for Pantheon, a Dubai developer.",
+   "“What’s it like there?” They look around. On Pantheon’s site, buyers explore nine spaces, from the pool to the dog park.",
+   "“How far is it?” They drive the map. Buyers drag the car, and the map shows what’s 2, 10 or 30 minutes away.",
+   "“Can I afford it?” They see every step. Pantheon’s payment plan is all there, from down payment to after handover.",
+   "“I’ll take it.” They reserve it there. Pantheon’s buyers go from offer to booking without leaving the site.",
+   "Selling something people can’t see yet? We build the place where they say yes. weareavantus.com"
+  ]
+ }
+};
 // Newest first, as the profile shows them.
 const ORDER = ['06', '04', '01'];
 const src = (k, n, s) => `/avantus_IG_v5/img1/${k}-${n}-${s}.webp`;
@@ -363,12 +383,12 @@ const send = ic('<path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/>');
 const save = ic('<path d="M6 3h12v18l-6-5-6 5z"/>');
 const chevron = d => `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.6" stroke-linecap="round"><path d="${d}"/></svg>`;
 
-document.getElementById('grids').innerHTML = VERSIONS.map((v, j) => `<section id="${v.k}"><h2 class="vname">${j + 1}. ${v.name}</h2><div class="grid">${ORDER.map((n, i) => `<button class="tile" data-v="${j}" data-i="${i}" aria-label="${v.name}, open post ${n}"><img src="${src(v.k, n, 1)}" alt="" loading="${j < 2 ? 'eager' : 'lazy'}">${multi}</button>`).join('')}</div></section>`).join('');
+const grids = document.getElementById('grids');
+grids.innerHTML = `<section id="${PANTHEON.k}"><h2 class="vname">${PANTHEON.name}</h2><div id="lead"></div></section>` + VERSIONS.map((v, j) => `<section id="${v.k}"><h2 class="vname">${j + 1}. ${v.name}</h2><div class="grid">${ORDER.map((n, i) => `<button class="tile" data-v="${j}" data-i="${i}" aria-label="${v.name}, open post ${n}"><img src="${src(v.k, n, 1)}" alt="" loading="${j < 2 ? 'eager' : 'lazy'}">${multi}</button>`).join('')}</div></section>`).join('');
 
 const postsEl = document.getElementById('posts'), feed = document.getElementById('feed'), col = document.getElementById('col');
-const renderFeed = v => {
-  postsEl.innerHTML = ORDER.map((n, i) => `
-  <article class="post" id="post-${i}">
+const article = (v, n, id) => `
+  <article class="post" id="${id}">
     <div class="ph"><span class="mini"><img src="/avantus_IG_v5/img1/wordmark.svg" alt=""></span><b>avantus.global</b></div>
     <div class="car">
       <div class="track">${v.alt[n].map((a, s) => `<img src="${src(v.k, n, s + 1)}" alt="${esc(a)}" loading="lazy">`).join('')}</div>
@@ -379,8 +399,8 @@ const renderFeed = v => {
     <div class="acts" style="position:relative">${heart}${chat}${send}<span class="sp"></span><div class="dots">${'<i></i>'.repeat(6)}</div>${save}</div>
     <p class="cap"><b>avantus.global</b>${esc(v.cap[n])}</p>
     <p class="when">Post ${n}</p>
-  </article>`).join('');
-  postsEl.querySelectorAll('.post').forEach(post => {
+  </article>`;
+const wire = root => root.querySelectorAll('.post').forEach(post => {
     const track = post.querySelector('.track'), count = post.querySelector('.count');
     const dots = post.querySelectorAll('.dots i'), l = post.querySelector('.arrow.l'), r = post.querySelector('.arrow.r');
     const update = () => {
@@ -394,9 +414,11 @@ const renderFeed = v => {
     r.onclick = () => track.scrollBy({ left: track.clientWidth, behavior: 'smooth' });
     update();
   });
-};
+const renderFeed = v => { postsEl.innerHTML = ORDER.map((n, i) => article(v, n, 'post-' + i)).join(''); wire(postsEl); };
+const lead = document.getElementById('lead');
+lead.innerHTML = article(PANTHEON, '07', 'lead-post'); wire(lead);
 let opener = null;
-document.getElementById('grids').addEventListener('click', e => {
+grids.addEventListener('click', e => {
   const t = e.target.closest('.tile'); if (!t) return;
   const v = VERSIONS[+t.dataset.v]; opener = t;
   renderFeed(v); document.getElementById('fname').textContent = v.name;
