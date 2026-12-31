@@ -4,6 +4,7 @@
 // The sheet is rendered from the same model by tools/site/capture.mjs.
 import gsap from 'gsap'
 import { useEffect, useRef } from 'react'
+import { asset } from '@/lib/asset'
 import { follower, sheet } from '@/lib/follower'
 
 type Name = keyof typeof sheet.clips
@@ -41,7 +42,7 @@ export default function SpriteBody() {
         <div
             ref={ref}
             className="size-full"
-            style={{ backgroundImage: 'url(/rooster/sheet.webp)', backgroundSize: `${sheet.cols * 100}% ${sheet.rows * 100}%` }}
+            style={{ backgroundImage: `url(${asset('/rooster/sheet.webp')})`, backgroundSize: `${sheet.cols * 100}% ${sheet.rows * 100}%` }}
         />
     )
 }

@@ -5,10 +5,11 @@ import { useEffect, useMemo } from 'react'
 import * as THREE from 'three'
 import { clone } from 'three/examples/jsm/utils/SkeletonUtils.js'
 import type { Clip } from '@/lib/roam'
+import { asset } from '@/lib/asset'
 import { damp, dampAngle } from './math'
 import { cadence, RunCycle } from './runCycle'
 
-const MODEL = '/models/rooster.glb'
+const MODEL = asset('/models/rooster.glb')
 const CLIPS: Clip[] = ['Idle', 'Run', 'Peek', 'Wave', 'Karate_Chop', 'Karate_Kick', 'Karate_Punch', 'Karate_Bow']
 
 export { damp, dampAngle }

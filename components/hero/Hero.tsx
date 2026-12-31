@@ -3,6 +3,7 @@
 import dynamic from 'next/dynamic'
 import { useEffect, useRef, useState } from 'react'
 import { site } from '@/content/site'
+import { asset } from '@/lib/asset'
 import { stage } from '@/lib/stage'
 import Follower from '@/components/rooster/Follower'
 
@@ -19,7 +20,7 @@ async function pickMode(): Promise<Mode> {
     if (!window.matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)').matches) return 'loop'
     try {
         const { getGPUTier } = await import('detect-gpu')
-        const gpu = await getGPUTier({ benchmarksURL: '/gpu' })
+        const gpu = await getGPUTier({ benchmarksURL: asset('/gpu') })
         return gpu.tier >= 2 && !gpu.isMobile ? 'live' : 'loop'
     } catch {
         return 'loop'
@@ -63,7 +64,7 @@ export default function Hero() {
     }, [])
 
     const still = mode === 'loop' || mode === 'poster'
-    const art = wide ? '/hero/wide' : '/hero/tall'
+    const art = asset(wide ? '/hero/wide' : '/hero/tall')
 
     return (
         <>
@@ -71,10 +72,10 @@ export default function Hero() {
                 {/* Phones and tablets: the poster is in the first response. */}
                 <picture className="lg:hidden">
                     <source media="(min-width: 1024px)" srcSet="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" />
-                    <source media="(min-width: 768px)" srcSet="/hero/wide.webp" />
-                    <img src="/hero/tall.webp" alt="" fetchPriority="high" className="absolute inset-x-0 bottom-0 h-[74%] w-full object-cover object-bottom md:h-[66%]" />
+                    <source media="(min-width: 768px)" srcSet={asset('/hero/wide.webp')} />
+                    <img src={asset('/hero/tall.webp')} alt="" fetchPriority="high" className="absolute inset-x-0 bottom-0 h-[74%] w-full object-cover object-bottom md:h-[66%]" />
                 </picture>
-                {still && wide && <img src="/hero/wide.webp" alt="" className="absolute inset-0 hidden lg:block size-full object-cover object-bottom" />}
+                {still && wide && <img src={asset('/hero/wide.webp')} alt="" className="absolute inset-0 hidden lg:block size-full object-cover object-bottom" />}
                 {mode === 'loop' && (
                     <video
                         key={art}

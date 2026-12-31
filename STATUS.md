@@ -2,6 +2,17 @@
 
 Studio GCT portfolio website. Read this, `CREDITS.md` and `GAPS.md` at the start of every phase.
 
+## Test address: studiogct.com/testweb (31 December 2026)
+
+- The live domain still builds from `main` (the earlier Vite site). This site is
+  copied there as static files in `static/testweb/`, made with
+  `node tools/site/export-testweb.mjs <checkout of main>/static/testweb`.
+- `middleware.js` on `main` checks the password on the server before any file
+  is sent. The password is the `TESTWEB_PASSWORD` variable in Vercel and is in
+  no file here. With no value set, the address stays closed.
+- To update it: move the old `static/testweb` files away, run the export, push
+  to `main`. File addresses inside the site go through `lib/asset.ts`.
+
 ## Where things stand
 
 | Phase | State |

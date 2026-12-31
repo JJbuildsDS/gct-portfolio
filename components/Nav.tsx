@@ -1,6 +1,7 @@
 'use client'
 
 import Image from 'next/image'
+import { asset } from '@/lib/asset'
 import { useEffect, useState } from 'react'
 
 const links = [
@@ -29,7 +30,7 @@ export default function Nav() {
     return (
         <nav aria-label="Main" className="fixed inset-x-0 bottom-5 z-50 flex justify-center gap-1.5 pointer-events-none md:bottom-8" style={{ marginBottom: 'env(safe-area-inset-bottom)' }}>
             <a href="#top" aria-label="Studio GCT, back to top" className="pointer-events-auto grid size-12 place-items-center rounded-full bg-ink ring-1 ring-cream/25 transition-transform duration-200 ease-standard hover:scale-105">
-                <Image src="/brand/roundel.svg" alt="" width={38} height={38} priority />
+                <Image src={asset('/brand/roundel.svg')} alt="" width={38} height={38} priority />
             </a>
             <div className="pointer-events-auto flex h-12 items-center rounded-full bg-ink px-2 text-cream ring-1 ring-cream/25">
                 {links.map((l) => (

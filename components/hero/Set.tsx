@@ -7,6 +7,7 @@ import { RoundedBox, useTexture } from '@react-three/drei'
 import { useFrame } from '@react-three/fiber'
 import { useEffect, useLayoutEffect, useMemo, useRef, type ReactNode } from 'react'
 import * as THREE from 'three'
+import { asset } from '@/lib/asset'
 import { brand, scene } from '@/lib/brandbook'
 import { TABLE_Y } from '@/lib/roam'
 import { calendarScreen, clapperStripes, clockFace, curtainPoster, matte, shadesPoster, steel } from './materials'
@@ -608,7 +609,7 @@ function Pen({ color }: { color: string }) {
 }
 
 export default function Set({ settle }: { settle: boolean }) {
-    const [mark, rooster] = useTexture(['/brand/gct-mark-full-colour.png', '/brand/gct-chicken-mono-cream.png'])
+    const [mark, rooster] = useTexture([asset('/brand/gct-mark-full-colour.png'), asset('/brand/gct-chicken-mono-cream.png')])
     const tex = useMemo(() => {
         mark.colorSpace = THREE.SRGBColorSpace
         rooster.colorSpace = THREE.SRGBColorSpace

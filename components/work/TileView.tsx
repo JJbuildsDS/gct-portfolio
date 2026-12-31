@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import { asset } from '@/lib/asset'
 import type { CardTile, Tile } from '@/content/projects'
 
 function Card({ tile }: { tile: CardTile }) {
@@ -67,14 +68,14 @@ export default function TileView({ tile, dark }: { tile: Tile; dark?: boolean })
         const wide = tile.w / tile.h > 2
         return (
             <figure className="relative grid h-full place-items-center overflow-hidden rounded-3xl" style={{ background: tile.mat, aspectRatio: wide ? '15 / 8' : '4 / 5' }}>
-                <Image src={tile.src} alt={tile.alt} width={tile.w} height={tile.h} draggable={false} className={wide ? 'w-full' : `h-auto max-h-[70%] w-auto max-w-[78%] ${tile.caption ? 'mb-6 rounded-lg' : ''}`} sizes="430px" />
+                <Image src={asset(tile.src)} alt={tile.alt} width={tile.w} height={tile.h} draggable={false} className={wide ? 'w-full' : `h-auto max-h-[70%] w-auto max-w-[78%] ${tile.caption ? 'mb-6 rounded-lg' : ''}`} sizes="430px" />
                 {caption}
             </figure>
         )
     }
     return (
         <figure className="relative h-full overflow-hidden rounded-3xl bg-cream-200" style={{ aspectRatio: `${tile.w} / ${tile.h}` }}>
-            <Image src={tile.src} alt={tile.alt} fill draggable={false} className="object-cover" sizes={`(min-width: 768px) ${Math.round((380 * tile.w) / tile.h)}px, ${Math.round((300 * tile.w) / tile.h)}px`} />
+            <Image src={asset(tile.src)} alt={tile.alt} fill draggable={false} className="object-cover" sizes={`(min-width: 768px) ${Math.round((380 * tile.w) / tile.h)}px, ${Math.round((300 * tile.w) / tile.h)}px`} />
             {caption}
         </figure>
     )
