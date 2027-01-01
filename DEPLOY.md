@@ -165,3 +165,11 @@ Zero-downtime swap.
   `LinkError: WebAssembly.instantiate(): ...`, check response headers on
   the `.wasm` file. `vercel.json` already forces the MIME — this should
   be a non-issue.
+
+## The test address /testweb
+
+`static/testweb/` is a static copy of the new website. `middleware.js` checks a
+password on the server before any of it is sent. The password is the
+`TESTWEB_PASSWORD` environment variable (Production) in the Vercel project
+settings, and a new value takes effect with the next deployment. With no value
+set, the address stays closed. Never write the password in this repo.
