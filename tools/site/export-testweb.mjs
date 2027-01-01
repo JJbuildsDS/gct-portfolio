@@ -1,7 +1,6 @@
 // Builds the site as static files that work under /testweb and copies them to
 // a folder, for the test address on the current studiogct.com:
 //   node tools/site/export-testweb.mjs <checkout of main>/static/testweb
-// The password check is not part of these files. It is middleware.js on main.
 import { execSync } from 'node:child_process'
 import { cpSync, existsSync, mkdirSync, readdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'

@@ -7,9 +7,11 @@ Studio GCT portfolio website. Read this, `CREDITS.md` and `GAPS.md` at the start
 - The live domain still builds from `main` (the earlier Vite site). This site is
   copied there as static files in `static/testweb/`, made with
   `node tools/site/export-testweb.mjs <checkout of main>/static/testweb`.
-- `middleware.js` on `main` checks the password on the server before any file
-  is sent. The password is the `TESTWEB_PASSWORD` variable in Vercel and is in
-  no file here. With no value set, the address stays closed.
+- Open to anyone since 1 January 2027, marked noindex. A server password check
+  was built first and is kept on `main` in `archive/`, see `DEPLOY.md` there.
+- Checked on the live domain in headless Chromium at 1366x768 and 390x844: the
+  page loads with no errors and no broken images. Not tested: real devices,
+  Safari, Firefox.
 - To update it: move the old `static/testweb` files away, run the export, push
   to `main`. File addresses inside the site go through `lib/asset.ts`.
 
