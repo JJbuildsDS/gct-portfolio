@@ -168,8 +168,9 @@ Zero-downtime swap.
 
 ## The test address /testweb
 
-`static/testweb/` is a static copy of the new website. `middleware.js` checks a
-password on the server before any of it is sent. The password is the
-`TESTWEB_PASSWORD` environment variable (Production) in the Vercel project
-settings, and a new value takes effect with the next deployment. With no value
-set, the address stays closed. Never write the password in this repo.
+`static/testweb/` is a static copy of the new website, open to anyone with the
+link and marked noindex for search engines. A server password check was built
+first and is kept in `archive/testweb-password-middleware.js`. To lock the
+address again, move that file back to the root as `middleware.js` and set
+`TESTWEB_PASSWORD` in the Vercel project settings. Never write the password in
+this repo.
